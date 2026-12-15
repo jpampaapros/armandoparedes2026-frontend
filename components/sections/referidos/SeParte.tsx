@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, type FieldError as RHFFieldError, type RegisterOptions, type UseFormRegister } from "react-hook-form";
+import { FieldError } from "@/components/forms/FieldError";
 import { useCf7Submit, type Cf7FormValues } from "@/hooks/useCf7Submit";
 import { useIsClient } from "@/hooks/useIsClient";
+import { REQUIRED_MESSAGE, TERMS_MESSAGE } from "@/lib/form-validation";
 
 type SeParteProps = {
   title?: string;
@@ -25,45 +27,126 @@ type ReferidosFormValues = {
   autorizoReferido: boolean;
 };
 
+/** Campos de texto: los checkboxes se validan aparte con `Controller`. */
+type TextFieldName = Exclude<keyof ReferidosFormValues, "aceptoTerminos" | "autorizoMarketing" | "autorizoReferido">;
+type Rules = RegisterOptions<ReferidosFormValues, TextFieldName>;
+
+const required = { value: true, message: REQUIRED_MESSAGE };
+const nameRules: Rules = {
+  required,
+  validate: (value) => String(value).trim().length >= 2 || "Ingresa al menos 2 letras.",
+  pattern: { value: /^[A-Za-zÀ-ÖØ-öø-ÿ\s'.-]+$/, message: "Ingresa solo letras." },
+};
+const emailRules: Rules = {
+  required,
+  pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, message: "Ingresa un correo electrónico válido." },
+};
+/** Celular peruano: 9 dígitos que empiezan con 9. Se guarda sin espacios ni guiones. */
+const phoneRules: Rules = {
+  required,
+  setValueAs: (value: unknown) => (typeof value === "string" ? value.replace(/[\s-]/g, "") : value),
+  pattern: { value: /^9\d{8}$/, message: "Ingresa un celular de 9 dígitos que empiece con 9." },
+};
+const dniRules: Rules = {
+  required,
+  setValueAs: (value: unknown) => (typeof value === "string" ? value.trim() : value),
+  pattern: { value: /^\d{8}$/, message: "El DNI debe tener 8 dígitos." },
+};
+
+const BORDER_COLOR = "rgba(255, 255, 255, 0.4)";
+const ERROR_BORDER_COLOR = "#FCA5A5";
+const borderColor = (invalid: unknown) => ({ borderColor: invalid ? ERROR_BORDER_COLOR : BORDER_COLOR });
+const ERROR_TEXT_CLASS = "mt-4 text-red-300";
+
+const fieldClass = "flex min-w-0 h-50 flex-col justify-center border border-white/40 px-10";
+const fieldLabelClass = "font-poppins text-12 font-semibold not-italic leading-[normal] text-white/70";
+const inputClass =
+  "min-h-0 min-w-0 w-full border-0 bg-transparent p-0 font-poppins text-18 leading-[1.2] text-white outline-none";
+
+type TextFieldProps = {
+  name: Exclude<TextFieldName, "tu-telefono" | "referido-telefono">;
+  label: string;
+  type?: "text" | "email";
+  inputMode?: "numeric";
+  maxLength?: number;
+  autoComplete?: string;
+  rules: Rules;
+  register: UseFormRegister<ReferidosFormValues>;
+  error?: RHFFieldError;
+  className?: string;
+};
+
+function TextField({ name, label, type = "text", inputMode, maxLength, autoComplete, rules, register, error, className }: TextFieldProps) {
+  const id = `referidos-${name}`;
+  return (
+    <div className={className}>
+      <label htmlFor={id} className={`${fieldLabelClass} mb-6 block`}>{label}</label>
+      <div className={fieldClass} style={borderColor(error)}>
+        <input
+          id={id}
+          type={type}
+          inputMode={inputMode}
+          maxLength={maxLength}
+          autoComplete={autoComplete}
+          aria-invalid={error ? "true" : "false"}
+          aria-describedby={`${id}-error`}
+          className={inputClass}
+          {...register(name, rules)}
+        />
+      </div>
+      <FieldError id={`${id}-error`} error={error} className={ERROR_TEXT_CLASS} />
+    </div>
+  );
+}
+
 type PhoneInputProps = {
   name: "tu-telefono" | "referido-telefono";
   label: string;
-  register: ReturnType<typeof useForm<ReferidosFormValues>>["register"];
+  rules: Rules;
+  register: UseFormRegister<ReferidosFormValues>;
+  error?: RHFFieldError;
 };
 
-function PhoneInput({ name, label, register }: PhoneInputProps) {
+function PhoneInput({ name, label, rules, register, error }: PhoneInputProps) {
+  const id = `referidos-${name}`;
   return (
     <div className="flex flex-col gap-6">
-      <label htmlFor={`referidos-${name}`} className="font-poppins text-12 font-semibold leading-[normal] text-white/70">{label}</label>
+      <label htmlFor={id} className="font-poppins text-12 font-semibold leading-[normal] text-white/70">{label}</label>
       <div className="flex h-50 min-w-0 w-full">
-      <div className="flex shrink-0 items-center gap-4 border border-r-0 border-white/40 bg-transparent px-10" style={{ borderColor: "rgba(255, 255, 255, 0.4)" }}>
-        <Image
-          unoptimized
-          src="/images/referidos/icon-flag.svg"
-          alt="Perú"
-          width={20}
-          height={15}
-          className="pointer-events-none h-15 w-20"
-        />
-        <span className="sr-only">+51</span>
-        <Image
-          unoptimized
-          src="/images/referidos/icon-dropdown.svg"
-          alt=""
-          width={24}
-          height={24}
-          className="h-18 w-18"
-        />
+        <div className="flex shrink-0 items-center gap-4 border border-r-0 border-white/40 bg-transparent px-10" style={borderColor(error)}>
+          <Image
+            unoptimized
+            src="/images/referidos/icon-flag.svg"
+            alt="Perú"
+            width={20}
+            height={15}
+            className="pointer-events-none h-15 w-20"
+          />
+          <span className="sr-only">+51</span>
+          <Image
+            unoptimized
+            src="/images/referidos/icon-dropdown.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="h-18 w-18"
+          />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col justify-center border border-white/40 px-10" style={borderColor(error)}>
+          <input
+            id={id}
+            type="tel"
+            inputMode="numeric"
+            maxLength={11}
+            autoComplete={name === "tu-telefono" ? "tel-national" : "off"}
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={`${id}-error`}
+            className={inputClass}
+            {...register(name, rules)}
+          />
+        </div>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col justify-center border border-white/40 px-10" style={{ borderColor: "rgba(255, 255, 255, 0.4)" }}>
-        <input
-          id={`referidos-${name}`}
-          type="tel"
-          className="min-h-0 min-w-0 w-full border-0 bg-transparent p-0 font-poppins text-18 leading-[1.2] text-white outline-none"
-          {...register(name)}
-        />
-      </div>
-      </div>
+      <FieldError id={`${id}-error`} error={error} className="text-red-300" />
     </div>
   );
 }
@@ -77,6 +160,7 @@ export function SeParte({ title, form_id }: SeParteProps) {
     control,
     formState: { errors },
   } = useForm<ReferidosFormValues>({
+    mode: "onTouched",
     defaultValues: {
       "tu-nombre": "",
       "tu-apellido": "",
@@ -114,11 +198,6 @@ export function SeParte({ title, form_id }: SeParteProps) {
     if (ok) reset();
   };
 
-  const fieldClass = "flex min-w-0 h-50 flex-col justify-center border border-white/40 px-10";
-  const fieldLabelClass = "font-poppins text-12 font-semibold not-italic leading-[normal] text-white/70";
-  const inputClass =
-    "min-h-0 min-w-0 w-full border-0 bg-transparent p-0 font-poppins text-18 leading-[1.2] text-white outline-none";
-  const errorClass = "text-12 text-red-300";
 
   return (
     <section data-layout="se_parte" className="w-full bg-slate px-16 py-52 md:px-24 md:py-90">
@@ -152,43 +231,11 @@ export function SeParte({ title, form_id }: SeParteProps) {
             </p>
 
             <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-30 [&>div]:min-w-0">
-              <div>
-                <label htmlFor="referidos-tu-nombre" className={`${fieldLabelClass} mb-6 block`}>Nombres*</label>
-                <div className={fieldClass} style={{ borderColor: "rgba(255, 255, 255, 0.4)" }}>
-                  <input id="referidos-tu-nombre" type="text" className={inputClass} {...register("tu-nombre", { required: true })} />
-                </div>
-                {errors["tu-nombre"] && <span className={errorClass} role="alert">Completa este campo</span>}
-              </div>
-
-              <div>
-                <label htmlFor="referidos-tu-apellido" className={`${fieldLabelClass} mb-6 block`}>Apellido*</label>
-                <div className={fieldClass} style={{ borderColor: "rgba(255, 255, 255, 0.4)" }}>
-                  <input id="referidos-tu-apellido" type="text" className={inputClass} {...register("tu-apellido", { required: true })} />
-                </div>
-                {errors["tu-apellido"] && <span className={errorClass} role="alert">Completa este campo</span>}
-              </div>
-
-              <div className="md:col-span-2">
-                <label htmlFor="referidos-tu-email" className={`${fieldLabelClass} mb-6 block`}>Correo electrónico*</label>
-                <div className={fieldClass} style={{ borderColor: "rgba(255, 255, 255, 0.4)" }}>
-                  <input id="referidos-tu-email" type="email" className={inputClass} {...register("tu-email", { required: true })} />
-                </div>
-                {errors["tu-email"] && <span className={errorClass} role="alert">Completa este campo</span>}
-              </div>
-
-              <div>
-                <PhoneInput name="tu-telefono" label="Celular*" register={register} />
-                {errors["tu-telefono"] && <span className={errorClass} role="alert">Completa este campo</span>}
-              </div>
-
-              <div>
-                <label htmlFor="referidos-tu-dni" className={`${fieldLabelClass} mb-6 block`}>DNI*</label>
-                <div className={`${fieldClass} relative`} style={{ borderColor: "rgba(255, 255, 255, 0.4)" }}>
-                  <input id="referidos-tu-dni" type="text" className={`${inputClass} pr-24`} {...register("tu-dni", { required: true })} />
-                  <Image unoptimized src="/images/referidos/icon-dropdown.svg" alt="" width={24} height={24} className="pointer-events-none absolute right-10 top-1/2 h-18 w-18 -translate-y-1/2" />
-                </div>
-                {errors["tu-dni"] && <span className={errorClass} role="alert">Completa este campo</span>}
-              </div>
+              <TextField name="tu-nombre" label="Nombres*" autoComplete="given-name" rules={nameRules} register={register} error={errors["tu-nombre"]} />
+              <TextField name="tu-apellido" label="Apellido*" autoComplete="family-name" rules={nameRules} register={register} error={errors["tu-apellido"]} />
+              <TextField name="tu-email" label="Correo electrónico*" type="email" autoComplete="email" rules={emailRules} register={register} error={errors["tu-email"]} className="md:col-span-2" />
+              <PhoneInput name="tu-telefono" label="Celular*" rules={phoneRules} register={register} error={errors["tu-telefono"]} />
+              <TextField name="tu-dni" label="DNI*" inputMode="numeric" maxLength={8} rules={dniRules} register={register} error={errors["tu-dni"]} />
             </div>
           </div>
 
@@ -199,34 +246,33 @@ export function SeParte({ title, form_id }: SeParteProps) {
             </p>
 
             <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-30 [&>div]:min-w-0">
-              <div>
-                <label htmlFor="referidos-referido-nombre" className={`${fieldLabelClass} mb-6 block`}>Nombres*</label>
-                <div className={fieldClass} style={{ borderColor: "rgba(255, 255, 255, 0.4)" }}>
-                  <input id="referidos-referido-nombre" type="text" className={inputClass} {...register("referido-nombre", { required: true })} />
-                </div>
-                {errors["referido-nombre"] && <span className={errorClass} role="alert">Completa este campo</span>}
-              </div>
-
-              <div>
-                <label htmlFor="referidos-referido-apellido" className={`${fieldLabelClass} mb-6 block`}>Apellido*</label>
-                <div className={fieldClass} style={{ borderColor: "rgba(255, 255, 255, 0.4)" }}>
-                  <input id="referidos-referido-apellido" type="text" className={inputClass} {...register("referido-apellido", { required: true })} />
-                </div>
-                {errors["referido-apellido"] && <span className={errorClass} role="alert">Completa este campo</span>}
-              </div>
-
-              <div>
-                <label htmlFor="referidos-referido-email" className={`${fieldLabelClass} mb-6 block`}>Correo electrónico*</label>
-                <div className={fieldClass} style={{ borderColor: "rgba(255, 255, 255, 0.4)" }}>
-                  <input id="referidos-referido-email" type="email" className={inputClass} {...register("referido-email", { required: true })} />
-                </div>
-                {errors["referido-email"] && <span className={errorClass} role="alert">Completa este campo</span>}
-              </div>
-
-              <div>
-                <PhoneInput name="referido-telefono" label="Celular*" register={register} />
-                {errors["referido-telefono"] && <span className={errorClass} role="alert">Completa este campo</span>}
-              </div>
+              <TextField name="referido-nombre" label="Nombres*" autoComplete="off" rules={nameRules} register={register} error={errors["referido-nombre"]} />
+              <TextField name="referido-apellido" label="Apellido*" autoComplete="off" rules={nameRules} register={register} error={errors["referido-apellido"]} />
+              <TextField
+                name="referido-email"
+                label="Correo electrónico*"
+                type="email"
+                autoComplete="off"
+                rules={{
+                  ...emailRules,
+                  validate: (value, values) =>
+                    String(value).trim().toLowerCase() !== values["tu-email"].trim().toLowerCase() ||
+                    "El correo de tu referido debe ser distinto al tuyo.",
+                }}
+                register={register}
+                error={errors["referido-email"]}
+              />
+              <PhoneInput
+                name="referido-telefono"
+                label="Celular*"
+                rules={{
+                  ...phoneRules,
+                  validate: (value, values) =>
+                    value !== values["tu-telefono"] || "El celular de tu referido debe ser distinto al tuyo.",
+                }}
+                register={register}
+                error={errors["referido-telefono"]}
+              />
             </div>
           </div>
 
@@ -236,13 +282,14 @@ export function SeParte({ title, form_id }: SeParteProps) {
               name="aceptoTerminos"
               control={control}
               defaultValue={false}
-              rules={{ required: true }}
+              rules={{ required: TERMS_MESSAGE }}
               render={({ field: { value, onChange, ref, name } }) => (
                 <div className="flex items-start gap-8">
                   <div className="relative mt-1 h-18 w-30 shrink-0">
                     <input
                       id={`referidos-${name}`}
                       aria-labelledby={`referidos-${name}-texto`}
+                      aria-describedby={`referidos-${name}-error`}
                       ref={ref}
                       name={name}
                       type="checkbox"
@@ -268,11 +315,7 @@ export function SeParte({ title, form_id }: SeParteProps) {
               )}
             />
 
-            {errors.aceptoTerminos && (
-              <span className={errorClass} role="alert">
-                Debes aceptar las Políticas de Privacidad para enviar el formulario.
-              </span>
-            )}
+            <FieldError id="referidos-aceptoTerminos-error" error={errors.aceptoTerminos} className="-mt-6 text-red-300" />
 
             <Controller
               name="autorizoMarketing"
@@ -284,6 +327,7 @@ export function SeParte({ title, form_id }: SeParteProps) {
                     <input
                       id={`referidos-${name}`}
                       aria-labelledby={`referidos-${name}-texto`}
+                      aria-describedby={`referidos-${name}-error`}
                       ref={ref}
                       name={name}
                       type="checkbox"
@@ -314,13 +358,14 @@ export function SeParte({ title, form_id }: SeParteProps) {
               name="autorizoReferido"
               control={control}
               defaultValue={false}
-              rules={{ required: true }}
+              rules={{ required: "Debes confirmar que tienes autorización para compartir los datos de tu referido." }}
               render={({ field: { value, onChange, ref, name } }) => (
                 <div className="flex items-start gap-8">
                   <div className="relative mt-1 h-18 w-30 shrink-0">
                     <input
                       id={`referidos-${name}`}
                       aria-labelledby={`referidos-${name}-texto`}
+                      aria-describedby={`referidos-${name}-error`}
                       ref={ref}
                       name={name}
                       type="checkbox"
@@ -339,11 +384,7 @@ export function SeParte({ title, form_id }: SeParteProps) {
                 </div>
               )}
             />
-            {errors.autorizoReferido && (
-              <span className={errorClass} role="alert">
-                Debes confirmar que tienes autorización para compartir los datos de tu referido.
-              </span>
-            )}
+            <FieldError id="referidos-autorizoReferido-error" error={errors.autorizoReferido} className="-mt-6 text-red-300" />
           </div>
 
           {Object.keys(errors).length > 0 && (
