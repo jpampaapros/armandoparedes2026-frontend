@@ -124,7 +124,7 @@ export type EntregadosSingleSection =
       color_texto?: string;
       color_iconos?: string;
     }
-  | { acf_fc_layout: "proyectos_venta"; titulo?: string; post?: ACFList<ACFPostObject> };
+  | { acf_fc_layout: "proyectos_venta"; subtitulo?: string; titulo?: string; post?: ACFList<ACFPostObject> };
 
 export type ProyectosPageSection =
   | { acf_fc_layout: "banner"; titulo?: string; imagen?: ACFImage }
@@ -231,6 +231,8 @@ export type Project = {
     general_imagen_mobile?: ACFImage | false | null;
     general_imagen_hover?: ACFImage | number | string | false | null;
     descripcion?: string;
+    /** Etiqueta corta de estado (ej. "ÚLTIMAS OFICINAS"). */
+    descripcion_simple?: string;
     metros?: string | number;
     dormitorios?: string | number;
     tipo?: string;

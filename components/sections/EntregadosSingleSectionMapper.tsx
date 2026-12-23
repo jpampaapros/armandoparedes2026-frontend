@@ -2,7 +2,7 @@ import { Banner } from "@/components/sections/entregados/Banner";
 import { Galeria } from "@/components/sections/entregados/Galeria";
 import { Detalle } from "@/components/sections/entregados/Detalle";
 import { Navegacion } from "@/components/sections/entregados/Navegacion";
-import { ProyectosVenta } from "@/components/sections/ProyectosVenta";
+import { ProyectosVentaEntregados } from "@/components/sections/entregados/ProyectosVentaEntregados";
 import type { Delivered, EntregadosSingleSection, Project } from "@/lib/types";
 import { selectByPostObject, stripHtml, toArray } from "@/lib/utils";
 
@@ -71,8 +71,9 @@ export function EntregadosSingleSectionMapper({
             );
           case "proyectos_venta":
             return (
-              <ProyectosVenta
+              <ProyectosVentaEntregados
                 key={`${section.acf_fc_layout}-${index}`}
+                subtitulo={section.subtitulo}
                 titulo={section.titulo}
                 proyectos={withoutGracias(selectByPostObject(proyectos, section.post))}
               />
