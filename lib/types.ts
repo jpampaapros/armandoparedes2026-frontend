@@ -89,7 +89,13 @@ export type GraciasPageSection =
   | { acf_fc_layout: "blog"; titulo?: string; boton?: ACFLink };
 
 export type EntregadosPageSection =
-  | { acf_fc_layout: "banner"; titulo?: string; descripcion?: string; imagen?: ACFImage }
+  | {
+      acf_fc_layout: "banner";
+      titulo?: string;
+      descripcion?: string;
+      /** Campo galería de ACF. */
+      imagen?: ACFList<ACFImage>;
+    }
   | { acf_fc_layout: "proyectos_entregados"; titulo?: string; descripcion?: string };
 
 export type EntregadosGaleriaImagen = {
@@ -107,7 +113,10 @@ export type EntregadosSingleSection =
       icono_area?: ACFImage;
       icono_dormitorios?: ACFImage;
       icono_fecha?: ACFImage;
-      imagen?: ACFImage;
+      imagen?: ACFList<ACFImage>;
+      titulo?: string;
+      distrito?: string;
+      descripcion?: string;
       direccion?: string;
       pisos?: string;
       area?: string;
@@ -118,7 +127,7 @@ export type EntregadosSingleSection =
       color_texto?: string;
       color_iconos?: string;
     }
-  | { acf_fc_layout: "proyectos_venta"; titulo?: string; post?: ACFList<ACFPostObject> };
+  | { acf_fc_layout: "proyectos_venta"; subtitulo?: string; titulo?: string; post?: ACFList<ACFPostObject> };
 
 export type ProyectosPageSection =
   | { acf_fc_layout: "banner"; titulo?: string; imagen?: ACFImage }
@@ -226,7 +235,7 @@ export type Project = {
     general_imagen_hover?: ACFImage | number | string | false | null;
     /** Descripción corta (WYSIWYG) para la fila inferior del card en desktop. */
     descripcion?: string;
-    /** Texto plano ACF para el pill del card (p. ej. «Últimas oficinas»). */
+    /** Etiqueta corta de estado (ej. "ÚLTIMAS OFICINAS"). */
     descripcion_simple?: string;
     metros?: string | number;
     dormitorios?: string | number;

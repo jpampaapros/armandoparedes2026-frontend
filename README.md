@@ -130,7 +130,7 @@ Layouts registrados por mapper:
 | `HomeSectionMapper` | `banner`, `espacios`, `proyectos_venta`, `quien_es_armando`, `proyectos_entregados`, `amigos_beneficios`, `blog` |
 | `ArmandoSectionMapper` | `banner`, `somos_uno`, `mi_vida`, `cada_proyecto`, `encuentra_tu_armando` |
 | `ProyectosPageSectionMapper` | `banner`, `proyectos_lista` |
-| `ProjectSectionMapper` | `banner_proyecto`, `banner_pre_lanzamiento`, `descripcion_proyecto`, `ficha_tecnica`, `ficha_tecnica_detallada`, `video`, `galeria`, `planos`, `mapa`, `formulario_contacto`, `quiero_mas_info`, `mas_proyectos` |
+| `ProjectSectionMapper` | `banner_proyecto`, `banner_pre_lanzamiento`, `descripcion_proyecto`, `ficha_tecnica_detallada`, `video`, `galeria`, `planos`, `mapa`, `formulario_contacto`, `quiero_mas_info`, `mas_proyectos` |
 | `EntregadosPageSectionMapper` | `banner`, `proyectos_entregados` |
 | `EntregadosSingleSectionMapper` | `banner`, `galeria`, `detalle`, `proyectos_venta` |
 | `ReferidosSectionMapper` | `banner_referidos`, `se_parte` |

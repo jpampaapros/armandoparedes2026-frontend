@@ -86,23 +86,17 @@ function buildDefaultSections(
   const image = featuredImageToAcfImage(delivered);
   const sections: EntregadosSingleSection[] = [
     {
-      acf_fc_layout: "banner",
-      titulo: delivered.title.rendered,
-      descripcion: "",
-      imagen: image,
-    },
-    {
-      acf_fc_layout: "galeria",
-      imagenes: image ? [image] : [],
-    },
-    {
       acf_fc_layout: "detalle",
-      imagen: image,
+      imagen: image ? [image] : [],
       direccion: delivered.acf?.distrito,
       pisos: "",
       area: "",
       dormitorios: "",
       fecha: delivered.acf?.ano,
+    },
+    {
+      acf_fc_layout: "galeria",
+      imagenes: image ? [image] : [],
     },
   ];
 

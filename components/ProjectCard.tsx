@@ -6,7 +6,14 @@ import { SmartLink } from "@/components/SmartLink";
 import { getPublicCmsUrl } from "@/lib/urls";
 import type { Project, WPMedia } from "@/lib/types";
 
-function ProjectHoverImage({ value, sizes }: {
+/** Primera etiqueta del WYSIWYG (p. ej. el pill); el resto sigue en la fila inferior de desktop. */
+export function firstDescriptionHtmlBlock(html: string): string {
+  const trimmed = html.trim();
+  const match = trimmed.match(/^<([a-zA-Z][\w-]*)[^>]*>[\s\S]*?<\/\1>/);
+  return match?.[0] ?? trimmed;
+}
+
+export function ProjectHoverImage({ value, sizes }: {
   value: Project["acf"]["general_imagen_hover"];
   sizes: string;
 }) {
