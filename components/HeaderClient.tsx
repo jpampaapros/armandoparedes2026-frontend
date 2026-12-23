@@ -107,12 +107,28 @@ export function HeaderClient({ data }: { data: HeaderData }) {
     setIsOpen(false);
   };
 
-  const menuItems = toArray(data.modal_menu?.menu).filter(({ link }) => {
-    if (!link?.url) return false;
+  const allMenuItems = toArray(data.modal_menu?.menu).filter(({ link }) => Boolean(link?.url?.trim()));
 
-    return link.title?.trim().toLowerCase() !== "armando"
-      && !/\/armando\/?(?:[?#].*)?$/i.test(link.url);
+  const menuItems = allMenuItems.filter(({ link }) => {
+    return (
+      link?.title?.trim().toLowerCase() !== "armando"
+      && !/\/armando\/?(?:[?#].*)?$/i.test(link?.url ?? "")
+    );
   });
+
+  const contactLink = data.main_menu?.contact_link;
+  const desktopNavLinks = [
+    ...allMenuItems.map((item) => item.link),
+    ...(contactLink?.url
+      && !allMenuItems.some(
+        (item) => resolveWordPressUrl(item.link?.url) === resolveWordPressUrl(contactLink.url),
+      )
+      ? [contactLink]
+      : []),
+  ];
+
+  const desktopNavLinkClass =
+    "header-contact-link inline-flex items-center text-13 font-light font-poppins leading-none text-white";
 
   return (
     <>
@@ -141,26 +157,14 @@ export function HeaderClient({ data }: { data: HeaderData }) {
             <HeaderImage image={data.logo} className="block h-auto w-full" priority />
           </Link>
 
-          <div className="hidden items-center gap-12 md:flex">
-            <HeaderLink
-              link={data.main_menu?.contact_link}
-              className="header-contact-link mr-24 inline-flex h-44 items-center justify-center px-24 text-16 leading-none uppercase tracking-[0.04em] text-white"
-            />
-            <button
-              type="button"
-              className="flex h-20 w-29 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-inherit"
-              onClick={openMenu}
-              aria-label="Abrir menú"
-            >
-              <Image
-                src="/images/menu-icon.svg"
-                alt=""
-                className="h-auto w-full"
-                width={29}
-                height={20}
-              />
-            </button>
-          </div>
+          <nav
+            aria-label="Principal"
+            className="hidden items-center gap-32 md:flex lg:gap-40"
+          >
+            {desktopNavLinks.map((link, index) => (
+              <HeaderLink key={`${link?.url ?? index}-${index}`} link={link} className={desktopNavLinkClass} />
+            ))}
+          </nav>
         </div>
       </header>
 

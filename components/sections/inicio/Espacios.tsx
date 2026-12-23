@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ACFIndicator } from "@/lib/types";
 import { CountUpNumber } from "@/components/CountUpNumber";
 
@@ -13,33 +14,45 @@ export function Espacios({ titulo, subtitulo, indicadores, ocultar_en_movil = fa
 
   return (
     <section className={`w-full bg-white px-4 pt-52 md:pt-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}>
-      <div className="mx-auto max-w-1440 px-4 md:px-80">
-        <div className="mx-auto mb-0 max-w-799 text-center md:mb-60">
+      <div className="max-w-1440 px-4 md:px-80">
+        <div className="mb-0 max-w-1296 md:mb-60">
           {subtitulo && (
-            <p className="md:hidden blockmb-5 font-poppins text-14 font-light uppercase tracking-[0.05em] text-near-black md:mb-27 md:text-18">
+            <p className="md:block hidden mb-5 font-poppins text-13 font-light uppercase tracking-[0.05em] text-near-black md:mb-27">
               {subtitulo}
             </p>
           )}
           {titulo && (
-            <h2 className="my-0  font-gotham text-30 font-normal leading-[1.1] md:text-60 [&_strong]:font-medium" dangerouslySetInnerHTML={{ __html: titulo }} />
+            <h2 className="md:block hidden my-0 font-libre-bodoni text-30 [&_*]:font-bold [&_*]:leading-[1.1] md:text-70" dangerouslySetInnerHTML={{ __html: titulo }} />
           )}
         </div>
 
-        <div className="border-t border-b border-near-black pt-32 pb-40 md:py-40 hidden md:block">
+        <div className="pt-32 pb-40 md:py-40 hidden md:block">
           <div className="flex flex-col md:grid md:grid-cols-3 gap-24 md:gap-0">
             {items.map((item, i) => (
-              <div key={i} className={`flex items-center justify-center gap-24 md:gap-0 ${i !== items.length - 1 && 'md:border-r-1'}`}>
-                <div className="flex flex-col items-center md:gap-10">
+              <div key={i} className={`flex items-center justify-center gap-24 md:gap-0 ${i !== items.length - 1 && ''}`}>
+                <div className="flex items-center md:gap-10 border-b border-[#555555]">
+                  {item.icono?.trim() ? (
+                    <Image
+                      src={item.icono.trim()}
+                      alt=""
+                      width={76}
+                      height={76}
+                      className="h-76 w-76 shrink-0 object-contain"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="h-76 w-76 shrink-0 bg-black" aria-hidden />
+                  )}
                   <CountUpNumber
                     value={item.numero}
-                    className="font-gotham text-52 font-bold leading-52 tabular-nums text-peach md:text-100 md:leading-120"
+                    className="font-libre-bodoni text-56 font-bold leading-52 tabular-nums text-black md:text-56 md:leading-120"
                   />
-                  <div className="text-center">
-                    <div className="font-poppins text-16 font-light leading-30 text-black md:text-22">
+                  <div className="">
+                    <div className="font-poppins text-16 font-light leading-30 text-black md:text-17">
                       {item.texto}
                     </div>
                     {item.ubicacion && (
-                      <div className="font-poppins text-14 font-medium leading-20 text-black">
+                      <div className="font-poppins text-15 font-light leading-20 text-[#555555]">
                         {item.ubicacion}
                       </div>
                     )}

@@ -41,7 +41,7 @@
 }
 
 @media (max-width: 767px) {
-  [data-sale-carousel],
+  /* Listado proyectos en venta: tarjeta compacta horizontal (no home carousel). */
   [data-sale-listing] {
     width: calc(382 * var(--fx));
     max-width: 100%;
@@ -50,46 +50,45 @@
     box-sizing: border-box;
   }
 
-  [data-sale-carousel] > .bg-white,
   [data-sale-listing] > .bg-white {
     right: 0;
     top: calc(16 * var(--fx));
   }
 
-  [data-sale-carousel] > .bg-white span,
   [data-sale-listing] > .bg-white span {
     font-size: calc(14 * var(--fx));
     line-height: 1;
   }
 
-  [data-sale-carousel] [data-card-content],
   [data-sale-listing] [data-card-content] {
     gap: calc(6 * var(--fx));
     padding: calc(12 * var(--fx));
     padding-right: calc(60 * var(--fx));
   }
 
-  [data-sale-carousel] h3,
   [data-sale-listing] h3 {
     margin: 0;
     font-size: calc(14 * var(--fx));
     line-height: 1.2;
   }
 
-  [data-sale-carousel] hr,
   [data-sale-listing] hr {
     display: none;
   }
 
-  [data-sale-carousel] [data-card-description],
   [data-sale-listing] [data-card-description] {
     font-size: calc(9 * var(--fx));
     line-height: 1.45;
   }
 
-  [data-sale-carousel] [data-card-description] p,
   [data-sale-listing] [data-card-description] p {
     font-weight: 400;
+  }
+
+  [data-sale-carousel] {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   [data-project-card][data-alternate-image] .project-card-hover-image {
@@ -136,6 +135,11 @@
 
 /* --spacing = --fx: w-264, gap-12, pt-31... quedan en px de diseño proporcional (medidas-proporcionales) en vez de la escala rem de Tailwind. */
 @theme inline {
+  --color-black: #0B0B0B;
+  --color-near-black: #0B0B0B;
+  --color-dark: #0B0B0B;
+  --color-header-bg: #0B0B0B;
+  --color-modal-bg: #0B0B0B;
   --spacing: var(--fx);
   /* Breakpoint extra: md:max-lap: = 768px a 1536px inclusive (max-lap es width < 1537px). No altera sm/md/lg/xl/2xl. */
   --breakpoint-lap: 1537px;
@@ -164,11 +168,92 @@
   --font-sans: var(--font-google-poppins);
   --font-poppins: var(--font-google-poppins);
   --font-ga-maamli: var(--font-google-ga-maamli);
+  --font-libre-bodoni: 'Libre Bodoni', Georgia, serif;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-RegularItalic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-MediumItalic.woff2') format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-SemiBoldItalic.woff2') format('woff2');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  src: url('/fonts/librebodoni/LibreBodoni-BoldItalic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
 }
 
 @font-face {
   font-family: 'Source Sans Pro';
-  src: url('/fonts/source-sans-pro/SourceSansPro-Regular.ttf.woff2') format('woff2');
+  src: url('/fonts/librebodoni/SourceSansPro-Regular.ttf.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;

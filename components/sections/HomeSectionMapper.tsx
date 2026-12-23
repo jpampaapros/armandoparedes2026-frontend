@@ -62,6 +62,7 @@ export function HomeSectionMapper({
             return (
               <ProyectosVenta
                 key={`${section.acf_fc_layout}-${index}`}
+                preTitulo={section.pre_titulo}
                 titulo={section.titulo}
                 proyectos={selectByPostObject(proyectos, section.post)}
                 ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
