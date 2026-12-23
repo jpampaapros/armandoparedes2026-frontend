@@ -8,6 +8,7 @@ import { ProjectFilters, useProjectFilters } from "@/components/ProjectFilters";
 import type { Project } from "@/lib/types";
 
 type ProyectosVentaProps = {
+  preTitulo?: string;
   titulo?: string;
   color_titulo?: string;
   proyectos: Project[];
@@ -16,7 +17,7 @@ type ProyectosVentaProps = {
   ocultar_en_movil?: boolean;
 };
 
-export function ProyectosVenta({ titulo, color_titulo, proyectos, dataLayout, mobileSlider = false, ocultar_en_movil = false }: ProyectosVentaProps) {
+export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dataLayout, mobileSlider = false, ocultar_en_movil = false }: ProyectosVentaProps) {
   const [emblaApi, setEmblaApi] = useState<EmblaCarouselType | null>(null);
   const mobileTitle = titulo?.match(/^(.*?)\s+(en\s+venta)$/i);
   const { filtered, filters } = useProjectFilters(proyectos);
@@ -24,15 +25,20 @@ export function ProyectosVenta({ titulo, color_titulo, proyectos, dataLayout, mo
   return (
     <section data-layout={dataLayout} className={`w-full bg-white pl-15 pr-15 md:px-4 py-52 md:py-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}>
       <div className="mx-auto max-w-1440 px-0 md:px-80">
-        <div className="mb-40 flex flex-col gap-24 md:flex-row md:items-center md:justify-between">
+        {preTitulo && (
+          <p className="mb-16 font-poppins text-13 font-light uppercase tracking-[0.05em] text-[#555555] md:mb-27">
+              {preTitulo}
+          </p>
+        )}
+        <div className="mb-40 flex flex-col gap-24 ">
           {titulo && (
-            <h2 className="my-0 text-center md:text-left font-gotham text-30 font-semibold md:font-bold leading-[1.1] md:text-55"
-            style={{ color: color_titulo || "rgb(116, 140, 164)" }}>
+            <h2 className="my-0 text-left font-libre-bodoni text-38 font-bold leading-[1.1] md:text-55"
+            style={{ color: color_titulo || "#0B0B0B" }}>
               {mobileTitle ? (
                 <>
-                  <span className="block md:hidden">{mobileTitle[1]}</span>
-                  <span className="block md:hidden">{mobileTitle[2]}</span>
-                  <span className="hidden md:inline">{titulo}</span>
+                  {/* <span className="block md:hidden">{mobileTitle[1]}</span>
+                  <span className="block md:hidden">{mobileTitle[2]}</span> */}
+                  <span className="inline">{titulo}</span>
                 </>
               ) : (
                 titulo

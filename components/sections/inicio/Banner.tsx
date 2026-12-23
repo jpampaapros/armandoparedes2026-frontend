@@ -90,7 +90,7 @@ type BannerProps = {
 function processTitle(html?: string) {
   if (!html) return "";
   return html
-    .replace(/<strong>/gi, '<span class="text-slate font-medium">')
+    .replace(/<strong>/gi, '<span class="text-slate font-libre-bodoni font-medium">')
     .replace(/<\/strong>/gi, "</span>");
 }
 
@@ -598,7 +598,7 @@ export function Banner({ titleSlides, imageSlides, ocultar_en_movil = false }: B
         <div className="flex h-[75svh] w-full shrink-0 flex-col items-center pt-[var(--banner-padding-top)] md:h-auto">
           <div
             data-intro-hero
-            className={`mx-auto flex w-full max-w-382 flex-1 flex-col justify-center px-4 text-center transition-opacity duration-500 md:max-w-760 md:flex-none md:px-0 [&_p]:m-0 ${
+            className={`mx-auto flex w-full max-w-382 flex-1 flex-col justify-center px-22 text-center transition-opacity duration-500 md:max-w-760 md:flex-none md:px-0 [&_p]:m-0 ${
               textFading ? "opacity-0" : ""
             }`}
           >
