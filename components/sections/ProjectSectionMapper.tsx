@@ -1,7 +1,6 @@
 import { BannerProyecto } from "@/components/sections/proyecto/BannerProyecto";
 import { BannerPreLanzamiento } from "@/components/sections/proyecto/BannerPreLanzamiento";
 import { DescripcionProyecto } from "@/components/sections/proyecto/DescripcionProyecto";
-import { FichaTecnica } from "@/components/sections/proyecto/FichaTecnica";
 import { FichaTecnicaDetallada } from "@/components/sections/proyecto/FichaTecnicaDetallada";
 import { QuieroMasInfo } from "@/components/sections/proyecto/QuieroMasInfo";
 import { VideoProyecto } from "@/components/sections/proyecto/VideoProyecto";
@@ -67,28 +66,6 @@ export function ProjectSectionMapper({
                 descripcion={section.descripcion}
                 imagen={section.imagen}
                 cambiar_lado={section.cambiar_lado}
-                ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
-              />
-            );
-          case "ficha_tecnica":
-            return (
-              <FichaTecnica
-                key={key}
-                titulo={section.titulo}
-                direccion={section.direccion}
-                pisos={section.pisos}
-                area={section.area}
-                dormitorios={section.dormitorios}
-                brochure={section.brochure}
-                planos={section.planos}
-                color_fondo={section.color_fondo}
-                color_titulo={section.color_titulo}
-                color_iconos={section.color_iconos}
-                color_botones={section.color_botones}
-                icono_direccion={section.icono_direccion}
-                icono_pisos={section.icono_pisos}
-                icono_area={section.icono_area}
-                icono_dormitorios={section.icono_dormitorios}
                 ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
               />
             );
