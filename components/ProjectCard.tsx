@@ -90,8 +90,7 @@ export function ProjectCard({
   const distrito = project._embedded?.["wp:term"]
     ?.flat()
     .find((t) => t.taxonomy === "distrito");
-  const descripcionHtml = project.acf.descripcion?.trim() ?? "";
-  const descripcionBadgeHtml = descripcionHtml ? firstDescriptionHtmlBlock(descripcionHtml) : "";
+  const descripcionSimple = project.acf.descripcion_simple?.trim() ?? "";
 
   return (
     <article
@@ -160,13 +159,14 @@ export function ProjectCard({
         />
       )}
 
-      {descripcionBadgeHtml && saleListing && (
+      {descripcionSimple && saleListing && (
         <div className="bg-white absolute z-10 md:hidden">
           <span
             data-card-description
-            className="font-poppins uppercase leading-none text-white [&_p]:m-0"
-            dangerouslySetInnerHTML={{ __html: descripcionBadgeHtml }}
-          />
+            className="font-poppins uppercase leading-none text-white"
+          >
+            {descripcionSimple}
+          </span>
         </div>
       )}
 
@@ -175,15 +175,14 @@ export function ProjectCard({
         className={`relative z-10 mt-auto flex flex-col gap-16 p-24 md:p-54 ${saleCarousel ? "max-md:gap-0" : ""}`}
       >
         <div className="flex flex-col">
-          {descripcionBadgeHtml && saleCarousel && (
+          {descripcionSimple && saleCarousel && (
             <div
               className="mb-12 w-fit max-w-full rounded border border-white/70 bg-black/30 px-12 py-5 md:mb-20 md:px-14 md:py-6"
               data-card-badge
             >
-              <span
-                className="font-poppins text-11 font-medium uppercase leading-none text-white md:text-13 [&_*]:m-0"
-                dangerouslySetInnerHTML={{ __html: descripcionBadgeHtml }}
-              />
+              <span className="font-poppins text-11 font-medium uppercase leading-none text-white md:text-15">
+                {descripcionSimple}
+              </span>
             </div>
           )}
           <div className="flex items-center justify-between">
@@ -236,7 +235,7 @@ export function ProjectCard({
             )}
             <div
               data-card-description
-              className={`font-poppins text-16 flex gap-5 leading-20 text-white ${sliderCard ? "md:text-13 md:leading-18 inline-flex gap-5" : "md:text-18 md:leading-26"} [&_p]:my-0 ${mobileDescriptionSemibold ? "[&_p]:font-semibold md:[&_p]:font-light" : "[&_p]:font-light"}`}
+              className={`font-poppins text-16 leading-20 text-white ${sliderCard ? "md:text-13 md:leading-18 inline-flex gap-5" : "md:text-18 md:leading-26"} [&_p]:my-0 ${mobileDescriptionSemibold ? "[&_p]:font-semibold md:[&_p]:font-light" : "[&_p]:font-light"}`}
               dangerouslySetInnerHTML={{
                 __html: project.acf.descripcion || "",
               }}

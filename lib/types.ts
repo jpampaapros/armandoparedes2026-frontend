@@ -78,9 +78,9 @@ export type HomeSection =
   | { acf_fc_layout: "proyectos_venta"; pre_titulo?: string; titulo?: string; post?: ACFList<ACFPostObject>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "quien_es_armando"; titulo?: string; imagen_fondo?: ACFImage; descripcion?: string; boton?: ACFLink; ocultar_seccion?: boolean | 0 | 1 | "0" | "1"  }
   | { acf_fc_layout: "proyectos_entregados"; texto?: string; subtitulo?: string; boton?: ACFLink; ocultar_seccion?: boolean | 0 | 1 | "0" | "1"  }
-  | { acf_fc_layout: "amigos_beneficios"; titulo?: string; descripcion?: string; boton?: ACFLink; color_fondo?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
-  | { acf_fc_layout: "blog"; titulo?: string; boton?: ACFLink; ocultar_seccion?: boolean | 0 | 1 | "0" | "1"  }
-  | { acf_fc_layout: "quiero_mas_informacion"; titulo?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
+  | { acf_fc_layout: "amigos_beneficios"; titulo?: string; descripcion?: string; boton?: ACFLink; color_fondo?: string; fondo?: string | ACFImage | false | null; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
+  | { acf_fc_layout: "blog"; texto?: string; titulo?: string; boton?: ACFLink; ocultar_seccion?: boolean | 0 | 1 | "0" | "1"  }
+  | { acf_fc_layout: "quiero_mas_informacion"; titulo?: string; adorno?: string | ACFImage | false | null; texto?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "preguntas_frecuentes"; titulo?: string; preguntas?: ACFList<ContactoPregunta>; color_titulo?: string; color_boton?: string; color_borde?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" };
 
 export type GraciasPageSection =
@@ -193,7 +193,7 @@ export type ProjectCotizador = {
 
 export type ProjectSection =
   | { acf_fc_layout: "banner_proyecto"; badge?: string; badget_color_fondo?: string; distrito?: string; slides?: ACFList<ProjectSlide>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
-  | { acf_fc_layout: "descripcion_proyecto"; titulo?: string; descripcion?: string; imagen?: ACFImage; cambiar_lado?: boolean; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
+  | { acf_fc_layout: "descripcion_proyecto"; titulo?: string; descripcion?: string; descripcion_simple?: string; imagen?: ACFImage; cambiar_lado?: boolean; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "ficha_tecnica"; color_iconos?: string; titulo?: string; color_fondo?: string; color_titulo?: string; color_botones?: string; direccion?: string; pisos?: string; area?: string; dormitorios?: string; brochure?: ACFLink; planos?: ACFLink; icono_direccion?: ACFImage; icono_pisos?: ACFImage; icono_area?: ACFImage; icono_dormitorios?: ACFImage; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "ficha_tecnica_detallada"; imagen?: ACFImage; titulo?: string; info?: ACFList<{ icono?: ACFImage; texto?: string }>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "video"; titulo?: string; imagen_previa?: ACFImage; url_youtube?: string; desactivar_seccion?: boolean; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
@@ -233,6 +233,7 @@ export type Project = {
   acf: {
     general_imagen_mobile?: ACFImage | false | null;
     general_imagen_hover?: ACFImage | number | string | false | null;
+    /** Descripción corta (WYSIWYG) para la fila inferior del card en desktop. */
     descripcion?: string;
     /** Etiqueta corta de estado (ej. "ÚLTIMAS OFICINAS"). */
     descripcion_simple?: string;

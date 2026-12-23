@@ -6,7 +6,7 @@ import { ProyectosEntregados } from "@/components/sections/inicio/ProyectosEntre
 import { AmigosBeneficios } from "@/components/sections/inicio/AmigosBeneficios";
 import { Blog } from "@/components/sections/Blog";
 import { PreguntasFrecuentesProyecto } from "@/components/sections/proyecto/PreguntasFrecuentesProyecto";
-import { ContactoForm } from "@/components/forms/ContactoForm";
+import { QuieroMasInformacion } from "@/components/sections/inicio/QuieroMasInformacion";
 import type { HomeSection, Project, Delivered } from "@/lib/types";
 import { isAcfTrue, selectByPostObject, toArray } from "@/lib/utils";
 
@@ -97,6 +97,7 @@ export function HomeSectionMapper({
                 color_fondo={section.color_fondo}
                 titulo={section.titulo}
                 descripcion={section.descripcion}
+                fondo={section.fondo}
                 boton={section.boton}
                 ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
               />
@@ -105,25 +106,23 @@ export function HomeSectionMapper({
             return (
               <Blog
                 key={`${section.acf_fc_layout}-${index}`}
+                texto={section.texto}
                 titulo={section.titulo}
                 boton={section.boton}
+                layout="home"
                 ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
               />
             );
           case "quiero_mas_informacion":
-            // ACF solo manda `titulo`; el form usa defaults (CF7 4298, distritos/medios) + proyectos del home.
             return (
-              <section
+              <QuieroMasInformacion
                 key={`${section.acf_fc_layout}-${index}`}
-                data-layout="quiero_mas_informacion"
-                className={`w-full bg-white px-24 py-52 md:px-24 md:py-90 ${isAcfTrue(section.ocultar_seccion) ? "hidden md:block" : ""}`}
-              >
-                <ContactoForm
-                  titulo={section.titulo}
-                  proyectos={proyectos}
-                  lead={{ formSource: "Home - Quiero más información" }}
-                />
-              </section>
+                titulo={section.titulo}
+                texto={section.texto}
+                adorno={section.adorno}
+                proyectos={proyectos}
+                ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
+              />
             );
             case "preguntas_frecuentes": {
               // Repetidor ACF `preguntas`: cada fila es { titulo, respuesta }, no un grupo.
@@ -134,13 +133,14 @@ export function HomeSectionMapper({
               return (
                 <PreguntasFrecuentesProyecto
                   key={`${section.acf_fc_layout}-${index}`}
+                  layout="home"
                   titulo={section.titulo}
                   preguntas={preguntas}
                   color_boton={section.color_boton}
                   color_titulo={section.color_titulo}
                   ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
                   color_borde={section.color_borde}
-                  margin={'md:mb-90 mb-52'}
+                  margin="mb-0"
                 />
               );
             }

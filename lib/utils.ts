@@ -1,6 +1,21 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import type { ACFList, ACFPostObject } from "./types";
+import type { ACFImage, ACFList, ACFPostObject } from "./types";
+
+/** URL de imagen ACF (string, objeto con `url` / `source_url`, o vacío). */
+export function resolveAcfMediaUrl(
+  value?: string | ACFImage | false | null,
+): string | undefined {
+  if (value == null || value === false) return undefined;
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    return trimmed || undefined;
+  }
+  const url = value.url?.trim();
+  if (url) return url;
+  const sourceUrl = (value as { source_url?: string }).source_url?.trim();
+  return sourceUrl || undefined;
+}
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
