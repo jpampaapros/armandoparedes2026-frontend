@@ -1,7 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { resolveWordPressUrl } from "@/lib/urls";
-import { ChevronLeft } from "@/components/icons/ChevronLeft";
-import { ChevronRight } from "@/components/icons/ChevronRight";
 import type { ACFLink, Delivered } from "@/lib/types";
 
 function sortDeliveredByYear(list: Delivered[]) {
@@ -41,16 +40,40 @@ function resolveNavLink(
   };
 }
 
+type NavArrowProps = {
+  link?: ACFLink;
+  icon: string;
+  label: string;
+};
+
+function NavArrow({ link, icon, label }: NavArrowProps) {
+  const image = (
+    <Image src={icon} alt="" width={20} height={20} className="block size-19.5" />
+  );
+
+  if (!link?.url) {
+    return <span className="invisible">{image}</span>;
+  }
+
+  return (
+    <Link
+      href={resolveWordPressUrl(link.url)}
+      target={link.target || undefined}
+      prefetch={false}
+      aria-label={label}
+      className="-m-6 p-6 opacity-80 transition-opacity hover:opacity-100"
+    >
+      {image}
+    </Link>
+  );
+}
+
 type NavegacionProps = {
   current: Delivered;
   entregados: Delivered[];
-  color_fondo?: string;
 };
 
-export function Navegacion({ current, entregados, color_fondo }: NavegacionProps) {
-  const textColor = current.slug?.includes("pasaje-vanderghen")
-    ? "text-white"
-    : "text-black";
+export function Navegacion({ current, entregados }: NavegacionProps) {
   const prev = resolveNavLink(
     current,
     entregados,
@@ -64,61 +87,32 @@ export function Navegacion({ current, entregados, color_fondo }: NavegacionProps
     "next"
   );
 
-  const year = current.acf?.ano ?? "";
-  const subtitle = current.acf?.distrito
-    ? `${current.title.rendered}, ${current.acf.distrito}`
-    : current.title.rendered;
+  const year = current.acf?.ano;
 
+  // En mobile el header fijo mide 80 y el body solo compensa 55: pt-49 = 25 tapados + 24 visibles.
   return (
     <nav
       data-section="navegacion"
-      className="h-87 w-full px-10 md:px-80"
-      style={color_fondo ? { backgroundColor: color_fondo } : { backgroundColor: "#dda783" }}
+      aria-label="Navegación entre proyectos entregados"
+      className="flex flex-col gap-10 bg-[#e0e0e0] px-16 pb-24 pt-49 font-poppins md:px-80 md:pt-24"
     >
-      <div className="mx-auto flex h-full max-w-1440 items-center justify-between gap-16">
-        <div className="flex-1">
-          {prev?.url ? (
-            <Link
-              href={resolveWordPressUrl(prev.url)}
-              target={prev.target || undefined}
-              prefetch={false}
-              className={`group inline-flex items-center justify-end gap-10 transition-opacity hover:opacity-70 ${textColor}`}
-            >
-              <ChevronLeft className="h-24 w-24" />
-            </Link>
-          ) : (
-            <span className="invisible flex items-center gap-10">
-              <ChevronLeft className="h-24 w-24" />
-            </span>
-          )}
-        </div>
-
-        <div className={`flex flex-col items-center gap-4 text-center ${textColor}`}>
+      <div className="flex items-center gap-10">
+        <div className="flex min-w-0 flex-1 flex-col gap-7">
           {year && (
-            <span className="font-poppins text-16 font-light">{year}</span>
+            <p className="m-0 text-13 font-bold leading-18 text-[#999]">{year}</p>
           )}
-          <span className="font-poppins text-20 font-semibold italic leading-22 md:text-22">
-            {subtitle}
-          </span>
+          <p className="m-0 text-24 font-bold leading-29 text-[#555]">
+            {current.title.rendered}
+          </p>
         </div>
 
-        <div className="flex-1 text-right">
-          {next?.url ? (
-            <Link
-              href={resolveWordPressUrl(next.url)}
-              target={next.target || undefined}
-              prefetch={false}
-              className={`group inline-flex items-center justify-end gap-10 transition-opacity hover:opacity-70 ${textColor}`}
-            >
-              <ChevronRight className="h-24 w-24" />
-            </Link>
-          ) : (
-            <span className="invisible inline-flex items-center gap-10">
-              <ChevronRight className="h-24 w-24" />
-            </span>
-          )}
+        <div className="flex shrink-0 items-center gap-12">
+          <NavArrow link={prev} icon="/icons/nav-arrow-back.svg" label="Proyecto anterior" />
+          <NavArrow link={next} icon="/icons/nav-arrow-forward.svg" label="Proyecto siguiente" />
         </div>
       </div>
+
+      <div className="h-px w-full bg-[#9a9a9a]/60" />
     </nav>
   );
 }

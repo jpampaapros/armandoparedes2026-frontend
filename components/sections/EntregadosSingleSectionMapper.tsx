@@ -1,6 +1,5 @@
-import { Banner } from "@/components/sections/entregados/Banner";
-import { Galeria } from "@/components/sections/entregados/Galeria";
 import { Detalle } from "@/components/sections/entregados/Detalle";
+import { Galeria } from "@/components/sections/entregados/Galeria";
 import { Navegacion } from "@/components/sections/entregados/Navegacion";
 import { ProyectosVentaEntregados } from "@/components/sections/entregados/ProyectosVentaEntregados";
 import type { Delivered, EntregadosSingleSection, Project } from "@/lib/types";
@@ -27,18 +26,39 @@ export function EntregadosSingleSectionMapper({
   sections,
   proyectos,
 }: EntregadosSingleSectionMapperProps) {
+  const detalle = sections.find((section) => section.acf_fc_layout === "detalle");
+  const banner = sections.find((section) => section.acf_fc_layout === "banner");
+
+  // El bloque "banner" se está retirando del CMS: sus campos pasaron a "detalle". Mientras un
+  // proyecto no tenga la descripción cargada en "detalle", se completa con lo que quede en "banner".
+  const migrado = Boolean(stripHtml(detalle?.descripcion));
+  const imagenes = [...toArray(detalle?.imagen), ...(!migrado && banner?.imagen ? [banner.imagen] : [])]
+    .filter((imagen, i, todas) => imagen?.url && todas.findIndex(({ url }) => url === imagen.url) === i);
+
+  // Sin migrar, "detalle" va después de la galería: el hero toma el lugar del primero de los dos.
+  const heroIndex = sections.findIndex(
+    ({ acf_fc_layout }) => acf_fc_layout === "detalle" || acf_fc_layout === "banner",
+  );
+
   return (
     <>
-      <Navegacion current={current} entregados={entregados} color_fondo={current.acf?.color_barra_navegacion} />
+      <Navegacion current={current} entregados={entregados} />
       {sections.map((section, index) => {
         switch (section.acf_fc_layout) {
           case "banner":
+          case "detalle":
+            if (index !== heroIndex) return null;
             return (
-              <Banner
-                key={`${section.acf_fc_layout}-${index}`}
-                titulo={section.titulo}
-                descripcion={section.descripcion}
-                imagen={section.imagen}
+              <Detalle
+                key="detalle"
+                titulo={detalle?.titulo || current.title.rendered}
+                ano={current.acf?.ano}
+                distrito={detalle?.distrito || current.acf?.distrito}
+                descripcion={migrado ? detalle?.descripcion : banner?.descripcion}
+                imagenes={imagenes}
+                ficha={detalle}
+                // El `color_fondo` de los no migrados es el gris de la sección anterior.
+                color_fondo={(migrado && detalle?.color_fondo) || current.acf?.color_barra_navegacion}
               />
             );
           case "galeria":
@@ -46,27 +66,6 @@ export function EntregadosSingleSectionMapper({
               <Galeria
                 key={`${section.acf_fc_layout}-${index}`}
                 imagenes={toArray(section.imagenes)}
-              />
-            );
-          case "detalle":
-            return (
-              <Detalle
-                key={`${section.acf_fc_layout}-${index}`}
-                imagen={section.imagen}
-                direccion={section.direccion}
-                pisos={section.pisos}
-                area={section.area}
-                dormitorios={section.dormitorios}
-                fecha={section.fecha}
-                icono_direccion={section.icono_direccion ?? section.icono_direccion1}
-                icono_pisos={section.icono_pisos}
-                icono_area={section.icono_area}
-                icono_dormitorios={section.icono_dormitorios}
-                icono_fecha={section.icono_fecha}
-                color_fondo={section.color_fondo}
-                color_titulo={section.color_titulo}
-                color_texto={section.color_texto}
-                color_iconos={section.color_iconos}
               />
             );
           case "proyectos_venta":

@@ -113,7 +113,10 @@ export type EntregadosSingleSection =
       icono_area?: ACFImage;
       icono_dormitorios?: ACFImage;
       icono_fecha?: ACFImage;
-      imagen?: ACFImage;
+      imagen?: ACFList<ACFImage>;
+      titulo?: string;
+      distrito?: string;
+      descripcion?: string;
       direccion?: string;
       pisos?: string;
       area?: string;
