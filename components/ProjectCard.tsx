@@ -6,6 +6,13 @@ import { SmartLink } from "@/components/SmartLink";
 import { getPublicCmsUrl } from "@/lib/urls";
 import type { Project, WPMedia } from "@/lib/types";
 
+/** Primera etiqueta del WYSIWYG (p. ej. el pill); el resto sigue en la fila inferior de desktop. */
+function firstDescriptionHtmlBlock(html: string): string {
+  const trimmed = html.trim();
+  const match = trimmed.match(/^<([a-zA-Z][\w-]*)[^>]*>[\s\S]*?<\/\1>/);
+  return match?.[0] ?? trimmed;
+}
+
 function ProjectHoverImage({ value, sizes }: {
   value: Project["acf"]["general_imagen_hover"];
   sizes: string;
@@ -79,10 +86,12 @@ export function ProjectCard({
   const image = project._embedded?.["wp:featuredmedia"]?.[0];
   const mobileImage = saleCarousel || saleListing ? project.acf.general_imagen_mobile : undefined;
   const mobileImageUrl = mobileImage ? mobileImage.url : undefined;
-  const imageSizes = saleCarousel ? "(max-width: 768px) 382px, 474px" : "(max-width: 768px) 382px, 584px";
+  const imageSizes = saleCarousel ? "(max-width: 768px) 382px, 817px" : "(max-width: 768px) 382px, 584px";
   const distrito = project._embedded?.["wp:term"]
     ?.flat()
     .find((t) => t.taxonomy === "distrito");
+  const descripcionHtml = project.acf.descripcion?.trim() ?? "";
+  const descripcionBadgeHtml = descripcionHtml ? firstDescriptionHtmlBlock(descripcionHtml) : "";
 
   return (
     <article
@@ -95,7 +104,7 @@ export function ProjectCard({
         saleListing
           ? "h-465 md:h-584"
           : saleCarousel
-            ? "h-465 md:w-474 md:h-641"
+            ? "h-370 md:w-817 md:h-665"
             : compact
               ? "h-430 md:max-w-630 md:h-680"
               : "h-465 md:max-w-630 md:h-825 md:max-lap:h-640"
@@ -106,7 +115,14 @@ export function ProjectCard({
           {mobileImageUrl && (
             <source
               media="(max-width: 767px)"
-              srcSet={getImageProps({ src: mobileImageUrl, alt: "", fill: true, sizes: imageSizes }).props.srcSet}
+              srcSet={
+                getImageProps({
+                  src: mobileImageUrl,
+                  alt: "",
+                  fill: true,
+                  sizes: imageSizes,
+                }).props.srcSet
+              }
               sizes={imageSizes}
             />
           )}
@@ -122,7 +138,11 @@ export function ProjectCard({
 
       <ProjectHoverImage
         value={project.acf.general_imagen_hover}
-        sizes={saleCarousel ? "(max-width: 768px) 382px, 474px" : "(max-width: 768px) 382px, 630px"}
+        sizes={
+          saleCarousel
+            ? "(max-width: 768px) 382px, 817px"
+            : "(max-width: 768px) 382px, 630px"
+        }
       />
 
       {/* Velo negro del diseño: arranca transparente arriba y oscurece el tercio inferior
@@ -140,42 +160,95 @@ export function ProjectCard({
         />
       )}
 
-      {distrito && (
-        <div className={`absolute right-0 md:right-16 top-16 z-10 flex items-center justify-center bg-white ${sliderCard ? "px-24" : "px-24"} py-4 md:right-20 md:top-61 md:py-8`}>
-          {/* Poppins reserva aire sobre la mayúscula y bajo la línea base. Sin este recorte,
-              items-center centra esa caja vacía y "Miraflores" se ve alto. */}
-          <span className={`font-poppins text-16 font-medium leading-none text-near-black [text-box:trim-both_cap_alphabetic] ${saleCarousel ? "":"md:text-16"}`}>
-            {distrito.name}
-          </span>
+      {descripcionBadgeHtml && saleListing && (
+        <div className="bg-white absolute z-10 md:hidden">
+          <span
+            data-card-description
+            className="font-poppins uppercase leading-none text-white [&_p]:m-0"
+            dangerouslySetInnerHTML={{ __html: descripcionBadgeHtml }}
+          />
         </div>
       )}
 
-      <div data-card-content className="relative z-10 mt-auto flex flex-col gap-16 p-24 md:p-54">
+      <div
+        data-card-content
+        className={`relative z-10 mt-auto flex flex-col gap-16 p-24 md:p-54 ${saleCarousel ? "max-md:gap-0" : ""}`}
+      >
         <div className="flex flex-col">
-          <h3 className={`mb-20 font-gotham text-26 font-bold uppercase leading-33 text-white ${sliderCard ? "md:text-25" : "md:text-25"}`}>
-            {project.title.rendered}
-          </h3>
+          {descripcionBadgeHtml && saleCarousel && (
+            <div
+              className="mb-12 w-fit max-w-full rounded border border-white/70 bg-black/30 px-12 py-5 md:mb-20 md:px-14 md:py-6"
+              data-card-badge
+            >
+              <span
+                className="font-poppins text-11 font-medium uppercase leading-none text-white md:text-13 [&_*]:m-0"
+                dangerouslySetInnerHTML={{ __html: descripcionBadgeHtml }}
+              />
+            </div>
+          )}
+          <div className="flex items-center justify-between">
+            <h3
+              className={`mb-20 text-26 leading-33 text-white ${
+                saleCarousel ? "normal-case font-libre-bodoni font-regular max-md:mb-16" : "uppercase"
+              } ${sliderCard ? "md:text-25" : "md:text-25 font-bold font-gotham"}`}
+            >
+              {project.title.rendered}
+            </h3>
+            <SmartLink
+              link={{
+                title: "Ver proyecto",
+                url: `/proyectos/${project.slug}`,
+                target: "",
+              }}
+              className={`${saleCarousel || saleListing ? "hidden md:inline-flex" : "inline-flex"} relative z-30 h-50 w-full 
+              items-center justify-end px-10 font-poppins text-white transition-colors duration-500 ease-out motion-reduce:transition-none md:w-250 ${sliderCard ? "md:text-13 font-light" : "md:text-16 font-semibold"}`}
+            >
+              Ver proyecto &rarr;
+            </SmartLink>
+          </div>
           <hr className="my-0 h-px w-full border-0 bg-white" />
+          {saleCarousel && (
+            <div className="flex items-center justify-between pt-12 md:hidden">
+              {distrito && (
+                <span className="font-poppins text-17 font-medium leading-none text-white [text-box:trim-both_cap_alphabetic]">
+                  {distrito.name}
+                </span>
+              )}
+              <SmartLink
+                link={{
+                  title: "Ver proyecto",
+                  url: `/proyectos/${project.slug}`,
+                  target: "",
+                }}
+                className="relative z-30 inline-flex h-50 shrink-0 items-center justify-end px-10 font-poppins text-16 font-semibold text-white transition-colors duration-500 ease-out motion-reduce:transition-none"
+              >
+                Ver proyecto &rarr;
+              </SmartLink>
+            </div>
+          )}
+          <div className="hidden items-center justify-between pt-16 md:flex">
+            {distrito && (
+              <span
+                className={`font-poppins text-17 font-medium leading-none text-white [text-box:trim-both_cap_alphabetic] ${saleCarousel ? "" : "md:text-16"}`}
+              >
+                {distrito.name}
+              </span>
+            )}
+            <div
+              data-card-description
+              className={`font-poppins text-16 flex gap-5 leading-20 text-white ${sliderCard ? "md:text-13 md:leading-18 inline-flex gap-5" : "md:text-18 md:leading-26"} [&_p]:my-0 ${mobileDescriptionSemibold ? "[&_p]:font-semibold md:[&_p]:font-light" : "[&_p]:font-light"}`}
+              dangerouslySetInnerHTML={{
+                __html: project.acf.descripcion || "",
+              }}
+            />
+          </div>
         </div>
-        <div data-card-description className={`font-poppins text-16 leading-20 text-white ${sliderCard ? "md:text-18 md:leading-26" : "md:text-18 md:leading-26"} [&_p]:my-0 ${mobileDescriptionSemibold ? "[&_p]:font-semibold md:[&_p]:font-light" : "[&_p]:font-light"}`}
-          dangerouslySetInnerHTML={{ __html: project.acf.descripcion || "" }}
-        />
-        <SmartLink
-          link={{
-            title: "Ver proyecto",
-            url: `/proyectos/${project.slug}`,
-            target: "",
-          }}
-          className={`${saleCarousel || saleListing ? "hidden md:inline-flex" : "inline-flex"} h-50 w-full items-center justify-center border border-white px-10 font-poppins text-16 font-semibold text-white transition-colors duration-500 ease-out hover:text-card-dark hover:bg-white group-hover:text-card-dark group-hover:bg-white motion-reduce:transition-none md:w-250 ${sliderCard ? "md:text-16" : "md:text-16"}`}
-        >
-          Ver proyecto
-        </SmartLink>
       </div>
       {(saleCarousel || saleListing) && (
         // Enlace que cubre toda la tarjeta: clicleable completo en móvil y desktop.
         <SmartLink
           link={{ title: "Ver proyecto", url: `/proyectos/${project.slug}` }}
-          className="absolute inset-0 z-20 text-white"
+          className={`absolute inset-0 z-20 text-white ${saleCarousel ? "hidden md:block" : ""}`}
         >
           <span className="sr-only">Ver proyecto {project.title.rendered}</span>
           {/* El "+" solo se muestra en móvil; en desktop el diseño usa el botón "Ver proyecto". */}
@@ -190,7 +263,12 @@ export function ProjectCard({
               fill="none"
               className="h-30 w-30"
             >
-              <path d="M16 2v28M2 16h28" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path
+                d="M16 2v28M2 16h28"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
             </svg>
           </span>
         </SmartLink>

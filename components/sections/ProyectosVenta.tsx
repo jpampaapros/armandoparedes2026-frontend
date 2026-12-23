@@ -79,7 +79,7 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
             ) : (
               <div className="flex flex-col items-center gap-14 md:hidden">
                 {filtered.map((project) => (
-                  <ProjectCard key={project.id} project={project} saleCarousel />
+                  <ProjectCard key={project.id} project={project} mobileDescriptionSemibold saleCarousel />
                 ))}
               </div>
             )}
@@ -87,7 +87,7 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
             <EmblaSlider
               slides={filtered}
               slidesPerView={1}
-              slideClassName="md:basis-494! md:pr-20"
+              slideClassName="md:basis-817! md:pr-20"
               gap={0}
               showArrows={false}
               onApiReady={setEmblaApi}
@@ -98,7 +98,7 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
               )}
             />
 
-            <button
+            {/* <button
               type="button"
               onClick={() => emblaApi?.scrollPrev()}
               aria-label="Slide anterior"
@@ -117,7 +117,7 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
               <svg aria-hidden="true" width="24" height="43" viewBox="0 0 24 43" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M2 2L21 21.5L2 41" stroke="white" strokeWidth="3" />
               </svg>
-            </button>
+            </button> */}
           </div>
           </>
         )}
