@@ -11,7 +11,10 @@ type WordPressHomePage = WordPressPage<HomeSection>;
 async function getHomePage(): Promise<WordPressHomePage | null> {
   try {
     const wordpress = createWordPressRestClient({
-      cache: { revalidate: 3600, tags: ["wordpress-content"] },
+      cache:
+        process.env.NODE_ENV === "development"
+          ? { dynamic: true }
+          : { revalidate: 3600, tags: ["wordpress-content"] },
     });
     return await wordpress.request<WordPressHomePage>(
       "/wp-json/wp/v2/pages/9?_fields=acf_full",

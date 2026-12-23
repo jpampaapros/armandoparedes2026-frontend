@@ -8,7 +8,8 @@ import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { TERMS_MESSAGE, emailRules, nameRules, phoneRules, requiredRules } from "@/lib/form-validation";
 import type { LeadContext, LeadFormValues } from "@/lib/lead";
 import { useIsClient } from "@/hooks/useIsClient";
-import type { ContactoPageFields, Project } from "@/lib/types";
+import type { ACFImage, ContactoPageFields, Project } from "@/lib/types";
+import { resolveAcfMediaUrl } from "@/lib/utils";
 
 const BORDER_COLOR = "#E3E4E2";
 const ERROR_BORDER_COLOR = "#B91C1C";
@@ -37,7 +38,32 @@ function districtFor(project: Project) {
   )?.name;
 }
 
-type Props = ContactoPageFields & { proyectos?: Project[]; lead?: LeadContext };
+/** Dos líneas del título en mobile (Figma `20147:23431`). */
+function splitHomeTitle(title: string): [string, string] {
+  const trimmed = title.trim();
+  const breakAt = trimmed.toLowerCase().indexOf("información");
+  if (breakAt > 0) {
+    return [trimmed.slice(0, breakAt).trimEnd(), trimmed.slice(breakAt).trim()];
+  }
+  const lastSpace = trimmed.lastIndexOf(" ");
+  if (lastSpace > 0) {
+    return [trimmed.slice(0, lastSpace), trimmed.slice(lastSpace + 1)];
+  }
+  return [trimmed, ""];
+}
+
+const homeLineLabelClass = "font-poppins text-13 font-light leading-18 text-[#555555]";
+const homeLineControlClass =
+  "min-h-0 w-full border-0 bg-transparent p-0 font-poppins text-15 font-light leading-20 text-[#0B0B0B] outline-none placeholder:text-[#999999] md:text-15";
+const homeLineFieldWrap = "flex flex-col gap-8 border-b border-[#aeaeae] pb-6";
+
+type Props = ContactoPageFields & {
+  proyectos?: Project[];
+  lead?: LeadContext;
+  variant?: "default" | "home";
+  texto?: string;
+  adorno?: string | ACFImage | false | null;
+};
 
 export function ContactoForm({
   titulo = "Quiero más información",
@@ -46,6 +72,9 @@ export function ContactoForm({
   medios,
   proyectos = [],
   lead,
+  variant = "default",
+  texto,
+  adorno,
 }: Props) {
   const { register, handleSubmit, control, formState: { errors } } = useForm<LeadFormValues>({
     defaultValues: {
@@ -65,56 +94,238 @@ export function ContactoForm({
     await submit(values);
   };
 
+  const adornoUrl = resolveAcfMediaUrl(adorno);
+  const isHome = variant === "home";
+
+  const formContent = (
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className={isHome ? "flex w-full flex-col gap-32" : "mt-24 flex flex-col gap-16 md:mt-44 md:gap-24"}>
+        {isHome ? (
+          <>
+            <div className="grid grid-cols-1 gap-32 lg:grid-cols-2 lg:gap-20">
+              <HomeLineField id="contacto-nombres" label="Nombre" error={errors.nombres}>
+                <input
+                  id="contacto-nombres"
+                  type="text"
+                  placeholder="Escribe aquí"
+                  aria-invalid={errors.nombres ? "true" : "false"}
+                  aria-describedby="contacto-nombres-error"
+                  className={homeLineControlClass}
+                  {...register("nombres", nameRules)}
+                />
+              </HomeLineField>
+              <HomeLineField id="contacto-apellido" label="Apellido" error={errors.apellido}>
+                <input
+                  id="contacto-apellido"
+                  type="text"
+                  placeholder="Escribe aquí"
+                  aria-invalid={errors.apellido ? "true" : "false"}
+                  aria-describedby="contacto-apellido-error"
+                  className={homeLineControlClass}
+                  {...register("apellido", nameRules)}
+                />
+              </HomeLineField>
+              <HomeLineField id="contacto-correo" label="Correo electrónico" error={errors.correo}>
+                <input
+                  id="contacto-correo"
+                  type="email"
+                  placeholder="Escribe aquí"
+                  aria-invalid={errors.correo ? "true" : "false"}
+                  aria-describedby="contacto-correo-error"
+                  className={homeLineControlClass}
+                  {...register("correo", emailRules)}
+                />
+              </HomeLineField>
+              <HomeLineField id="contacto-celular" label="Celular" error={errors.celular}>
+                <input
+                  id="contacto-celular"
+                  type="tel"
+                  inputMode="numeric"
+                  placeholder="+51 999 999 999"
+                  maxLength={11}
+                  aria-invalid={errors.celular ? "true" : "false"}
+                  aria-describedby="contacto-celular-error"
+                  className={homeLineControlClass}
+                  {...register("celular", phoneRules)}
+                />
+              </HomeLineField>
+            </div>
+            <SelectField
+              variant="home"
+              label="Estoy buscando depa en"
+              name="distrito"
+              values={options(distritos, DEFAULT_DISTRICTS)}
+              register={register}
+              error={errors.distrito}
+              classes={{ fieldClass, labelClass, controlClass }}
+            />
+            <SelectField
+              variant="home"
+              label="Me interesa este proyecto"
+              name="proyecto"
+              values={proyectos.map((p) => `${p.title.rendered}${districtFor(p) ? ` - ${districtFor(p)}` : ""}`)}
+              register={register}
+              error={errors.proyecto}
+              classes={{ fieldClass, labelClass, controlClass }}
+            />
+            <SelectField
+              variant="home"
+              label="Me enteré del proyecto en"
+              name="medio"
+              values={options(medios, DEFAULT_SOURCES)}
+              register={register}
+              error={errors.medio}
+              classes={{ fieldClass, labelClass, controlClass }}
+            />
+            <div className="flex flex-col gap-32 lg:gap-16">
+              <Consent name="terminos" required control={control} idPrefix="contacto-home">
+                Acepto las <Link href="/politica-de-privacidad" className="form-legal-link">Políticas de Privacidad</Link>
+              </Consent>
+              <Consent name="marketing" control={control} idPrefix="contacto-home">
+                Autorizo el uso de mis datos para fines de marketing
+              </Consent>
+            </div>
+            <button
+              type="submit"
+              disabled={isPending || !isClient}
+              className="flex h-48 w-full cursor-pointer items-center justify-center rounded-4 bg-[#0B0B0B] px-21 py-13 font-poppins text-17 font-light leading-22 text-white transition-opacity hover:opacity-90 disabled:opacity-50 lg:h-auto lg:max-w-230"
+            >
+              {isPending ? "Enviando..." : "Enviar"}
+            </button>
+          </>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 gap-16 md:grid-cols-2">
+              {([
+                ["nombres", "Nombres*", "text", nameRules], ["apellido", "Apellido*", "text", nameRules],
+                ["correo", "Correo electrónico*", "email", emailRules],
+              ] as const).map(([name, label, type, rules]) => (
+                <div key={name} className="flex flex-col gap-6">
+                  <label htmlFor={`contacto-${name}`} className={labelClass}>{label}</label>
+                  <div className={fieldClass} style={fieldBorder(errors[name])}>
+                    <input id={`contacto-${name}`} type={type} aria-invalid={errors[name] ? "true" : "false"} aria-describedby={`contacto-${name}-error`} className={controlClass} {...register(name, rules)} />
+                  </div>
+                  <FieldError id={`contacto-${name}-error`} error={errors[name]} />
+                </div>
+              ))}
+              <div className="flex flex-col gap-6">
+                <label htmlFor="contacto-celular" className={labelClass}>Celular*</label>
+                <div className="flex h-50">
+                  <div className="flex shrink-0 items-center gap-5 border border-r-0 border-light-gray px-9" style={fieldBorderColor(errors.celular)} aria-label="Prefijo Perú +51">
+                    <Image unoptimized src="/images/formulario-modal/bandera-peru.svg" alt="Perú" width={20} height={15} />
+                    <span className="sr-only">+51</span>
+                  </div>
+                  <div className={`${fieldClass} min-w-0 flex-1`} style={fieldBorder(errors.celular)}>
+                    <input id="contacto-celular" type="tel" inputMode="numeric" maxLength={11} aria-invalid={errors.celular ? "true" : "false"} aria-describedby="contacto-celular-error" className={controlClass} {...register("celular", phoneRules)} />
+                  </div>
+                </div>
+                <FieldError id="contacto-celular-error" error={errors.celular} />
+              </div>
+              <SelectField label="Estoy buscando depa en" name="distrito" values={options(distritos, DEFAULT_DISTRICTS)} register={register} error={errors.distrito} classes={{ fieldClass, labelClass, controlClass }} />
+              <SelectField label="Me interesa este proyecto" name="proyecto" values={proyectos.map((p) => `${p.title.rendered}${districtFor(p) ? ` - ${districtFor(p)}` : ""}`)} register={register} error={errors.proyecto} classes={{ fieldClass, labelClass, controlClass }} />
+              <div className="md:col-span-2">
+                <SelectField label="Me enteré del proyecto en" name="medio" values={options(medios, DEFAULT_SOURCES)} register={register} error={errors.medio} classes={{ fieldClass, labelClass, controlClass }} />
+              </div>
+            </div>
+
+            <p className="m-0 font-poppins text-12 text-near-black">* Campos obligatorios</p>
+
+            <div className="flex flex-col gap-14">
+              <Consent name="terminos" required control={control}>He leído y acepto las <Link href="/politica-de-privacidad" className="form-legal-link">Políticas de Privacidad</Link>.</Consent>
+              <Consent name="marketing" control={control}>Autorizo a Armando Paredes para que realice las actividades de prospección comercial y marketing descritas en las <Link href="/politica-de-privacidad" className="form-legal-link">Políticas de Privacidad</Link>.</Consent>
+            </div>
+
+            <button type="submit" disabled={isPending || !isClient} className="mx-auto mt-30 flex h-50 cursor-pointer w-full items-center justify-center bg-slate font-gotham text-16 font-bold uppercase text-white transition-opacity hover:opacity-90 disabled:opacity-50 md:text-18">
+              {isPending ? "Enviando..." : "Enviar"}
+            </button>
+          </>
+        )}
+        {status && <p role="status" className={`m-0 text-14 ${isHome ? "" : "text-center"} ${status.ok ? "text-green-700" : "text-red-700"}`}>{status.message}</p>}
+      </form>
+  );
+
+  if (isHome) {
+    const heading = titulo?.trim() || "Quiero más información";
+    const body = texto?.trim() || "Cuéntanos qué buscas y te escribimos.";
+    const [titleLine1, titleLine2] = splitHomeTitle(heading);
+    return (
+      <div className="mx-auto flex w-full max-w-1296 flex-col gap-48 lg:flex-row lg:items-start">
+        <header className="flex w-full flex-col items-center gap-16 lg:hidden">
+          {adornoUrl ? (
+            <DeviceAdorno src={adornoUrl} className="size-132 object-cover" />
+          ) : null}
+          <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">CONTACTO</p>
+          <h2 className="m-0 text-center font-libre-bodoni text-46 font-bold leading-[1.04] text-[#0B0B0B]">
+            <span className="block">{titleLine1}</span>
+            {titleLine2 ? <span className="block">{titleLine2}</span> : null}
+          </h2>
+          <p className="m-0 text-center font-poppins text-15 font-light leading-[1.2] text-[#0B0B0B]">
+            {body}
+          </p>
+          <span className="block h-px w-90 shrink-0 bg-[#aeaeae]" aria-hidden />
+        </header>
+
+        <aside className="hidden w-full flex-col gap-50 lg:flex lg:w-401 lg:shrink-0">
+          <div className="flex flex-col gap-10">
+            <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">CONTACTO</p>
+            <h2 className="m-0 font-libre-bodoni text-50 font-bold leading-58 text-[#0B0B0B]">
+              {heading}
+            </h2>
+            <p className="m-0 font-poppins text-15 font-light leading-20 text-[#0B0B0B]">{body}</p>
+          </div>
+          {adornoUrl ? (
+            <DeviceAdorno src={adornoUrl} className="h-auto w-full max-w-401 object-contain" />
+          ) : null}
+        </aside>
+        <div className="hidden w-px shrink-0 self-stretch bg-[#aeaeae] lg:block" aria-hidden />
+        <div className="min-w-0 flex-1 lg:pl-0">{formContent}</div>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-auto max-w-895">
       <h2 className="mb-0 text-center font-gotham text-36 font-bold leading-tight text-slate md:text-50">{titulo}</h2>
+      {formContent}
+    </div>
+  );
+}
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-24 flex flex-col gap-16 md:mt-44 md:gap-24">
-        <div className="grid grid-cols-1 gap-16 md:grid-cols-2">
-          {([
-            ["nombres", "Nombres*", "text", nameRules], ["apellido", "Apellido*", "text", nameRules],
-            ["correo", "Correo electrónico*", "email", emailRules],
-          ] as const).map(([name, label, type, rules]) => (
-            <div key={name} className="flex flex-col gap-6">
-              <label htmlFor={`contacto-${name}`} className={labelClass}>{label}</label>
-              <div className={fieldClass} style={fieldBorder(errors[name])}>
-              <input id={`contacto-${name}`} type={type} aria-invalid={errors[name] ? "true" : "false"} aria-describedby={`contacto-${name}-error`} className={controlClass} {...register(name, rules)} />
-              </div>
-              <FieldError id={`contacto-${name}-error`} error={errors[name]} />
-            </div>
-          ))}
-          <div className="flex flex-col gap-6">
-            <label htmlFor="contacto-celular" className={labelClass}>Celular*</label>
-            <div className="flex h-50">
-            <div className="flex shrink-0 items-center gap-5 border border-r-0 border-light-gray px-9" style={fieldBorderColor(errors.celular)} aria-label="Prefijo Perú +51">
-              <Image unoptimized src="/images/formulario-modal/bandera-peru.svg" alt="Perú" width={20} height={15} />
-              <span className="sr-only">+51</span>
-            </div>
-            <div className={`${fieldClass} min-w-0 flex-1`} style={fieldBorder(errors.celular)}>
-              <input id="contacto-celular" type="tel" inputMode="numeric" maxLength={11} aria-invalid={errors.celular ? "true" : "false"} aria-describedby="contacto-celular-error" className={controlClass} {...register("celular", phoneRules)} />
-            </div>
-            </div>
-            <FieldError id="contacto-celular-error" error={errors.celular} />
-          </div>
-          <SelectField label="Estoy buscando depa en" name="distrito" values={options(distritos, DEFAULT_DISTRICTS)} register={register} error={errors.distrito} classes={{ fieldClass, labelClass, controlClass }} />
-          <SelectField label="Me interesa este proyecto" name="proyecto" values={proyectos.map((p) => `${p.title.rendered}${districtFor(p) ? ` - ${districtFor(p)}` : ""}`)} register={register} error={errors.proyecto} classes={{ fieldClass, labelClass, controlClass }} />
-          <div className="md:col-span-2">
-            <SelectField label="Me enteré del proyecto en" name="medio" values={options(medios, DEFAULT_SOURCES)} register={register} error={errors.medio} classes={{ fieldClass, labelClass, controlClass }} />
-          </div>
-        </div>
+function DeviceAdorno({ src, className }: { src: string; className?: string }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt=""
+      width={401}
+      height={401}
+      className={`mix-blend-multiply ${className ?? ""}`}
+    />
+  );
+}
 
-        <p className="m-0 font-poppins text-12 text-near-black">* Campos obligatorios</p>
-
-        <div className="flex flex-col gap-14">
-          <Consent name="terminos" required control={control}>He leído y acepto las <Link href="/politica-de-privacidad" className="form-legal-link">Políticas de Privacidad</Link>.</Consent>
-          <Consent name="marketing" control={control}>Autorizo a Armando Paredes para que realice las actividades de prospección comercial y marketing descritas en las <Link href="/politica-de-privacidad" className="form-legal-link">Políticas de Privacidad</Link>.</Consent>
-        </div>
-
-        <button type="submit" disabled={isPending || !isClient} className="mx-auto mt-30 flex h-50 cursor-pointer w-full items-center justify-center bg-slate font-gotham text-16 font-bold uppercase text-white transition-opacity hover:opacity-90 disabled:opacity-50 md:text-18">
-          {isPending ? "Enviando..." : "Enviar"}
-        </button>
-        {status && <p role="status" className={`m-0 text-center text-14 ${status.ok ? "text-green-700" : "text-red-700"}`}>{status.message}</p>}
-      </form>
+function HomeLineField({
+  id,
+  label,
+  error,
+  children,
+}: {
+  id: string;
+  label: string;
+  error?: RHFFieldError;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col gap-6">
+      <div
+        className={homeLineFieldWrap}
+        style={{ borderColor: error ? ERROR_BORDER_COLOR : "#aeaeae" }}
+      >
+        <label htmlFor={id} className={homeLineLabelClass}>
+          {label}
+        </label>
+        {children}
+      </div>
+      <FieldError id={`${id}-error`} error={error} />
     </div>
   );
 }
@@ -129,14 +340,58 @@ type SelectProps = {
   /** Prefijo de los ids: la página de contacto monta varios formularios a la vez. */
   idPrefix?: string;
   onChange?: (value: string) => void;
+  variant?: "default" | "home";
 };
 
-export function SelectField({ label, name, values, register, error, required = true, classes, idPrefix = "contacto", onChange }: SelectProps) {
+export function SelectField({ label, name, values, register, error, required = true, classes, idPrefix = "contacto", onChange, variant = "default" }: SelectProps) {
   const isRequired = required && values.length > 0;
   const rules: RegisterOptions<LeadFormValues, string> = {
     ...(isRequired ? requiredRules : {}),
     onChange: onChange && ((event) => onChange(event.target.value)),
   };
+  const isHome = variant === "home";
+
+  if (isHome) {
+    return (
+      <div className="flex flex-col gap-6">
+        <div
+          className={`${homeLineFieldWrap} relative`}
+          style={{ borderColor: error ? ERROR_BORDER_COLOR : "#aeaeae" }}
+        >
+          <label htmlFor={`${idPrefix}-${name}`} className={homeLineLabelClass}>
+            {label}
+          </label>
+          <select
+            id={`${idPrefix}-${name}`}
+            defaultValue=""
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={`${idPrefix}-${name}-error`}
+            className={`${homeLineControlClass} appearance-none pr-28 ${!error ? "" : ""}`}
+            {...register(name, rules)}
+          >
+            <option value="" disabled>
+              Escoger
+            </option>
+            {values.map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
+          <Image
+            unoptimized
+            src="/images/formulario-modal/chevron-down.svg"
+            alt=""
+            width={20}
+            height={20}
+            className="pointer-events-none absolute right-0 bottom-8"
+          />
+        </div>
+        <FieldError id={`${idPrefix}-${name}-error`} error={error} />
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-6">
       <label htmlFor={`${idPrefix}-${name}`} className={classes.labelClass}>{label}{isRequired && "*"}</label>

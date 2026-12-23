@@ -29,12 +29,15 @@ export type WPPost = {
 };
 
 type BlogSliderVariant = "dark" | "light";
+type BlogSliderLayout = "home" | "classic";
 
 type BlogSliderProps = {
+  texto?: string;
   titulo?: string;
   boton?: ACFLink;
   posts: WPPost[];
   variant?: BlogSliderVariant;
+  layout?: BlogSliderLayout;
 };
 
 function formatDate(dateString: string) {
@@ -45,6 +48,85 @@ function formatDate(dateString: string) {
     month: "short",
     year: "numeric",
   });
+}
+
+function formatChipDate(dateString: string) {
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return "";
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = String(date.getFullYear()).slice(-2);
+  return `${day}.${month}.${year}`;
+}
+
+function stripHtml(html: string) {
+  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function blogChipColor(category?: string) {
+  const name = category?.toLowerCase() ?? "";
+  if (name.includes("recomienda") || name.includes("ap ")) return "bg-[#57bee0]";
+  return "bg-[#a0b829]";
+}
+
+function HomeBlogCard({ post }: { post: WPPost }) {
+  const image = post._embedded?.["wp:featuredmedia"]?.[0];
+  const category = post._embedded?.["wp:term"]
+    ?.flat()
+    .find((t) => t.taxonomy === "category")?.name;
+  const author = post._embedded?.author?.[0]?.name;
+  const chipDate = formatChipDate(post.date);
+  const chipLabel = category
+    ? `${category.toUpperCase()}${chipDate ? ` | ${chipDate}` : ""}`
+    : chipDate || "BLOG";
+
+  return (
+    <Link
+      href={`/blog/${post.slug}`}
+      className="group flex h-520 w-full min-w-0 flex-col bg-white p-14 md:w-880 md:flex-row md:gap-24"
+    >
+      <div className="relative h-220 w-full shrink-0 overflow-hidden md:h-full md:min-h-0 md:flex-1">
+        {image?.source_url && (
+          <Image
+            src={image.source_url}
+            alt={image.alt_text || stripHtml(post.title.rendered)}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+            sizes="(max-width: 768px) 90vw, 440px"
+          />
+        )}
+      </div>
+
+      <div className="flex w-full min-w-0 flex-col gap-14 pb-10 pt-14 md:w-360 md:shrink-0 md:pt-0">
+        <div className="flex flex-col gap-8">
+          <h3
+            className="m-0 font-libre-bodoni text-28 font-normal leading-40 text-[#0B0B0B] md:text-36"
+            dangerouslySetInnerHTML={{ __html: post.title.rendered }}
+          />
+          <span
+            className={`inline-flex w-fit px-6 py-3 font-poppins text-10 font-normal uppercase tracking-[0.06em] text-[#0B0B0B] ${blogChipColor(category)}`}
+          >
+            {chipLabel}
+          </span>
+        </div>
+
+        <hr className="m-0 h-px w-full border-0 bg-[#0B0B0B]/20" />
+
+        <p className="m-0 font-poppins text-15 font-light leading-20 text-[#0B0B0B]">
+          {author ? `Por ${author}` : "falta texto"}
+        </p>
+
+        <p className="m-0 line-clamp-8 font-poppins text-13 font-light leading-18 text-[#0B0B0B]">
+          {stripHtml(post.excerpt.rendered) || "falta texto"}
+        </p>
+
+        <span className="mt-auto inline-flex items-center gap-4 font-poppins text-13 font-light leading-18 text-[#0B0B0B]">
+          Ver más
+          <span aria-hidden>→</span>
+        </span>
+      </div>
+    </Link>
+  );
 }
 
 // Card única: el fondo oscuro no depende de la variante del section.
@@ -109,7 +191,67 @@ function BlogCard({ post }: { post: WPPost }) {
   );
 }
 
-export function BlogSlider({ titulo, boton, posts, variant = "dark" }: BlogSliderProps) {
+export function BlogSlider({
+  texto,
+  titulo,
+  boton,
+  posts,
+  variant = "dark",
+  layout = "classic",
+}: BlogSliderProps) {
+  if (layout === "home") {
+    const preTitulo = texto?.trim() || "falta texto";
+    const mainTitulo = titulo?.trim() || "falta texto";
+
+    return (
+      <section className="w-full bg-[#eee] px-15 py-52 md:px-72 md:py-100">
+        <div className="mx-auto flex max-w-1440 flex-col gap-24">
+          <div className="flex w-full flex-col gap-24">
+            <div className="flex flex-col items-start gap-24 md:flex-row md:items-end md:justify-between">
+              <div className="flex flex-col items-start gap-12">
+                <p className="m-0 font-poppins text-13 font-light uppercase leading-18 text-[#555555]">
+                  {preTitulo}
+                </p>
+                <h2 className="m-0 font-libre-bodoni text-38 font-bold leading-[1.1] text-black md:text-70 md:leading-76">
+                  {mainTitulo}
+                </h2>
+              </div>
+              {boton ? (
+                <SmartLink
+                  link={boton}
+                  className="inline-flex shrink-0 items-center justify-center rounded-4 border border-[#727272] bg-transparent px-21 py-13 font-poppins text-17 font-light leading-22 text-[#0B0B0B] transition-opacity hover:opacity-80"
+                />
+              ) : (
+                <span className="inline-flex shrink-0 items-center justify-center rounded-4 border border-dashed border-[#727272] px-21 py-13 font-poppins text-17 font-light text-[#555555]">
+                  falta texto
+                </span>
+              )}
+            </div>
+            <hr className="m-0 h-px w-full border-0 bg-[#0B0B0B]/15" />
+          </div>
+
+          <EmblaSlider
+            slides={posts}
+            slidesPerView={1}
+            slideClassName="basis-full! md:basis-880! shrink-0"
+            gap={12}
+            align="start"
+            loop={false}
+            showArrows={false}
+            draggable
+            renderSlide={(post, index) => (
+              <div
+                className={`h-full w-full ${index > 0 ? "md:box-content md:border-l md:border-[#0B0B0B]/20 md:pl-12" : ""}`}
+              >
+                <HomeBlogCard post={post} />
+              </div>
+            )}
+          />
+        </div>
+      </section>
+    );
+  }
+
   const isLight = variant === "light";
   const bp = useBreakpoint();
   const isDesktop = bp === "md" || bp === "lg" || bp === "xl";
@@ -119,8 +261,6 @@ export function BlogSlider({ titulo, boton, posts, variant = "dark" }: BlogSlide
     ? { ...boton, url: `/blog/${activePost.slug}` }
     : boton;
 
-  // Con el slider sangrando hasta el borde derecho entran más cards en vista:
-  // con pocos posts Embla desactiva el loop, así que se repiten hasta tener 6.
   const slides = useMemo(
     () =>
       posts.length > 0 && posts.length < 6
@@ -129,8 +269,6 @@ export function BlogSlider({ titulo, boton, posts, variant = "dark" }: BlogSlide
     [posts],
   );
 
-  // Referencia estable: si el plugin se recrea en cada render, Embla reinicia
-  // el carrusel y el autoplay nunca llega a avanzar.
   const plugins = useMemo(
     () => [
       Autoplay({
@@ -146,7 +284,7 @@ export function BlogSlider({ titulo, boton, posts, variant = "dark" }: BlogSlide
     <section className={`overflow-x-clip ${isLight ? "bg-white" : "bg-slate"}`}>
       <div className="mx-auto max-w-1440 px-16 py-56 md:px-80 md:py-120">
         <div className="flex flex-col gap-40 md:flex-row md:items-start md:justify-between">
-          <div className="flex w-full flex-col items-start gap-25 md:max-w-402 my-auto">
+          <div className="my-auto flex w-full flex-col items-start gap-25 md:max-w-402">
             {titulo && (
               <h2
                 className={`font-gotham text-36 font-bold leading-[1.1] md:text-60 ${
@@ -166,13 +304,8 @@ export function BlogSlider({ titulo, boton, posts, variant = "dark" }: BlogSlide
 
           <div className="min-h-398 w-full min-w-0 md:h-396 md:min-h-0 md:w-806">
             <EmblaSlider
-              // La columna fija el borde izquierdo (card a 554 en el diseño de
-              // 1440); solo el slider se estira por la derecha hasta el borde de
-              // la pantalla: padding del contenedor + margen fuera del max-w-1440.
               className="w-[calc(100%+16*var(--fx))] md:w-[calc(100%+80*var(--fx)+(100vw-1440*var(--fx))/2)]"
               slides={slides}
-              // Mobile: slide de 306 = card de 281 + 25, la siguiente asoma.
-              // Desktop: card de 550 × 396 y separación de 16, con escala dinámica.
               slidesPerView={{ base: 1, md: 2 }}
               viewportClassName="md:[&>div]:!-ml-16"
               slideClassName="max-md:!basis-306 md:!basis-[calc(566*var(--fx))] md:!pl-16"
