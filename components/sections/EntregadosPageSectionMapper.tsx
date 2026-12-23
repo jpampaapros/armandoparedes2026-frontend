@@ -22,8 +22,7 @@ export function EntregadosPageSectionMapper({
                 key={`${section.acf_fc_layout}-${index}`}
                 titulo={section.titulo}
                 descripcion={section.descripcion}
-                imagen={section.imagen}
-                imagenes={toArray(section.imagenes)}
+                imagenes={toArray(section.imagen)}
               />
             );
           case "proyectos_entregados":

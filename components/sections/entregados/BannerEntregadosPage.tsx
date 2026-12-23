@@ -1,73 +1,88 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
+import Autoplay from "embla-carousel-autoplay";
+import Fade from "embla-carousel-fade";
 import Image from "next/image";
+import { EmblaSlider } from "@/components/EmblaSlider";
 import type { ACFImage } from "@/lib/types";
-import { cn } from "@/lib/utils";
 
 type BannerEntregadosPageProps = {
   titulo?: string;
   descripcion?: string;
-  imagen?: ACFImage;
-  /** Fotos del carrusel de fondo. Sin ellas se muestra solo `imagen`. */
+  /** Fotos de fondo: con más de una rotan con fundido. */
   imagenes?: ACFImage[];
 };
 
-/** 1.2s con cada foto quieta + 1.25s de fundido (la duración va también en la clase `animate-`). */
-const SLIDE_INTERVAL = 2450;
-
-function BannerFondo({ imagenes }: { imagenes: ACFImage[] }) {
-  const [tick, setTick] = useState(0);
-  const total = imagenes.length;
-
-  useEffect(() => {
-    if (total < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setTick((current) => current + 1), SLIDE_INTERVAL);
-    return () => window.clearInterval(id);
-  }, [total]);
-
-  const active = tick % total;
-  const previous = tick > 0 ? (tick - 1) % total : -1;
-
-  // La foto anterior queda opaca debajo de la que entra: así el fundido no oscurece el fondo.
-  return imagenes.map((imagen, index) => (
-    <Image
-      key={`${imagen.url}-${index}`}
-      src={imagen.url ?? ""}
-      alt={index === active ? imagen.alt || "" : ""}
-      fill
-      priority={index === 0}
-      sizes="(max-width: 767px) 200vw, 100vw"
-      className={cn(
-        "object-cover",
-        index !== active && index !== previous && "opacity-0",
-        index === active && "z-1",
-        index === active && previous !== -1 && total > 1 && "animate-[intro-fade-in_1250ms_ease-out]",
-      )}
-    />
-  ));
-}
+/** Cambia de foto cada 4s (fundido incluido), igual que la galería de entregados. */
+const SLIDE_DELAY = 4000;
+/** Duración de Embla (sin unidad): con el plugin Fade, 35 equivale a ~1.25s. */
+const FADE_DURATION = 35;
 
 /** Banner exclusivo de /proyectos-entregados. */
 export function BannerEntregadosPage({
   titulo,
   descripcion,
-  imagen,
   imagenes,
 }: BannerEntregadosPageProps) {
-  const galeria = (imagenes ?? []).filter((item) => item?.url);
-  const fondos = galeria.length > 0 ? galeria : imagen?.url ? [imagen] : [];
+  const fondos = (imagenes ?? []).filter((imagen) => imagen?.url);
+  const hasMultiple = fondos.length > 1;
+
+  const plugins = useMemo(
+    () =>
+      hasMultiple
+        ? [
+            Fade(),
+            Autoplay({
+              delay: SLIDE_DELAY,
+              stopOnInteraction: false,
+              breakpoints: {
+                "(prefers-reduced-motion: reduce)": { active: false },
+              },
+            }),
+          ]
+        : [],
+    [hasMultiple],
+  );
 
   return (
     <section
       data-section="banner-entregados-page"
       className="relative isolate h-600 w-full overflow-hidden bg-near-black md:h-740"
     >
-      {fondos.length > 0 && <BannerFondo imagenes={fondos} />}
+      {/* `plus-lighter` suma las dos fotos durante el fundido; sin él se
+          transparentaría el fondo oscuro a mitad del cambio. */}
+      {fondos.length > 0 && (
+        <EmblaSlider
+          slides={fondos}
+          className="absolute inset-0 isolate"
+          slideClassName="mix-blend-plus-lighter"
+          effect="fade"
+          duration={FADE_DURATION}
+          loop={hasMultiple}
+          draggable={hasMultiple}
+          plugins={plugins}
+          showArrows={false}
+          showBullets={false}
+          renderSlide={(imagen, index) => (
+            <div className="relative h-full w-full">
+              <Image
+                src={imagen.url ?? ""}
+                alt={imagen.alt || ""}
+                fill
+                priority={index === 0}
+                sizes="(max-width: 767px) 200vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          )}
+        />
+      )}
 
-      <div className="absolute inset-0 z-2 bg-[#000]/35" />
+      {/* La capa y el texto dejan pasar el arrastre hacia el slider. */}
+      <div className="pointer-events-none absolute inset-0 bg-[#000]/35" />
 
-      <div className="relative z-3 mx-auto flex h-full max-w-1440 flex-col items-end justify-end gap-20 px-24 py-48 text-white md:px-56">
+      <div className="pointer-events-none relative mx-auto flex h-full max-w-1440 flex-col items-end justify-end gap-20 px-24 py-48 text-white md:px-56 md:*:pointer-events-auto [&_a]:pointer-events-auto">
         {titulo && (
           <h1
             className="m-0 w-full font-libre-bodoni text-50 font-bold leading-56 text-white md:w-524 md:text-70 md:leading-76 [&_p]:m-0 [&_p]:font-bold"

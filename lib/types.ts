@@ -93,8 +93,8 @@ export type EntregadosPageSection =
       acf_fc_layout: "banner";
       titulo?: string;
       descripcion?: string;
-      imagen?: ACFImage;
-      imagenes?: ACFList<ACFImage>;
+      /** Campo galería de ACF. */
+      imagen?: ACFList<ACFImage>;
     }
   | { acf_fc_layout: "proyectos_entregados"; titulo?: string; descripcion?: string };
 
