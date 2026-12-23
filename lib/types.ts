@@ -89,7 +89,13 @@ export type GraciasPageSection =
   | { acf_fc_layout: "blog"; titulo?: string; boton?: ACFLink };
 
 export type EntregadosPageSection =
-  | { acf_fc_layout: "banner"; titulo?: string; descripcion?: string; imagen?: ACFImage }
+  | {
+      acf_fc_layout: "banner";
+      titulo?: string;
+      descripcion?: string;
+      imagen?: ACFImage;
+      imagenes?: ACFList<ACFImage>;
+    }
   | { acf_fc_layout: "proyectos_entregados"; titulo?: string; descripcion?: string };
 
 export type EntregadosGaleriaImagen = {

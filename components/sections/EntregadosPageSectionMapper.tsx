@@ -1,6 +1,7 @@
 import { BannerEntregadosPage } from "@/components/sections/entregados/BannerEntregadosPage";
 import { ProyectosEntregados } from "@/components/sections/entregados/ProyectosEntregados";
 import type { EntregadosPageSection, Delivered } from "@/lib/types";
+import { toArray } from "@/lib/utils";
 
 type EntregadosPageSectionMapperProps = {
   sections: EntregadosPageSection[];
@@ -22,6 +23,7 @@ export function EntregadosPageSectionMapper({
                 titulo={section.titulo}
                 descripcion={section.descripcion}
                 imagen={section.imagen}
+                imagenes={toArray(section.imagenes)}
               />
             );
           case "proyectos_entregados":
