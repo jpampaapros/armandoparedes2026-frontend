@@ -44,10 +44,12 @@ export function ContactoFormulario({
   // Postventa atiende a propietarios: también de edificios ya entregados.
   const proyectosPostventa = [...new Set([...proyectos, ...entregados].map((p) => p.title.rendered))];
 
-  // Si cambia `?tab=` (navegación client-side), sincroniza la pestaña activa.
-  useEffect(() => {
+  // Si cambia `?tab=` (navegación client-side), sincroniza la pestaña activa durante el render.
+  const [tabParamPrevio, setTabParamPrevio] = useState(tabParam);
+  if (tabParam !== tabParamPrevio) {
+    setTabParamPrevio(tabParam);
     if (isTabId(tabParam)) setActivo(tabParam);
-  }, [tabParam]);
+  }
 
   // Con `#postventa-faq`, espera a que el panel Postventa esté visible y hace scroll a las FAQ.
   useEffect(() => {

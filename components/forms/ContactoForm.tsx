@@ -140,7 +140,7 @@ export function ContactoForm({
                   id="contacto-celular"
                   type="tel"
                   inputMode="numeric"
-                  placeholder="+51 999 999 999"
+                  placeholder="999 999 999"
                   maxLength={11}
                   aria-invalid={errors.celular ? "true" : "false"}
                   aria-describedby="contacto-celular-error"

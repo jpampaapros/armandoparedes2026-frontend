@@ -1,5 +1,7 @@
 "use client";
 
+import { useMemo } from "react";
+import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
 import { EmblaSlider } from "@/components/EmblaSlider";
 import type { ACFImage } from "@/lib/types";
@@ -10,32 +12,51 @@ type GaleriaProps = {
 
 export function Galeria({ imagenes }: GaleriaProps) {
   const images = (imagenes ?? []).filter((image) => image?.url);
+  const hasMultiple = images.length > 1;
+
+  // Sin `stopOnMouseEnter`: la galería ocupa casi toda la pantalla y el cursor
+  // encima la dejaría pausada casi siempre.
+  const plugins = useMemo(
+    () => [
+      Autoplay({
+        active: hasMultiple,
+        delay: 4000,
+        stopOnInteraction: false,
+        breakpoints: {
+          "(prefers-reduced-motion: reduce)": { active: false },
+        },
+      }),
+    ],
+    [hasMultiple],
+  );
+
   if (images.length === 0) return null;
 
   return (
-    <section data-section="galeria" className="relative h-552 w-full md:h-700">
+    <section
+      data-section="galeria"
+      className="relative h-552 w-full bg-white py-12 md:h-824"
+    >
+      {/* 1.2 slides por vista: deja asomar la siguiente imagen a la derecha.
+          La separación va como padding (no `gap`) para escalar con --fx. */}
       <EmblaSlider
         slides={images}
-        slidesPerView={1}
-        gap={0}
-        loop={images.length > 1}
-        draggable={images.length > 1}
+        slidesPerView={hasMultiple ? 1.2 : 1}
+        slideClassName={hasMultiple ? "pl-12" : "px-12"}
+        loop={hasMultiple}
+        draggable={hasMultiple}
+        plugins={plugins}
         showArrows={false}
-        showBullets={true}
-        bulletsContainerClassName="bottom-40 gap-3 md:bottom-120"
-        bulletClassName="h-6 w-27 rounded-none"
-        bulletInactiveClassName="bg-white/80"
-        bulletActiveClassName="w-91 bg-white"
+        showBullets={false}
         renderSlide={(slide) => (
           <div className="relative h-full w-full">
             <Image
               src={slide.url!}
               alt={slide.alt || ""}
               fill
-              sizes="100vw"
+              sizes={hasMultiple ? "84vw" : "100vw"}
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-black/15" />
           </div>
         )}
       />

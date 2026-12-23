@@ -75,6 +75,7 @@ function HomeBlogCard({ post }: { post: WPPost }) {
     ?.flat()
     .find((t) => t.taxonomy === "category")?.name;
   const author = post._embedded?.author?.[0]?.name;
+  const excerpt = stripHtml(post.excerpt.rendered);
   const chipDate = formatChipDate(post.date);
   const chipLabel = category
     ? `${category.toUpperCase()}${chipDate ? ` | ${chipDate}` : ""}`
@@ -112,13 +113,17 @@ function HomeBlogCard({ post }: { post: WPPost }) {
 
         <hr className="m-0 h-px w-full border-0 bg-[#0B0B0B]/20" />
 
-        <p className="m-0 font-poppins text-15 font-light leading-20 text-[#0B0B0B]">
-          {author ? `Por ${author}` : "falta texto"}
-        </p>
+        {author && (
+          <p className="m-0 font-poppins text-15 font-light leading-20 text-[#0B0B0B]">
+            Por {author}
+          </p>
+        )}
 
-        <p className="m-0 line-clamp-8 font-poppins text-13 font-light leading-18 text-[#0B0B0B]">
-          {stripHtml(post.excerpt.rendered) || "falta texto"}
-        </p>
+        {excerpt && (
+          <p className="m-0 line-clamp-8 font-poppins text-13 font-light leading-18 text-[#0B0B0B]">
+            {excerpt}
+          </p>
+        )}
 
         <span className="mt-auto inline-flex items-center gap-4 font-poppins text-13 font-light leading-18 text-[#0B0B0B]">
           Ver más
@@ -191,67 +196,67 @@ function BlogCard({ post }: { post: WPPost }) {
   );
 }
 
-export function BlogSlider({
-  texto,
-  titulo,
-  boton,
-  posts,
-  variant = "dark",
-  layout = "classic",
-}: BlogSliderProps) {
-  if (layout === "home") {
-    const preTitulo = texto?.trim() || "falta texto";
-    const mainTitulo = titulo?.trim() || "falta texto";
+/** Los hooks viven en cada variante: aquí solo se elige cuál montar. */
+export function BlogSlider({ layout = "classic", ...props }: BlogSliderProps) {
+  return layout === "home" ? <HomeBlogSlider {...props} /> : <ClassicBlogSlider {...props} />;
+}
 
-    return (
-      <section className="w-full bg-[#eee] px-15 py-52 md:px-72 md:py-100">
-        <div className="mx-auto flex max-w-1440 flex-col gap-24">
-          <div className="flex w-full flex-col gap-24">
-            <div className="flex flex-col items-start gap-24 md:flex-row md:items-end md:justify-between">
-              <div className="flex flex-col items-start gap-12">
+type BlogSliderVariantProps = Omit<BlogSliderProps, "layout">;
+
+function HomeBlogSlider({ texto, titulo, boton, posts }: BlogSliderVariantProps) {
+  const preTitulo = texto?.trim();
+  const mainTitulo = titulo?.trim();
+
+  return (
+    <section className="w-full bg-[#eee] px-15 py-52 md:px-72 md:py-100">
+      <div className="mx-auto flex max-w-1440 flex-col gap-24">
+        <div className="flex w-full flex-col gap-24">
+          <div className="flex flex-col items-start gap-24 md:flex-row md:items-end md:justify-between">
+            <div className="flex flex-col items-start gap-12">
+              {preTitulo && (
                 <p className="m-0 font-poppins text-13 font-light uppercase leading-18 text-[#555555]">
                   {preTitulo}
                 </p>
+              )}
+              {mainTitulo && (
                 <h2 className="m-0 font-libre-bodoni text-38 font-bold leading-[1.1] text-black md:text-70 md:leading-76">
                   {mainTitulo}
                 </h2>
-              </div>
-              {boton ? (
-                <SmartLink
-                  link={boton}
-                  className="inline-flex shrink-0 items-center justify-center rounded-4 border border-[#727272] bg-transparent px-21 py-13 font-poppins text-17 font-light leading-22 text-[#0B0B0B] transition-opacity hover:opacity-80"
-                />
-              ) : (
-                <span className="inline-flex shrink-0 items-center justify-center rounded-4 border border-dashed border-[#727272] px-21 py-13 font-poppins text-17 font-light text-[#555555]">
-                  falta texto
-                </span>
               )}
             </div>
-            <hr className="m-0 h-px w-full border-0 bg-[#0B0B0B]/15" />
-          </div>
-
-          <EmblaSlider
-            slides={posts}
-            slidesPerView={1}
-            slideClassName="basis-full! md:basis-880! shrink-0"
-            gap={12}
-            align="start"
-            loop={false}
-            showArrows={false}
-            draggable
-            renderSlide={(post, index) => (
-              <div
-                className={`h-full w-full ${index > 0 ? "md:box-content md:border-l md:border-[#0B0B0B]/20 md:pl-12" : ""}`}
-              >
-                <HomeBlogCard post={post} />
-              </div>
+            {boton && (
+              <SmartLink
+                link={boton}
+                className="inline-flex shrink-0 items-center justify-center rounded-4 border border-[#727272] bg-transparent px-21 py-13 font-poppins text-17 font-light leading-22 text-[#0B0B0B] transition-opacity hover:opacity-80"
+              />
             )}
-          />
+          </div>
+          <hr className="m-0 h-px w-full border-0 bg-[#0B0B0B]/15" />
         </div>
-      </section>
-    );
-  }
 
+        <EmblaSlider
+          slides={posts}
+          slidesPerView={1}
+          slideClassName="basis-full! md:basis-880! shrink-0"
+          gap={12}
+          align="start"
+          loop={false}
+          showArrows={false}
+          draggable
+          renderSlide={(post, index) => (
+            <div
+              className={`h-full w-full ${index > 0 ? "md:box-content md:border-l md:border-[#0B0B0B]/20 md:pl-12" : ""}`}
+            >
+              <HomeBlogCard post={post} />
+            </div>
+          )}
+        />
+      </div>
+    </section>
+  );
+}
+
+function ClassicBlogSlider({ titulo, boton, posts, variant = "dark" }: BlogSliderVariantProps) {
   const isLight = variant === "light";
   const bp = useBreakpoint();
   const isDesktop = bp === "md" || bp === "lg" || bp === "xl";
