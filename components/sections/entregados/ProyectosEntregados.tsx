@@ -61,7 +61,7 @@ function getColumnSpan(index: number, total: number): string {
 function YearHeading({ children, className }: { children: string; className: string }) {
   return (
     <h3
-      className={`m-0 border-b border-[#868686] pb-16 font-poppins text-24 font-medium leading-29 text-[#000] md:pb-14 ${className}`}
+      className={`m-0 border-b border-[#868686] pb-15 font-poppins text-24 font-medium leading-29 text-[#000] md:pb-13 ${className}`}
     >
       {children}
     </h3>
@@ -80,7 +80,7 @@ export function ProyectosEntregados({
   return (
     <section
       data-section="proyectos_entregados"
-      className="w-full bg-[#f9f9f9] px-16 py-80 md:bg-white md:px-72 md:py-100"
+      className="w-full bg-[#f9f9f9] px-16 pb-16 pt-80 md:bg-white md:px-72 md:py-100"
     >
       <div className="mx-auto flex max-w-1440 flex-col gap-32 md:gap-50">
         {(titulo || descripcion) && (

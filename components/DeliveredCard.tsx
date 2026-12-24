@@ -105,21 +105,23 @@ export function DeliveredCard({
       {/* El hover solo cambia de foto (sin zoom); los textos quedan siempre visibles. */}
       <ProjectHoverImage value={getHoverImage(project)} sizes={CARD_IMAGE_SIZES} />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-180 bg-gradient-to-b from-transparent to-[#000] to-[107.72%] md:h-380" />
+      {/* Textos de móvil pasados del frame de 440 (36/15/13) a la base de 414 del proyecto,
+          para que títulos y direcciones corten línea igual que en Figma. */}
       <div className="relative z-10 mt-auto flex flex-col gap-12 p-20 md:gap-16 md:pb-37 md:pl-38 md:pr-30">
         <div className="flex items-end gap-20">
-          <h4 className="m-0 min-w-0 flex-1 font-libre-bodoni text-36 font-normal leading-40 text-white">
+          <h4 className="m-0 min-w-0 flex-1 font-libre-bodoni text-34 font-normal leading-38 text-white md:text-36 md:leading-40">
             {project.title.rendered}
           </h4>
           <span className="hidden shrink-0 whitespace-nowrap font-poppins text-15 font-light leading-20 md:block">
             Ver proyecto &rarr;
           </span>
         </div>
-        <hr className="m-0 h-px w-full border-0 bg-white/60" />
-        <div className="flex items-end gap-20">
-          <p className="m-0 min-w-0 flex-1 font-poppins text-15 font-medium leading-20 text-white md:text-17 md:leading-22">
+        <hr className="m-0 -mt-px h-px w-full border-0 bg-white/60" />
+        <div className="flex items-end gap-12">
+          <p className="m-0 min-w-0 flex-1 font-poppins text-14 font-medium leading-19 text-white md:text-17 md:leading-22">
             {direccion}
           </p>
-          <span className="shrink-0 whitespace-nowrap font-poppins text-13 font-light leading-18 md:hidden">
+          <span className="shrink-0 whitespace-nowrap font-poppins text-12 font-light leading-17 md:hidden">
             Ver proyecto &rarr;
           </span>
         </div>
