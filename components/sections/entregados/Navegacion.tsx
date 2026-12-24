@@ -48,7 +48,7 @@ type NavArrowProps = {
 
 function NavArrow({ link, icon, label }: NavArrowProps) {
   const image = (
-    <Image src={icon} alt="" width={20} height={20} className="block size-19.5" />
+    <Image src={icon} alt="" width={20} height={20} className="block size-18 md:size-19.5" />
   );
 
   if (!link?.url) {
@@ -89,25 +89,30 @@ export function Navegacion({ current, entregados }: NavegacionProps) {
 
   const year = current.acf?.ano;
 
-  // En mobile el header fijo mide 80 y el body solo compensa 55: pt-49 = 25 tapados + 24 visibles.
+  // En mobile el header fijo mide 80 y el body solo compensa 55: pt-36 = 25 tapados + 11 visibles.
   return (
     <nav
       data-section="navegacion"
       aria-label="Navegación entre proyectos entregados"
-      className="flex flex-col gap-10 bg-[#e0e0e0] px-16 pb-24 pt-49 font-poppins md:px-80 md:pt-24"
+      className="flex flex-col gap-9 bg-[#e0e0e0] px-15 pb-23 pt-36 font-poppins md:gap-10 md:px-80 md:pb-24 md:pt-24"
     >
-      <div className="flex items-center gap-10">
-        <div className="flex min-w-0 flex-1 flex-col gap-7">
-          {year && (
-            <p className="m-0 text-13 font-bold leading-18 text-[#999]">{year}</p>
-          )}
-          <p className="m-0 text-24 font-bold leading-29 text-[#555]">
-            {current.title.rendered}
+      {/* Móvil: año arriba y título centrado entre las flechas. Desktop: textos a la izquierda y
+          las dos flechas juntas a la derecha. */}
+      <div className="grid grid-cols-[auto_minmax(0,auto)_auto] items-center justify-center gap-x-30 gap-y-8 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-x-12 md:gap-y-7">
+        {year && (
+          <p className="col-span-3 m-0 text-center text-12 font-bold leading-17 text-[#999] md:col-span-1 md:text-left md:text-13 md:leading-18">
+            {year}
           </p>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-12">
+        )}
+        <div className={`col-start-1 flex md:col-start-2 md:row-start-1 ${year ? "row-start-2 md:row-span-2" : ""}`}>
           <NavArrow link={prev} icon="/icons/nav-arrow-back.svg" label="Proyecto anterior" />
+        </div>
+        <p
+          className={`col-start-2 m-0 text-center text-23 font-bold leading-27 text-[#555] opacity-80 md:col-start-1 md:text-left md:text-24 md:leading-29 md:opacity-100 ${year ? "row-start-2" : "row-start-1"}`}
+        >
+          {current.title.rendered}
+        </p>
+        <div className={`col-start-3 flex md:row-start-1 ${year ? "row-start-2 md:row-span-2" : ""}`}>
           <NavArrow link={next} icon="/icons/nav-arrow-forward.svg" label="Proyecto siguiente" />
         </div>
       </div>

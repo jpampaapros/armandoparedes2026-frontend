@@ -14,8 +14,8 @@ type BannerEntregadosPageProps = {
   imagenes?: ACFImage[];
 };
 
-/** Cambia de foto cada 4s (fundido incluido), igual que la galería de entregados. */
-const SLIDE_DELAY = 4000;
+/** Ritmo de Figma: 1.2s de pausa + 1.25s de fundido (el temporizador corre desde que empieza el fundido). */
+const SLIDE_DELAY = 2450;
 /** Duración de Embla (sin unidad): con el plugin Fade, 35 equivale a ~1.25s. */
 const FADE_DURATION = 35;
 

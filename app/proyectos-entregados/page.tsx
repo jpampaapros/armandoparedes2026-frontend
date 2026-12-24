@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { createWordPressRestClient } from "@/lib/wordpress-rest-client";
 import { EntregadosPageSectionMapper } from "@/components/sections/EntregadosPageSectionMapper";
 import { ProyectosEntregados } from "@/components/sections/entregados/ProyectosEntregados";
+import { FloatingButtons } from "@/components/FloatingButtons";
 import type { EntregadosPageSection, Delivered, WordPressPage } from "@/lib/types";
+import { WHATSAPP_GENERAL } from "@/lib/urls";
 import { toArray } from "@/lib/utils";
 
 type WordPressEntregadosPage = WordPressPage<EntregadosPageSection, "acf">;
@@ -67,6 +69,7 @@ export default async function ProyectosEntregadosPage() {
       {!hasProyectosEntregados && (
         <ProyectosEntregados entregados={entregados} />
       )}
+      <FloatingButtons whatsapp={WHATSAPP_GENERAL} compact />
     </main>
   );
 }

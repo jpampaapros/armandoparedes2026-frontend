@@ -62,3 +62,6 @@ export function getPublicFormsUrl(): string {
 
   return url.href.replace(/\/+$/, "");
 }
+
+/** WhatsApp general de ventas (los proyectos usan el suyo, desde WordPress). */
+export const WHATSAPP_GENERAL = "51952279852";
