@@ -57,6 +57,7 @@ export function EntregadosSingleSectionMapper({
                 descripcion={migrado ? detalle?.descripcion : banner?.descripcion}
                 imagenes={imagenes}
                 ficha={detalle}
+                brochure={detalle?.brochure}
                 // El `color_fondo` de los no migrados es el gris de la sección anterior.
                 color_fondo={(migrado && detalle?.color_fondo) || current.acf?.color_barra_navegacion}
               />

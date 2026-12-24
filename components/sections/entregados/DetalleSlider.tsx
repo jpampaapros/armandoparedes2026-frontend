@@ -43,10 +43,10 @@ export function DetalleSlider({ imagenes }: { imagenes: ACFImage[] }) {
       plugins={plugins}
       showArrows={false}
       showBullets={hasMultiple}
-      bulletsContainerClassName="bottom-20 gap-12"
+      bulletsContainerClassName="bottom-19 gap-11 md:bottom-20 md:gap-12"
       bulletClassName="h-4 cursor-pointer rounded-[calc(2*var(--fx))] border-0 p-0"
-      bulletActiveClassName="w-56"
-      bulletInactiveClassName="w-56"
+      bulletActiveClassName="w-53 md:w-56"
+      bulletInactiveClassName="w-53 md:w-56"
       renderSlide={(imagen, index) => (
         <div className="relative h-full w-full">
           <Image

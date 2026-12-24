@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { createWordPressRestClient } from "@/lib/wordpress-rest-client";
+import { FloatingButtons } from "@/components/FloatingButtons";
 import { EntregadosSingleSectionMapper } from "@/components/sections/EntregadosSingleSectionMapper";
 import type { Delivered, EntregadosSingleSection, Project } from "@/lib/types";
+import { WHATSAPP_GENERAL } from "@/lib/urls";
 
 type EntregadoPageProps = {
   params: Promise<{ slug: string }>;
@@ -129,6 +131,10 @@ export default async function EntregadoPage({ params }: EntregadoPageProps) {
         sections={sections}
         proyectos={proyectos}
       />
+      {/* Por ahora solo está en el diseño móvil de la interna. */}
+      <div className="md:hidden">
+        <FloatingButtons whatsapp={WHATSAPP_GENERAL} compact />
+      </div>
     </main>
   );
 }

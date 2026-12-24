@@ -16,6 +16,9 @@ export type ACFImage = {
   id?: number;
   url?: string;
   alt?: string;
+  /** Leyenda y descripción de la biblioteca de medios de WP. */
+  caption?: string;
+  description?: string;
   width?: number;
   height?: number;
   /** Recortes generados por WP: `sizes.large` es la URL, `sizes["large-width"]` su ancho. */
@@ -122,6 +125,7 @@ export type EntregadosSingleSection =
       area?: string;
       dormitorios?: string;
       fecha?: string;
+      brochure?: ACFLink;
       color_fondo?: string;
       color_titulo?: string;
       color_texto?: string;
