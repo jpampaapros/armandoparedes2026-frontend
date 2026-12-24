@@ -133,7 +133,7 @@ export type EntregadosSingleSection =
   | { acf_fc_layout: "proyectos_venta"; subtitulo?: string; titulo?: string; post?: ACFList<ACFPostObject> };
 
 export type ProyectosPageSection =
-  | { acf_fc_layout: "banner"; titulo?: string; imagen?: ACFImage }
+  | { acf_fc_layout: "banner"; titulo?: string; imagen?: ACFImage; video?: string }
   | { acf_fc_layout: "proyectos_en_venta"; titulo?: string; post?: ACFList<ACFPostObject> };
 
 export type ProjectSlide = {

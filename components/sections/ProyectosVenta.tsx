@@ -35,7 +35,7 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
         )}
         <div className="mb-40 flex flex-col gap-24 ">
           {titulo && (
-            <h2 className="my-0 text-left font-libre-bodoni text-38 font-bold leading-[1.1] md:text-55"
+            <h2 className="my-0 text-left font-libre-bodoni text-36 font-bold leading-[1.1] md:text-70"
             style={{ color: color_titulo || "#0B0B0B" }}>
               {mobileTitle ? (
                 <>

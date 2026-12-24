@@ -25,6 +25,7 @@ export function ProyectosPageSectionMapper({
                  key={`${section.acf_fc_layout}-${index}`}
                  titulo={section.titulo}
                  imagen={section.imagen}
+                 video={section.video}
                />
              );
           case "proyectos_en_venta":

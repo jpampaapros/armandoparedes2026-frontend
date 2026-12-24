@@ -86,7 +86,11 @@ export function ProjectCard({
   const image = project._embedded?.["wp:featuredmedia"]?.[0];
   const mobileImage = saleCarousel || saleListing ? project.acf.general_imagen_mobile : undefined;
   const mobileImageUrl = mobileImage ? mobileImage.url : undefined;
-  const imageSizes = saleCarousel ? "(max-width: 768px) 382px, 817px" : "(max-width: 768px) 382px, 584px";
+  const imageSizes = saleCarousel
+    ? "(max-width: 768px) 382px, 817px"
+    : saleListing
+      ? "(max-width: 768px) 382px, 50vw"
+      : "(max-width: 768px) 382px, 584px";
   const distrito = project._embedded?.["wp:term"]
     ?.flat()
     .find((t) => t.taxonomy === "distrito");
@@ -101,7 +105,7 @@ export function ProjectCard({
       className={`group relative flex w-full min-w-0 flex-col overflow-hidden bg-black ${
         // Proyectos en venta: 465 en móvil y 584 desde md.
         saleListing
-          ? "h-465 md:h-584"
+          ? "h-465 md:h-800"
           : saleCarousel
             ? "h-370 md:w-817 md:h-665"
             : compact
@@ -147,7 +151,13 @@ export function ProjectCard({
       {/* Velo negro del diseño: arranca transparente arriba y oscurece el tercio inferior
           para que el título, la descripción y el botón blancos tengan contraste sobre la
           foto. Va después de las dos imágenes para cubrir también la de hover. */}
-      <div className="project-card-veil pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none bg-gradient-to-t from-black/85 via-black/55 via-40% to-transparent to-85%" />
+      <div
+        className={`project-card-veil pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+          saleListing
+            ? "bg-gradient-to-t from-black/85 via-black/55 via-40% to-transparent to-85% md:top-auto md:h-[380px] md:bg-gradient-to-b md:from-transparent md:to-black"
+            : "bg-gradient-to-t from-black/85 via-black/55 via-40% to-transparent to-85%"
+        }`}
+      />
 
       {project.acf.general_imagen_hover && (
         <button
@@ -160,19 +170,56 @@ export function ProjectCard({
       )}
 
       {descripcionSimple && saleListing && (
-        <div className="bg-white absolute z-10 md:hidden">
-          <span
-            data-card-description
-            className="font-poppins uppercase leading-none text-white"
-          >
+        <div className="absolute right-12 top-16 z-10 max-w-[calc(100%-48px)] md:hidden">
+          <span className="inline-block rounded-4 border border-[#ffffff42] bg-[#70707061] px-12 py-4 font-poppins text-14 font-light uppercase leading-none text-white backdrop-blur-[7px]">
             {descripcionSimple}
           </span>
         </div>
       )}
 
+      {saleListing ? (
+        <div
+          data-card-content
+          className="relative z-10 mt-auto hidden flex-col gap-24 px-30 pb-37 pl-38 md:flex"
+        >
+          {descripcionSimple ? (
+            <span className="inline-flex w-fit rounded-4 border border-[#ffffff42] bg-[#70707061] px-12 py-4 font-poppins text-15 font-light leading-20 text-white backdrop-blur-[7px]">
+              {descripcionSimple}
+            </span>
+          ) : null}
+          <div className="flex w-full flex-col gap-16">
+            <div className="flex items-end gap-20 text-white">
+              <h3 className="m-0 min-w-0 flex-1 font-libre-bodoni text-36 font-normal leading-40">
+                {project.title.rendered}
+              </h3>
+              <span className="shrink-0 font-poppins text-15 font-light leading-20 text-white">
+                Ver proyecto &rarr;
+              </span>
+            </div>
+            <hr className="m-0 h-px w-full border-0 bg-white" />
+            <div className="flex items-center gap-20 text-white">
+              {distrito ? (
+                <span className="min-w-0 flex-1 font-poppins text-17 font-medium leading-22">
+                  {distrito.name}
+                </span>
+              ) : (
+                <span className="flex-1" />
+              )}
+              {project.acf.descripcion?.trim() ? (
+                <div
+                  data-card-description
+                  className="min-w-0 flex-1 text-right font-poppins text-13 font-light leading-18 [&_p]:m-0"
+                  dangerouslySetInnerHTML={{ __html: project.acf.descripcion }}
+                />
+              ) : null}
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       <div
         data-card-content
-        className={`relative z-10 mt-auto flex flex-col gap-16 p-24 md:p-54 ${saleCarousel ? "max-md:gap-0" : ""}`}
+        className={`relative z-10 mt-auto flex flex-col gap-16 p-24 md:p-54 ${saleCarousel ? "max-md:gap-0" : ""} ${saleListing ? "flex max-md:flex md:hidden" : ""}`}
       >
         <div className="flex flex-col">
           {descripcionSimple && saleCarousel && (
@@ -188,24 +235,26 @@ export function ProjectCard({
           <div className="flex items-center justify-between">
             <h3
               className={`mb-20 text-26 leading-33 text-white ${
-                saleCarousel ? "normal-case font-libre-bodoni font-regular max-md:mb-16" : "uppercase"
-              } ${sliderCard ? "md:text-25" : "md:text-25 font-bold font-gotham"}`}
+                saleCarousel ? "normal-case font-libre-bodoni font-regular max-md:mb-16" : saleListing ? "font-libre-bodoni font-normal normal-case max-md:mb-0" : "uppercase"
+              } ${sliderCard && !saleListing ? "md:text-25" : saleListing ? "max-md:text-14" : "md:text-25 font-bold font-gotham"}`}
             >
               {project.title.rendered}
             </h3>
+            {!saleListing && (
             <SmartLink
               link={{
                 title: "Ver proyecto",
                 url: `/proyectos/${project.slug}`,
                 target: "",
               }}
-              className={`${saleCarousel || saleListing ? "hidden md:inline-flex" : "inline-flex"} relative z-30 h-50 w-full 
+              className={`${saleCarousel ? "hidden md:inline-flex" : "inline-flex"} relative z-30 h-50 w-full 
               items-center justify-end px-10 font-poppins text-white transition-colors duration-500 ease-out motion-reduce:transition-none md:w-250 ${sliderCard ? "md:text-13 font-light" : "md:text-16 font-semibold"}`}
             >
               Ver proyecto &rarr;
             </SmartLink>
+            )}
           </div>
-          <hr className="my-0 h-px w-full border-0 bg-white" />
+          {!saleListing && <hr className="my-0 h-px w-full border-0 bg-white" />}
           {saleCarousel && (
             <div className="flex items-center justify-between pt-12 md:hidden">
               {distrito && (
@@ -225,6 +274,7 @@ export function ProjectCard({
               </SmartLink>
             </div>
           )}
+          {!saleListing && (
           <div className="hidden items-center justify-between pt-16 md:flex">
             {distrito && (
               <span
@@ -241,6 +291,19 @@ export function ProjectCard({
               }}
             />
           </div>
+          )}
+          {saleListing && distrito && (
+            <div className="md:hidden">
+              <span className="font-poppins text-9 font-light leading-none text-white">{distrito.name}</span>
+            </div>
+          )}
+          {saleListing && project.acf.descripcion?.trim() && (
+            <div
+              data-card-description
+              className="font-poppins text-9 font-light leading-[1.45] text-white md:hidden [&_p]:m-0 [&_p]:font-normal"
+              dangerouslySetInnerHTML={{ __html: project.acf.descripcion }}
+            />
+          )}
         </div>
       </div>
       {(saleCarousel || saleListing) && (
