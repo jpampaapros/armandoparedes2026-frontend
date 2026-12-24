@@ -318,11 +318,44 @@ export type ArmandoIndicator = {
   texto?: string;
 };
 
+/** Cómo se acomodan texto y fotos en el pop-up de cada tarjeta. */
+export type ArmandoDistribucion = "texto_izquierda" | "texto_derecha" | "texto_arriba" | "foto_completa";
+
+export type ArmandoTarjeta = {
+  categoria?: string;
+  titulo?: string;
+  color_fondo?: string;
+  ilustracion?: ACFImage | false;
+  distribucion?: ArmandoDistribucion;
+  texto?: string;
+  frase?: string;
+  imagenes?: ACFList<ACFImage>;
+};
+
+export type ArmandoHito = {
+  ano?: string;
+  imagen?: ACFImage | false;
+  lugar?: string;
+  titulo?: string;
+  texto?: string;
+};
+
 export type ArmandoSection =
-  | { acf_fc_layout: "banner"; titulo?: string; descripcion?: string; imagen_fondo?: ACFImage; imagen_decorativa?: ACFImage }
-  | { acf_fc_layout: "somos_uno"; imagen_primaria?: ACFImage; imagen_secundaria?: ACFImage; frase?: string; titulo?: string; texto?: string }
-  | { acf_fc_layout: "mi_vida"; titulo?: string; indicadores?: ACFList<ArmandoIndicator> }
-  | { acf_fc_layout: "cada_proyecto"; imagen_fondo?: ACFImage; titulo?: string }
+  | { acf_fc_layout: "banner"; titulo?: string }
+  | { acf_fc_layout: "somos_uno"; titulo?: string; texto?: string; imagen_primaria?: ACFImage | false }
+  | { acf_fc_layout: "formas"; titulo?: string; texto?: string; tarjetas?: ACFList<ArmandoTarjeta> }
+  | {
+      acf_fc_layout: "cada_proyecto";
+      titulo?: string;
+      subtitulo?: string;
+      texto?: string;
+      imagenes?: ACFList<ACFImage>;
+      /** Foto única del campo anterior: se usa mientras la galería esté vacía. */
+      imagen_fondo?: ACFImage | false;
+    }
+  | { acf_fc_layout: "mi_vida"; titulo?: string; texto?: string; indicadores?: ACFList<ArmandoIndicator> }
+  | { acf_fc_layout: "linea_tiempo"; titulo?: string; hitos?: ACFList<ArmandoHito>; mensaje_final?: string }
+  | { acf_fc_layout: "estilo"; titulo?: string; texto?: string; pregunta?: string; respuesta?: string }
   | { acf_fc_layout: "encuentra_tu_armando"; titulo?: string; texto?: string; boton?: ACFLink };
 
 export type ReferidosCard = {

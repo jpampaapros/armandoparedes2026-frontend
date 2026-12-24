@@ -1,94 +1,48 @@
-import { stripHtml } from "@/lib/utils";
 import Image from "next/image";
 import type { ACFImage } from "@/lib/types";
 
 type SomosUnoProps = {
-  imagen_primaria?: ACFImage;
-  imagen_secundaria?: ACFImage;
-  frase?: string;
   titulo?: string;
   texto?: string;
+  imagen_primaria?: ACFImage | false;
 };
 
-export function SomosUno({
-  imagen_primaria,
-  imagen_secundaria,
-  frase,
-  titulo,
-  texto,
-}: SomosUnoProps) {
+export function SomosUno({ titulo, texto, imagen_primaria }: SomosUnoProps) {
+  const imagen = imagen_primaria || undefined;
+
   return (
-    <section className="relative w-full overflow-hidden bg-white md:h-1615">
-      <div className="grid w-full grid-cols-1 md:h-full md:grid-cols-[55.625%_44.375%] md:grid-rows-[calc(850*var(--fx))_calc(765*var(--fx))]">
-        <div className="relative h-360 w-full bg-light-gray md:col-span-2 md:h-850">
-          {imagen_primaria?.url && (
-            <Image
-              src={imagen_primaria.url}
-              alt={stripHtml(imagen_primaria.alt || titulo) || ""}
-              fill
-              className="object-cover"
-              sizes="100vw"
-            />
-          )}
-        </div>
-
-        {frase && (
-          <div className="relative z-10 mx-auto -mb-160 -mt-155 flex min-h-315 w-326 max-w-[calc(100%_-_32*var(--fx))] items-center justify-center bg-slate px-30 py-40 text-center md:hidden">
-            <div>
-              <span
-                aria-hidden="true"
-                className="block text-center font-gotham-black text-85 font-medium not-italic leading-35 text-white"
-              >
-                “
-              </span>
-              <p className="m-0 mt-10 font-poppins text-14 font-light leading-[1.45] text-white">
-                {frase}
-              </p>
-            </div>
-          </div>
-        )}
-
-        <div className="flex min-h-360 w-full flex-col justify-center bg-peach px-30 pb-50 pt-210 md:h-765 md:min-h-0 md:px-80 md:py-48">
+    <section
+      data-section="somos_uno"
+      className="relative w-full overflow-hidden bg-[#f5f8f8] pb-53 md:min-h-820 md:bg-[#fefdfd] md:pb-0"
+    >
+      <div className="relative z-10 mx-auto w-full max-w-1440 px-15 pt-53 md:px-80 md:pt-118">
+        <div className="flex max-w-300 flex-col gap-17 md:max-w-628 md:gap-24">
           {titulo && (
             <h2
-              className="mx-0 mb-0 mt-24 w-512 max-w-full font-gotham text-32 font-normal leading-[1.15] text-near-black md:mt-0 md:text-42 [&_strong]:font-medium"
+              className="m-0 font-libre-bodoni text-36 font-bold leading-40 text-[#0b0b0b] md:text-70 md:leading-76"
               dangerouslySetInnerHTML={{ __html: titulo }}
             />
           )}
           {texto && (
             <div
-              className="mt-24 max-w-480 font-poppins text-14 font-light leading-[1.5] text-near-black md:mt-28 md:text-16 [&_p]:m-0 [&_p+p]:mt-22"
+              className="font-poppins text-14 font-light leading-19 text-[#555] md:text-17 md:leading-22 [&_p]:m-0 [&_p]:font-light [&_p+p]:mt-12"
               dangerouslySetInnerHTML={{ __html: texto }}
-            />
-          )}
-        </div>
-
-        <div className="relative h-360 w-full bg-light-gray md:h-full">
-          {imagen_secundaria?.url && (
-            <Image
-              src={imagen_secundaria.url}
-              alt={imagen_secundaria.alt || ""}
-              fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 45vw"
             />
           )}
         </div>
       </div>
 
-      {frase && (
-        <div className="absolute right-140 top-400 z-10 hidden h-571 w-590 items-center justify-center bg-slate px-55 py-40 text-center md:flex">
-          <div>
-            <span
-              aria-hidden="true"
-              className="block text-center font-gotham-black text-85 font-medium not-italic leading-35 text-white"
-            >
-              “
-            </span>
-            <p className="m-0 mt-10 font-poppins text-14 font-light leading-[1.45] text-white md:text-16">
-              {frase}
-            </p>
-          </div>
+      {/* El velo funde el borde de la imagen con el fondo, tanto en la acuarela como en una foto. */}
+      {imagen?.url && (
+        <div className="relative -mt-105 h-591 w-full md:absolute md:bottom-0 md:right-0 md:mt-0 md:h-813 md:w-1084">
+          <Image
+            src={imagen.url}
+            alt={imagen.alt || ""}
+            fill
+            sizes="(max-width: 767px) 190vw, 1084px"
+            className="object-cover object-[14%_50%] md:object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#f5f8f8] to-[#f5f8f8]/0 to-30% md:bg-gradient-to-r md:from-[#fefdfd] md:from-15% md:to-[#fefdfd]/0 md:to-60%" />
         </div>
       )}
     </section>
