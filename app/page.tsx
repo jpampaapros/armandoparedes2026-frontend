@@ -4,6 +4,7 @@ import { HomeIntro } from "@/components/HomeIntro";
 import { FloatingButtons } from "@/components/FloatingButtons";
 import { getHeaderData } from "@/components/Header";
 import type { HomeSection, Project, Delivered, WordPressPage } from "@/lib/types";
+import { WHATSAPP_GENERAL } from "@/lib/urls";
 import { toArray } from "@/lib/utils";
 
 type WordPressHomePage = WordPressPage<HomeSection>;
@@ -83,7 +84,7 @@ export default async function Home() {
           {content}
         </HomeIntro>
       ) : content}
-      <FloatingButtons whatsapp="51952279852" showAfterScroll />
+      <FloatingButtons whatsapp={WHATSAPP_GENERAL} showAfterScroll />
     </main>
   );
 }
