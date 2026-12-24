@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { faFacebookF, faInstagram, faLinkedinIn, faSpotify } from "@fortawesome/free-brands-svg-icons";
 import Link from "next/link";
@@ -5,7 +6,7 @@ import { createWordPressRestClient } from "@/lib/wordpress-rest-client";
 import { resolveWordPressUrl, isExternalUrl } from "@/lib/urls";
 import type { ACFImage, ACFLink, ACFList } from "@/lib/types";
 import { toArray } from "@/lib/utils";
-import { Typewriter } from "@/components/Typewriter";
+import { getHeaderData } from "@/components/Header";
 
 export type FooterLinkItem = {
   link?: ACFLink;
@@ -31,35 +32,35 @@ export type FooterData = {
   };
 };
 
+const linkClassName =
+  "inline-flex min-h-20 items-center gap-12 font-poppins text-15 font-light leading-20 text-[#f9f9f9] no-underline transition-opacity hover:opacity-80";
+
 function FooterLink({ item }: { item?: FooterLinkItem }) {
   const url = item?.link?.url;
   if (!url) return null;
 
   const { link, icon } = item;
-  // Si el enlace trae icono en ACF (p. ej. Libro de reclamaciones), se muestra junto al texto.
   const children = (
     <>
       {icon?.url && (
         <Image
           src={icon.url}
           alt=""
-          width={40}
-          height={32}
-          className="h-[calc(32*var(--fx))] w-[calc(40*var(--fx))] shrink-0 object-contain"
+          width={20}
+          height={17}
+          className="h-17 w-20 shrink-0 object-contain"
+          unoptimized
         />
       )}
-      <span className="whitespace-nowrap">{link?.title || url}</span>
+      <span>{link?.title || url}</span>
     </>
   );
-
-  const className =
-    "inline-flex min-h-24 items-center gap-8 text-18 leading-24 font-normal text-header-text no-underline transition-opacity hover:opacity-80";
 
   if (isExternalUrl(url)) {
     return (
       <a
         href={url}
-        className={className}
+        className={linkClassName}
         target={link?.target || "_blank"}
         rel="noopener noreferrer"
       >
@@ -69,28 +70,46 @@ function FooterLink({ item }: { item?: FooterLinkItem }) {
   }
 
   return (
-    <Link href={resolveWordPressUrl(url)} className={className} target={link?.target || undefined} prefetch={false}>
+    <Link href={resolveWordPressUrl(url)} className={linkClassName} target={link?.target || undefined} prefetch={false}>
       {children}
     </Link>
   );
 }
 
-function SocialLink({ item }: { item?: { icon?: ACFImage; link?: ACFLink } }) {
+function SocialLink({
+  item,
+  plain = false,
+}: {
+  item?: { icon?: ACFImage; link?: ACFLink };
+  plain?: boolean;
+}) {
   const url = item?.link?.url;
   const iconUrl = item?.icon?.url;
   if (!url) return null;
 
   let hostname = "";
-  try { hostname = new URL(url).hostname.toLowerCase(); } catch { /* Use the CMS icon for other links. */ }
+  try {
+    hostname = new URL(url).hostname.toLowerCase();
+  } catch {
+    /* icono del CMS */
+  }
   const matches = (domain: string) => hostname === domain || hostname.endsWith(`.${domain}`);
-  const brandIcon = matches("facebook.com") ? faFacebookF
-    : matches("instagram.com") ? faInstagram
-    : matches("linkedin.com") ? faLinkedinIn
-    : matches("spotify.com") ? faSpotify
-    : undefined;
+  const brandIcon = matches("facebook.com")
+    ? faFacebookF
+    : matches("instagram.com")
+      ? faInstagram
+      : matches("linkedin.com")
+        ? faLinkedinIn
+        : matches("spotify.com")
+          ? faSpotify
+          : undefined;
   if (!brandIcon && !iconUrl) return null;
 
   const { link, icon } = item;
+
+  const shellClass = plain
+    ? "relative inline-flex h-30 w-30 shrink-0 items-center justify-center text-white transition-opacity hover:opacity-80"
+    : "relative inline-flex h-[calc(30*var(--fx))] w-[calc(30*var(--fx))] shrink-0 items-center justify-center overflow-hidden rounded-full border-[calc(1.5*var(--fx))] border-solid border-white text-white transition-all duration-200 delay-200 ease-linear hover:bg-white hover:text-[#212121]";
 
   return (
     <a
@@ -98,12 +117,12 @@ function SocialLink({ item }: { item?: { icon?: ACFImage; link?: ACFLink } }) {
       target={link?.target || "_blank"}
       rel="noopener noreferrer"
       aria-label={link?.title || url}
-      className="relative inline-flex h-[calc(30*var(--fx))] w-[calc(30*var(--fx))] shrink-0 items-center justify-center overflow-hidden rounded-full border-[calc(1.5*var(--fx))] border-solid border-white text-white transition-all duration-200 delay-200 ease-linear hover:bg-white hover:text-[#212121]"
+      className={shellClass}
     >
       {brandIcon ? (
         <svg
           viewBox={`0 0 ${brandIcon.icon[0]} ${brandIcon.icon[1]}`}
-          className="h-[calc(16*var(--fx))] w-[calc(16*var(--fx))]"
+          className={plain ? "h-30 w-30" : "h-[calc(16*var(--fx))] w-[calc(16*var(--fx))]"}
           fill="currentColor"
           aria-hidden="true"
         >
@@ -112,7 +131,14 @@ function SocialLink({ item }: { item?: { icon?: ACFImage; link?: ACFLink } }) {
           ))}
         </svg>
       ) : (
-        <Image src={iconUrl!} alt={icon?.alt || link?.title || ""} width={16} height={16} className="h-auto w-[calc(16*var(--fx))] invert" />
+        <Image
+          src={iconUrl!}
+          alt={icon?.alt || link?.title || ""}
+          width={30}
+          height={30}
+          className="h-30 w-30 object-contain"
+          unoptimized
+        />
       )}
     </a>
   );
@@ -123,83 +149,113 @@ function Description({ text }: { text?: string }) {
 
   return (
     <div
-      className="m-0 text-18 leading-24 font-normal text-header-text"
+      className="flex flex-col gap-12 font-poppins text-15 font-light leading-20 text-[#f9f9f9] [&_p]:m-0"
       dangerouslySetInnerHTML={{ __html: text }}
     />
   );
 }
 
-const COLUMN_ORDER_CLASSES = [
-  "order-2 row-start-2 md:order-1 md:row-start-1",
-  "order-3 row-start-2 md:order-2 md:row-start-1",
-  "order-4 row-start-3 md:order-3 md:row-start-1",
-];
+/** Titular del footer: dos líneas en la coma (Figma); evita que cada palabra del typewriter rompa en su propia fila. */
+function FooterHeadline({ text }: { text: string }) {
+  const trimmed = text.trim();
+  const comma = trimmed.indexOf(",");
+  const line1 = comma >= 0 ? trimmed.slice(0, comma + 1).trim() : trimmed;
+  const line2 = comma >= 0 ? trimmed.slice(comma + 1).trim() : "";
 
-const COLUMN_SPAN_CLASSES = [
-  "col-span-1",
-  "col-span-1",
-  "col-span-2 md:col-auto",
-];
+  return (
+    <h2 className="footer-headline m-0 w-full font-libre-bodoni font-normal normal-case leading-[1.05] text-white">
+      <span className="block whitespace-nowrap">{line1}</span>
+      {line2 ? <span className="block whitespace-nowrap">{line2}</span> : null}
+    </h2>
+  );
+}
+
+function FooterColumn({ title, children }: { title?: string; children: ReactNode }) {
+  return (
+    <div className="flex w-auto min-w-[140px] max-w-[210px] flex-col gap-12 text-[#f9f9f9]">
+      {title ? <h3 className="m-0 font-poppins text-17 font-bold leading-22">{title}</h3> : null}
+      {children}
+    </div>
+  );
+}
 
 export async function Footer() {
-  const data = await createWordPressRestClient({
+  const client = createWordPressRestClient({
     cache: { revalidate: 3600, tags: ["wordpress-footer"] },
-  }).request<FooterData>("/wp-json/armando-paredes/v1/options/footer");
+  });
+
+  const [data, header] = await Promise.all([
+    client.request<FooterData>("/wp-json/armando-paredes/v1/options/footer"),
+    getHeaderData(),
+  ]);
 
   const linkColumns = toArray(data.columns?.link_columns).filter(Boolean);
   const infoColumn = data.columns?.info_column;
+  const redes = toArray(infoColumn?.redes);
+  const logo = header.logo;
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-modal-bg text-header-text font-gotham">
-      <div className="mx-auto max-w-1440 px-24 pt-59 pb-60 md:px-80 md:pt-66 md:pb-40">
-        {data.title && (
-          <h2
-            className="mx-0 mb-60 mt-0 w-255 max-w-857 text-36 font-bold uppercase leading-44 md:mx-auto md:mb-70 md:w-auto md:font-gotham-black md:font-medium md:text-60 md:leading-66"
-          >
-            <Typewriter text={data.title} />
-          </h2>
-        )}
+    <footer className="w-full min-w-0 bg-black text-[#f9f9f9]">
+      <div className="box-border flex w-full flex-col gap-12 px-15 pt-60 pb-36 md:px-48 md:pt-81">
+        <div className="flex w-full flex-col gap-48 md:flex-row md:items-start md:justify-between md:gap-32">
+          {data.title ? (
+            <div className="footer-headline-slot min-w-0 flex-1">
+              <FooterHeadline text={data.title} />
+            </div>
+          ) : null}
 
-        <div className="grid grid-cols-2 gap-x-16 gap-y-60 md:grid-cols-[--spacing(105)_--spacing(125)_--spacing(249)_--spacing(249)] md:gap-x-193 md:gap-y-0">
-          {infoColumn && (
-            <div className="col-span-2 order-1 row-start-1 flex flex-col justify-between gap-26 md:justify-start md:col-auto md:col-start-4 md:row-start-1 md:order-none">
-              <div className="flex flex-col gap-16">
-                {infoColumn.title && (
-                  <h3 className="m-0 text-18 font-bold leading-24">
-                    {infoColumn.title}
-                  </h3>
-                )}
-                <Description text={infoColumn.description} />
-              </div>
-              {toArray(infoColumn.redes).length > 0 && (
-                <div className="flex items-center gap-14 md:mt-0">
-                  {toArray(infoColumn.redes).map((item, i) => (
-                    <SocialLink key={i} item={item} />
+          <div className="grid w-full shrink-0 grid-cols-2 items-start gap-x-48 gap-y-40 md:w-max md:gap-x-72">
+            {linkColumns.map((column, index) => (
+              <FooterColumn key={index} title={column.title}>
+                <ul className="m-0 flex list-none flex-col gap-12 p-0">
+                  {toArray(column.links).map((item, i) => (
+                    <li key={i} className="m-0 p-0">
+                      <FooterLink item={item} />
+                    </li>
                   ))}
-                </div>
-              )}
-            </div>
-          )}
+                </ul>
+              </FooterColumn>
+            ))}
 
-          {linkColumns.map((column, index) => (
-            <div
-              key={index}
-              className={`${COLUMN_SPAN_CLASSES[index] ?? "col-span-1"} ${COLUMN_ORDER_CLASSES[index] ?? "order-4 md:order-3"} flex flex-col gap-16`}
-            >
-              {column.title && (
-                <h3 className="m-0 text-18 font-bold leading-24">
-                  {column.title}
-                </h3>
+            {infoColumn ? (
+              <FooterColumn title={infoColumn.title}>
+                <Description text={infoColumn.description} />
+              </FooterColumn>
+            ) : null}
+          </div>
+        </div>
+
+        <hr className="m-0 w-full border-0 border-t border-[#333]" />
+
+        <div className="flex flex-col gap-24 pt-12 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-10">
+            <Link href="/" className="inline-block w-fit" prefetch={false}>
+              {logo?.url ? (
+                <Image
+                  src={logo.url}
+                  alt={logo.alt || "Armando Paredes"}
+                  width={264}
+                  height={28}
+                  className="h-28 w-auto max-w-[264px] object-contain"
+                  unoptimized
+                />
+              ) : (
+                <span className="font-poppins text-17 font-bold text-white">ARMANDO PAREDES</span>
               )}
-              <ul className="m-0 flex list-none flex-col gap-16 p-0">
-                {toArray(column.links).map((item, i) => (
-                  <li key={i} className="m-0 p-0">
-                    <FooterLink item={item} />
-                  </li>
-                ))}
-              </ul>
+            </Link>
+            <p className="m-0 font-poppins text-15 font-light leading-20 text-[#555]">
+              © {year} Armando Paredes
+            </p>
+          </div>
+
+          {redes.length > 0 ? (
+            <div className="flex items-center gap-12">
+              {redes.map((item, i) => (
+                <SocialLink key={i} item={item} plain />
+              ))}
             </div>
-          ))}
+          ) : null}
         </div>
       </div>
     </footer>

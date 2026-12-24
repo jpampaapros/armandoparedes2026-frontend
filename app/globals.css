@@ -594,6 +594,29 @@ html[data-home-intro-seen] .intro-curtain {
   white-space: nowrap;
 }
 
+.footer-headline-line .typewriter-word {
+  display: inline;
+  white-space: normal;
+}
+
+/* El titular usa el ancho que deja la grilla (container query) y baja de 135px
+   en laptop para que "Más planes," quepa en dos líneas sin tapar las columnas. */
+.footer-headline-slot {
+  container-type: inline-size;
+  container-name: footer-headline;
+}
+
+.footer-headline {
+  /* ~12cqi: “MÁS PLANES,” en mayúsculas cabe en el slot junto a las columnas. */
+  font-size: clamp(2rem, 12cqi, calc(135 * var(--fx)));
+}
+
+@media (max-width: 767px) {
+  .footer-headline {
+    font-size: calc(48 * var(--fx));
+  }
+}
+
 .typewriter-character {
   position: relative;
   visibility: hidden;
