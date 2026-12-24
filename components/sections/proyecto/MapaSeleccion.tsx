@@ -80,14 +80,23 @@ export function UbicacionItem({ punto, className, children }: UbicacionItemProps
 }
 
 /** Quita la selección y devuelve el mapa a la vista inicial, con todos los marcadores. */
-export function VerTodos({ className }: { className?: string }) {
+export function VerTodos({
+  className,
+  variant = "link",
+}: {
+  className?: string;
+  variant?: "link" | "button";
+}) {
   const { verTodos } = useMapaSeleccion();
   return (
     <button
       type="button"
       onClick={verTodos}
       className={cn(
-        "cursor-pointer appearance-none border-0 bg-transparent p-0 font-poppins text-13 font-medium text-white underline underline-offset-4 transition-opacity hover:opacity-70",
+        "cursor-pointer appearance-none border-0 transition-opacity hover:opacity-90",
+        variant === "button"
+          ? "rounded-4 bg-[#f9f9f9] px-14 py-8 font-poppins text-13 font-light leading-18 text-black"
+          : "bg-transparent p-0 font-poppins text-13 font-medium text-white underline underline-offset-4 hover:opacity-70",
         className,
       )}
     >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import {
   AdvancedMarker,
   AdvancedMarkerAnchorPoint,
@@ -36,16 +36,40 @@ type MapaUbicacionesProps = {
 // Los AdvancedMarker exigen un Map ID; DEMO_MAP_ID sirve mientras no se cree uno propio en Google Cloud.
 const MAP_ID = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || "DEMO_MAP_ID";
 
+const MAP_FIT_PADDING = 40;
+
 function getBounds(puntos: MapaPunto[]) {
   const lats = puntos.map((p) => p.lat);
   const lngs = puntos.map((p) => p.lng);
+  let north = Math.max(...lats);
+  let south = Math.min(...lats);
+  let east = Math.max(...lngs);
+  let west = Math.min(...lngs);
+  if (north === south) {
+    north += 0.002;
+    south -= 0.002;
+  }
+  if (east === west) {
+    east += 0.002;
+    west -= 0.002;
+  }
   return {
-    north: Math.max(...lats),
-    south: Math.min(...lats),
-    east: Math.max(...lngs),
-    west: Math.min(...lngs),
-    padding: 40,
+    north,
+    south,
+    east,
+    west,
+    padding: MAP_FIT_PADDING,
   };
+}
+
+function aplicarVistaInicial(map: google.maps.Map, vista: Vista) {
+  if ("defaultBounds" in vista) {
+    const { padding = MAP_FIT_PADDING, north, south, east, west } = vista.defaultBounds;
+    map.fitBounds({ north, south, east, west }, padding);
+    return;
+  }
+  map.panTo(vista.defaultCenter);
+  map.setZoom(vista.defaultZoom);
 }
 
 function abrirEnGoogleMaps(punto: MapaPunto) {
@@ -170,20 +194,15 @@ function CentrarSeleccion() {
 type Vista = { defaultCenter: LatLng; defaultZoom: number } | { defaultBounds: ReturnType<typeof getBounds> };
 
 /** "Ver todos": vuelve a la vista con la que arrancó el mapa. */
-function ReiniciarVista({ vista }: { vista: Vista }) {
+function ReiniciarVista({ vistaRef }: { vistaRef: RefObject<Vista> }) {
   const map = useMap();
   const { reinicio } = useMapaSeleccion();
 
   useEffect(() => {
-    if (!map || !reinicio) return;
-    if ("defaultBounds" in vista) map.fitBounds(vista.defaultBounds);
-    else {
-      map.panTo(vista.defaultCenter);
-      map.setZoom(vista.defaultZoom);
-    }
-    // Solo reacciona al pedido de reinicio, no a re-renders que recrean `vista`.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, reinicio]);
+    if (!map || reinicio === 0) return;
+    aplicarVistaInicial(map, vistaRef.current);
+    mostrarMapa(map.getDiv());
+  }, [map, reinicio, vistaRef]);
 
   return null;
 }
@@ -196,6 +215,9 @@ export function MapaUbicaciones({ apiKey, puntos, titulo, color_de_pin, color_ho
   const vista: Vista = centro
     ? { defaultCenter: centro, defaultZoom: ZOOM_INICIAL }
     : { defaultBounds: getBounds(puntos) };
+
+  const vistaRef = useRef<Vista>(vista);
+  vistaRef.current = vista;
 
   return (
     <div role="region" aria-label={titulo || "Mapa de ubicaciones del proyecto"} className="h-full w-full">
@@ -214,7 +236,7 @@ export function MapaUbicaciones({ apiKey, puntos, titulo, color_de_pin, color_ho
           clickableIcons={false}
         >
           <CentrarSeleccion />
-          <ReiniciarVista vista={vista} />
+          <ReiniciarVista vistaRef={vistaRef} />
           {proyecto && <AnillosProyecto centro={proyecto} />}
           {puntos.map((punto, i) => {
             const activo = mismoPunto(seleccion, punto);

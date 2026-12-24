@@ -104,6 +104,7 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
       <main className="w-full max-w-none p-0">
         <ProjectSectionMapper
           sections={sections}
+          project={proyecto}
           proyectos={proyectos}
           lead={lead}
           presupuestos={presupuestos}

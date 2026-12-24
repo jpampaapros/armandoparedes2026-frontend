@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import type { ACFImage, ACFList, ACFPostObject } from "./types";
+import type { ACFImage, ACFList, ACFPostObject, Project } from "./types";
 
 /** URL de imagen ACF (string, objeto con `url` / `source_url`, o vacío). */
 export function resolveAcfMediaUrl(
@@ -24,6 +24,22 @@ export function cn(...inputs: ClassValue[]) {
 export function stripHtml(html?: string): string {
   if (!html) return "";
   return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/** Texto plano de un campo ACF (por si llega con etiquetas HTML). */
+export function acfPlainText(value?: string | null): string | undefined {
+  if (value == null) return undefined;
+  const text = stripHtml(String(value)).trim();
+  return text || undefined;
+}
+
+/** Nombre del término `distrito` asignado al proyecto en WordPress. */
+export function projectDistritoName(project?: Project | null): string | undefined {
+  const name = project?._embedded?.["wp:term"]
+    ?.flat()
+    .find((term) => term.taxonomy === "distrito")
+    ?.name?.trim();
+  return name || undefined;
 }
 
 
