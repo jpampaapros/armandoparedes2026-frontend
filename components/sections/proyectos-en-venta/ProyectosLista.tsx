@@ -6,10 +6,11 @@ import type { Project } from "@/lib/types";
 
 type ProyectosListaProps = {
   titulo?: string;
+  pretitulo?: string;
   proyectos: Project[];
 };
 
-export function ProyectosLista({ titulo, proyectos }: ProyectosListaProps) {
+export function ProyectosLista({ titulo, pretitulo, proyectos }: ProyectosListaProps) {
 
   const { filtered, filters } = useProjectFilters(proyectos);
 
@@ -17,6 +18,11 @@ export function ProyectosLista({ titulo, proyectos }: ProyectosListaProps) {
     <section data-section="proyectos_en_venta" className="w-full bg-[#f9f9f9] px-15 pb-12 pt-52 md:px-24 md:pt-120 md:pb-12">
       <div className="mx-auto w-full max-w-1440 md:px-60">
         <div className="mb-40 flex flex-col gap-24">
+        {pretitulo && (
+          <p className="mb-16 font-poppins text-13 font-light uppercase tracking-[0.05em] text-[#555555] md:mb-12">
+              {pretitulo}
+          </p>
+        )}
           {titulo && (
             <h2 className="order-1 font-libre-bodoni text-36 font-semibold leading-[1.1] text-[#0B0B0B] md:order-1 md:text-70">
               {titulo}

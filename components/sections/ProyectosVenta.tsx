@@ -29,7 +29,7 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
     >
       <div className="mx-auto w-full max-w-1440">
         {preTitulo && (
-          <p className="mb-16 font-poppins text-13 font-light uppercase tracking-[0.05em] text-[#555555] md:mb-27">
+          <p className="mb-16 font-poppins text-13 font-light uppercase tracking-[0.05em] text-[#555555] md:mb-12">
               {preTitulo}
           </p>
         )}
