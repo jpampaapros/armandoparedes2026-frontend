@@ -350,24 +350,6 @@
   }
 }
 
-.armando-life-title {
-  font-size: calc(36 * var(--fx));
-}
-
-.armando-life-label {
-  font-size: calc(18 * var(--fx));
-}
-
-.armando-project-title {
-  color: #fff;
-  text-align: center;
-  font-family: 'Gotham', Arial, sans-serif;
-  font-size: calc(36 * var(--fx));
-  font-style: normal;
-  font-weight: 400;
-  line-height: calc(36 * var(--fx));
-}
-
 @media (min-width: 768px) {
   .header-menu-link {
     font-size: calc(45 * var(--fx));
@@ -375,19 +357,6 @@
 
   .header-menu-list {
     margin-top: calc(91 * var(--fx));
-  }
-
-  .armando-life-title {
-    font-size: calc(40 * var(--fx));
-  }
-
-  .armando-life-label {
-    font-size: calc(19 * var(--fx));
-  }
-
-  .armando-project-title {
-    font-size: calc(60 * var(--fx));
-    line-height: calc(60 * var(--fx));
   }
 
 }
@@ -616,24 +585,16 @@ html[data-home-intro-seen] .intro-curtain {
   animation: typewriter-cursor-blink 700ms step-end infinite;
 }
 
-@keyframes armando-life-marquee {
-  from {
-    transform: translateX(0);
-  }
-
+/* Estrellas del banner de Armando: crecen y se achican por turnos, como en el prototipo. */
+@keyframes armando-estrella {
   to {
-    transform: translateX(-50%);
+    scale: var(--estrella-escala, 0.8);
   }
 }
 
-.armando-life-marquee {
-  animation: armando-life-marquee var(--armando-life-duration, 18s) linear infinite;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .armando-life-marquee {
-    animation-play-state: paused;
+@media (prefers-reduced-motion: no-preference) {
+  .armando-estrella {
+    animation: armando-estrella 1150ms ease-in-out infinite alternate;
   }
 }
 

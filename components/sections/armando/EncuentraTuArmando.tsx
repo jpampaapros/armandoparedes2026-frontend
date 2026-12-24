@@ -7,29 +7,25 @@ type EncuentraTuArmandoProps = {
   boton?: ACFLink;
 };
 
-export function EncuentraTuArmando({
-  titulo,
-  texto,
-  boton,
-}: EncuentraTuArmandoProps) {
+export function EncuentraTuArmando({ titulo, texto, boton }: EncuentraTuArmandoProps) {
   return (
-    <section className="w-full bg-slate">
-      <div className="mx-auto flex max-w-1440 flex-col items-center px-16 py-80 text-center md:px-80 md:py-120">
+    <section data-section="encuentra_tu_armando" className="w-full bg-[#f9f9f9]">
+      <div className="mx-auto flex max-w-1440 flex-col items-center gap-24 px-15 py-80 text-center md:gap-32 md:px-80 md:py-120">
         {titulo && (
-          <h2 className="font-gotham text-36 font-medium leading-[1.1] text-white md:text-60">
+          <h2 className="m-0 font-libre-bodoni text-36 font-bold leading-40 text-[#0b0b0b] md:text-70 md:leading-76">
             {titulo}
           </h2>
         )}
         {texto && (
           <div
-            className="mt-24 max-w-685 font-poppins text-16 font-light leading-[1.5] text-white md:text-22 [&_p]:text-24 md:[&_p]:text-22"
+            className="max-w-628 font-poppins text-14 font-light leading-20 text-[#555] md:text-17 md:leading-22 [&_p]:m-0 [&_p]:font-light [&_p+p]:mt-12"
             dangerouslySetInnerHTML={{ __html: texto }}
           />
         )}
         {boton?.url && (
           <SmartLink
             link={boton}
-            className="mt-40 inline-flex h-50 min-w-250 items-center justify-center bg-peach px-24 font-gotham text-18 font-bold text-white transition-opacity hover:opacity-90 md:mt-60"
+            className="inline-flex items-center justify-center rounded-4 bg-[#0b0b0b] px-21 py-13 font-poppins text-16 font-light leading-21 text-white transition-opacity hover:opacity-90 md:text-17 md:leading-22"
           />
         )}
       </div>

@@ -1,0 +1,967 @@
+[
+    {
+        "key": "group_armando_paredes_armando",
+        "title": "Page: Armando",
+        "fields": [
+            {
+                "key": "field_armando_paredes_armando_sections",
+                "label": "Secciones",
+                "name": "sections",
+                "aria-label": "",
+                "type": "flexible_content",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "button_label": "Añadir sección",
+                "min": 0,
+                "max": 0,
+                "layouts": [
+                    {
+                        "key": "layout_armando_paredes_armando_banner",
+                        "name": "banner",
+                        "label": "1. Banner: ¿Quién es Armando?",
+                        "display": "row",
+                        "sub_fields": [
+                            {
+                                "key": "field_armando_paredes_armando_banner_titulo",
+                                "label": "Título",
+                                "name": "titulo",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "Usa \" / \" para partirlo en dos líneas. Ejemplo: ¿Quién es / Armando?",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    {
+                        "key": "layout_armando_paredes_armando_somos_uno",
+                        "name": "somos_uno",
+                        "label": "2. Queremos que quieras tu calle",
+                        "display": "row",
+                        "sub_fields": [
+                            {
+                                "key": "field_armando_paredes_armando_somos_uno_titulo",
+                                "label": "Título",
+                                "name": "titulo",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_somos_uno_texto",
+                                "label": "Texto",
+                                "name": "texto",
+                                "aria-label": "",
+                                "type": "wysiwyg",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "default_value": "",
+                                "delay": 0
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_somos_uno_imagen_primaria",
+                                "label": "Imagen",
+                                "name": "imagen_primaria",
+                                "aria-label": "",
+                                "type": "image",
+                                "instructions": "Se muestra a la derecha del texto; en móvil, debajo.",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array",
+                                "preview_size": "large",
+                                "library": "all",
+                                "min_width": 0,
+                                "min_height": 0,
+                                "min_size": 0,
+                                "max_width": 0,
+                                "max_height": 0,
+                                "max_size": 0,
+                                "mime_types": ""
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    {
+                        "key": "layout_armando_paredes_armando_formas",
+                        "name": "formas",
+                        "label": "3. Hay muchas formas de hacer las cosas",
+                        "display": "row",
+                        "sub_fields": [
+                            {
+                                "key": "field_armando_paredes_armando_formas_titulo",
+                                "label": "Título",
+                                "name": "titulo",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_formas_texto",
+                                "label": "Texto",
+                                "name": "texto",
+                                "aria-label": "",
+                                "type": "wysiwyg",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "default_value": "",
+                                "delay": 0
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_formas_tarjetas",
+                                "label": "Tarjetas",
+                                "name": "tarjetas",
+                                "aria-label": "",
+                                "type": "repeater",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "layout": "block",
+                                "button_label": "Añadir tarjeta",
+                                "min": 0,
+                                "max": 0,
+                                "rows_per_page": 20,
+                                "collapsed": "field_armando_paredes_armando_formas_tarjeta_titulo",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_armando_paredes_armando_formas_tarjeta_categoria",
+                                        "label": "Categoría",
+                                        "name": "categoria",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "Ejemplo: Arquitectura",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "50",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_armando_paredes_armando_formas_tarjetas"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_formas_tarjeta_color_fondo",
+                                        "label": "Color de fondo",
+                                        "name": "color_fondo",
+                                        "aria-label": "",
+                                        "type": "color_picker",
+                                        "instructions": "Se usa en la tarjeta y en su pop-up. El texto siempre es negro: elige un color claro.",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "50",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "#bed15a",
+                                        "enable_opacity": 0,
+                                        "return_format": "string",
+                                        "parent_repeater": "field_armando_paredes_armando_formas_tarjetas"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_formas_tarjeta_titulo",
+                                        "label": "Título",
+                                        "name": "titulo",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_armando_paredes_armando_formas_tarjetas"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_formas_tarjeta_ilustracion",
+                                        "label": "Ilustración",
+                                        "name": "ilustracion",
+                                        "aria-label": "",
+                                        "type": "image",
+                                        "instructions": "Dibujo negro sobre fondo blanco o transparente.",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "return_format": "array",
+                                        "preview_size": "large",
+                                        "library": "all",
+                                        "min_width": 0,
+                                        "min_height": 0,
+                                        "min_size": 0,
+                                        "max_width": 0,
+                                        "max_height": 0,
+                                        "max_size": 0,
+                                        "mime_types": "",
+                                        "parent_repeater": "field_armando_paredes_armando_formas_tarjetas"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_formas_tarjeta_texto",
+                                        "label": "Texto del pop-up",
+                                        "name": "texto",
+                                        "aria-label": "",
+                                        "type": "wysiwyg",
+                                        "instructions": "Se muestra al pulsar \"Leer más\".",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "tabs": "all",
+                                        "toolbar": "full",
+                                        "media_upload": 1,
+                                        "default_value": "",
+                                        "delay": 0,
+                                        "parent_repeater": "field_armando_paredes_armando_formas_tarjetas"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_formas_tarjeta_frase",
+                                        "label": "Frase del pop-up",
+                                        "name": "frase",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "Opcional. Ejemplo: “Más planes, más planos”",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_armando_paredes_armando_formas_tarjetas"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_formas_tarjeta_distribucion",
+                                        "label": "Distribución del pop-up",
+                                        "name": "distribucion",
+                                        "aria-label": "",
+                                        "type": "select",
+                                        "instructions": "Cómo se acomodan el texto y las fotos en escritorio.",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "choices": {
+                                            "texto_izquierda": "Texto a la izquierda (3 fotos)",
+                                            "texto_derecha": "Texto a la derecha (3 fotos)",
+                                            "texto_arriba": "Texto arriba (4 fotos)",
+                                            "foto_completa": "Foto grande a la izquierda (2 fotos)"
+                                        },
+                                        "default_value": "texto_izquierda",
+                                        "return_format": "value",
+                                        "multiple": 0,
+                                        "allow_null": 0,
+                                        "ui": 0,
+                                        "ajax": 0,
+                                        "placeholder": "",
+                                        "parent_repeater": "field_armando_paredes_armando_formas_tarjetas"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_formas_tarjeta_imagenes",
+                                        "label": "Fotos del pop-up",
+                                        "name": "imagenes",
+                                        "aria-label": "",
+                                        "type": "gallery",
+                                        "instructions": "La cantidad depende de la distribución elegida; las que sobren no se muestran. La primera es la más grande.",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "return_format": "array",
+                                        "preview_size": "medium",
+                                        "library": "all",
+                                        "min": 0,
+                                        "max": 4,
+                                        "min_width": 0,
+                                        "min_height": 0,
+                                        "min_size": 0,
+                                        "max_width": 0,
+                                        "max_height": 0,
+                                        "max_size": 0,
+                                        "mime_types": "",
+                                        "insert": "append",
+                                        "parent_repeater": "field_armando_paredes_armando_formas_tarjetas"
+                                    }
+                                ]
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    {
+                        "key": "layout_armando_paredes_armando_cada_proyecto",
+                        "name": "cada_proyecto",
+                        "label": "4. Armando está en los detalles",
+                        "display": "row",
+                        "sub_fields": [
+                            {
+                                "key": "field_armando_paredes_armando_cada_proyecto_titulo",
+                                "label": "Título",
+                                "name": "titulo",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_cada_proyecto_subtitulo",
+                                "label": "Subtítulo",
+                                "name": "subtitulo",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_cada_proyecto_texto",
+                                "label": "Texto",
+                                "name": "texto",
+                                "aria-label": "",
+                                "type": "wysiwyg",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "default_value": "",
+                                "delay": 0
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_cada_proyecto_imagenes",
+                                "label": "Fotos de fondo",
+                                "name": "imagenes",
+                                "aria-label": "",
+                                "type": "gallery",
+                                "instructions": "Rotan solas cada 5 segundos. Se oscurecen para que el texto se lea.",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array",
+                                "preview_size": "medium",
+                                "library": "all",
+                                "min": 0,
+                                "max": 0,
+                                "min_width": 0,
+                                "min_height": 0,
+                                "min_size": 0,
+                                "max_width": 0,
+                                "max_height": 0,
+                                "max_size": 0,
+                                "mime_types": "",
+                                "insert": "append"
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    {
+                        "key": "layout_armando_paredes_armando_mi_vida",
+                        "name": "mi_vida",
+                        "label": "5. Los números de Armando",
+                        "display": "row",
+                        "sub_fields": [
+                            {
+                                "key": "field_armando_paredes_armando_mi_vida_titulo",
+                                "label": "Título",
+                                "name": "titulo",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_mi_vida_texto",
+                                "label": "Texto",
+                                "name": "texto",
+                                "aria-label": "",
+                                "type": "wysiwyg",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "default_value": "",
+                                "delay": 0
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_mi_vida_indicadores",
+                                "label": "Indicadores",
+                                "name": "indicadores",
+                                "aria-label": "",
+                                "type": "repeater",
+                                "instructions": "Se muestran de a dos por fila. Si la cantidad es impar, el último ocupa toda la fila.",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "layout": "row",
+                                "button_label": "Añadir indicador",
+                                "min": 0,
+                                "max": 0,
+                                "rows_per_page": 20,
+                                "collapsed": "",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_armando_paredes_armando_indicador_numero",
+                                        "label": "Número",
+                                        "name": "numero",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_armando_paredes_armando_mi_vida_indicadores"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_indicador_texto",
+                                        "label": "Texto",
+                                        "name": "texto",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_armando_paredes_armando_mi_vida_indicadores"
+                                    }
+                                ]
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    {
+                        "key": "layout_armando_paredes_armando_linea_tiempo",
+                        "name": "linea_tiempo",
+                        "label": "6. Lo que hemos construido año a año",
+                        "display": "row",
+                        "sub_fields": [
+                            {
+                                "key": "field_armando_paredes_armando_linea_tiempo_titulo",
+                                "label": "Título",
+                                "name": "titulo",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_linea_tiempo_hitos",
+                                "label": "Años",
+                                "name": "hitos",
+                                "aria-label": "",
+                                "type": "repeater",
+                                "instructions": "Se muestran en el orden en que los cargues.",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "layout": "block",
+                                "button_label": "Añadir año",
+                                "min": 0,
+                                "max": 0,
+                                "rows_per_page": 20,
+                                "collapsed": "field_armando_paredes_armando_linea_tiempo_hito_ano",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_armando_paredes_armando_linea_tiempo_hito_ano",
+                                        "label": "Año",
+                                        "name": "ano",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "30",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_armando_paredes_armando_linea_tiempo_hitos"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_linea_tiempo_hito_lugar",
+                                        "label": "Proyecto y distrito",
+                                        "name": "lugar",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "Ejemplo: Colina - Barranco",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "70",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_armando_paredes_armando_linea_tiempo_hitos"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_linea_tiempo_hito_imagen",
+                                        "label": "Foto",
+                                        "name": "imagen",
+                                        "aria-label": "",
+                                        "type": "image",
+                                        "instructions": "",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "return_format": "array",
+                                        "preview_size": "large",
+                                        "library": "all",
+                                        "min_width": 0,
+                                        "min_height": 0,
+                                        "min_size": 0,
+                                        "max_width": 0,
+                                        "max_height": 0,
+                                        "max_size": 0,
+                                        "mime_types": "",
+                                        "parent_repeater": "field_armando_paredes_armando_linea_tiempo_hitos"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_linea_tiempo_hito_titulo",
+                                        "label": "Título",
+                                        "name": "titulo",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "Ejemplo: El detalle como sello.",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": "",
+                                        "parent_repeater": "field_armando_paredes_armando_linea_tiempo_hitos"
+                                    },
+                                    {
+                                        "key": "field_armando_paredes_armando_linea_tiempo_hito_texto",
+                                        "label": "Texto",
+                                        "name": "texto",
+                                        "aria-label": "",
+                                        "type": "textarea",
+                                        "instructions": "",
+                                        "required": false,
+                                        "conditional_logic": false,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "",
+                                        "maxlength": "",
+                                        "rows": 4,
+                                        "placeholder": "",
+                                        "new_lines": "",
+                                        "parent_repeater": "field_armando_paredes_armando_linea_tiempo_hitos"
+                                    }
+                                ]
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_linea_tiempo_mensaje_final",
+                                "label": "Mensaje final",
+                                "name": "mensaje_final",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "Aparece al terminar la línea. Ejemplo: Y seguimos creando nuestra historia.",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    {
+                        "key": "layout_armando_paredes_armando_estilo",
+                        "name": "estilo",
+                        "label": "7. No hay que ser serio",
+                        "display": "row",
+                        "sub_fields": [
+                            {
+                                "key": "field_armando_paredes_armando_estilo_titulo",
+                                "label": "Título",
+                                "name": "titulo",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_estilo_texto",
+                                "label": "Texto",
+                                "name": "texto",
+                                "aria-label": "",
+                                "type": "wysiwyg",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "default_value": "",
+                                "delay": 0
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_estilo_pregunta",
+                                "label": "Pregunta",
+                                "name": "pregunta",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "En negrita, debajo del sombrero, los lentes y el bigote. Ejemplo: ¿Te gusta mi estilo?",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_estilo_respuesta",
+                                "label": "Respuesta",
+                                "name": "respuesta",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "Ejemplo: A mí me gusta el tuyo.",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    {
+                        "key": "layout_armando_paredes_armando_encuentra_tu_armando",
+                        "name": "encuentra_tu_armando",
+                        "label": "8. Encuentra tu Armando",
+                        "display": "row",
+                        "sub_fields": [
+                            {
+                                "key": "field_armando_paredes_armando_encuentra_tu_armando_titulo",
+                                "label": "Título",
+                                "name": "titulo",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "maxlength": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_encuentra_tu_armando_texto",
+                                "label": "Texto",
+                                "name": "texto",
+                                "aria-label": "",
+                                "type": "wysiwyg",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "tabs": "all",
+                                "toolbar": "full",
+                                "media_upload": 1,
+                                "default_value": "",
+                                "delay": 0
+                            },
+                            {
+                                "key": "field_armando_paredes_armando_encuentra_tu_armando_boton",
+                                "label": "Botón",
+                                "name": "boton",
+                                "aria-label": "",
+                                "type": "link",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array"
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-templates/template-armando.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "seamless",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Campos editables para la página Armando.",
+        "show_in_rest": 1,
+        "display_title": "",
+        "allow_ai_access": false,
+        "ai_description": "",
+        "modified": 1798135150
+    }
+]

@@ -10,13 +10,10 @@ type WordPressArmandoPage = WordPressPage<ArmandoSection>;
 const DEFAULT_SECTIONS: ArmandoSection[] = [
   {
     acf_fc_layout: "banner",
-    titulo: "Armando / el Arquitecto",
-    descripcion:
-      "Más de 18 años creando espacios donde las personas quieren vivir.",
+    titulo: "¿Quién es / Armando?",
   },
   {
     acf_fc_layout: "somos_uno",
-    frase: "“Somos uno con quienes sueñan en grande”",
     titulo: "Una visión humana",
     texto:
       "Cada proyecto nace de escuchar, imaginar y construir junto a quienes habitarán el espacio.",
