@@ -70,6 +70,9 @@ export type HomeBannerSlide = {
   video_mobile?: { url?: string; mime_type?: string } | false;
   /** URL a la que apunta el slide; vacío o ausente = slide sin enlace. */
   enlace?: string;
+  titulo_video?: string;
+  subtitulo_video?: string;
+  boton_video?: ACFLink;
 };
 
 export type HomeSection =
