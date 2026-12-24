@@ -221,6 +221,7 @@ export type WPMedia = {
   media_details?: {
     width?: number;
     height?: number;
+    sizes?: Record<string, { source_url?: string } | undefined>;
   };
 };
 
