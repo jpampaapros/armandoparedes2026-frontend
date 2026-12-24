@@ -6,6 +6,8 @@ import Image from "next/image";
 type FloatingButtonsProps = {
   whatsapp?: string;
   showAfterScroll?: boolean;
+  /** Botón de 51px sin cierre del rediseño (Figma: Button_Icon_Flying). */
+  compact?: boolean;
 };
 
 function buildWhatsAppUrl(value: string): string {
@@ -17,7 +19,7 @@ function buildWhatsAppUrl(value: string): string {
   return `https://wa.me/${digits}`;
 }
 
-export function FloatingButtons({ whatsapp, showAfterScroll = false }: FloatingButtonsProps) {
+export function FloatingButtons({ whatsapp, showAfterScroll = false, compact = false }: FloatingButtonsProps) {
   const [dismissed, setDismissed] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
 
@@ -34,6 +36,27 @@ export function FloatingButtons({ whatsapp, showAfterScroll = false }: FloatingB
   }, [showAfterScroll]);
 
   if (!whatsapp?.trim() || dismissed || (showAfterScroll && !hasScrolled)) return null;
+
+  if (compact) {
+    return (
+      <a
+        href={buildWhatsAppUrl(whatsapp)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+        className="floating-whatsapp fixed bottom-24 right-24 z-40 flex h-51 w-51 items-center justify-center rounded-10 bg-gradient-to-b from-[#3fed60] to-[#1acd3d] shadow-[0_calc(4*var(--fx))_calc(8*var(--fx))_calc(3*var(--fx))_#00000026] transition-opacity hover:opacity-90 md:right-50"
+      >
+        <Image
+          unoptimized
+          src="/images/floating-buttons/whatsapp-outline.svg"
+          alt=""
+          width={24}
+          height={24}
+          className="h-24 w-24"
+        />
+      </a>
+    );
+  }
 
   return (
     <div
