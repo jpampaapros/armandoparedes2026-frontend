@@ -30,35 +30,37 @@ export function PreguntasFrecuentesProyecto({
     return (
       <section
         aria-labelledby="home-faq"
-        className={`w-full px-24 py-52 md:px-72 md:py-100 ${ocultar_en_movil ? "hidden md:block" : ""} ${margin}`}
+        className={`w-full px-15 py-52 md:px-80 md:py-100 ${ocultar_en_movil ? "hidden md:block" : ""} ${margin}`}
       >
-        <div className="flex flex-col gap-12">
-          <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">PREGUNTAS FRECUENTES</p>
-          <h2 id="home-faq" className="m-0 font-libre-bodoni text-36 font-normal leading-40 text-[#0B0B0B]">
-            {heading}
-          </h2>
-        </div>
-        <div className="mt-24 flex w-full flex-col md:mt-24">
-          {preguntas.map((pregunta, index) => (
-            <details
-              key={`${pregunta.titulo}-${index}`}
-              className="group border-t border-solid py-16 last:border-b"
-              style={{ borderColor }}
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-16 text-left font-poppins text-17 font-light leading-22 text-[#383838] [&::-webkit-details-marker]:hidden">
-                {pregunta.titulo}
-                <span
-                  aria-hidden
-                  className="shrink-0 text-15 leading-20 transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              {pregunta.respuesta ? (
-                <div className={answerClass} dangerouslySetInnerHTML={{ __html: pregunta.respuesta }} />
-              ) : null}
-            </details>
-          ))}
+        <div className="mx-auto w-full max-w-1440">
+          <div className="flex flex-col gap-12">
+            <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">PREGUNTAS FRECUENTES</p>
+            <h2 id="home-faq" className="m-0 font-libre-bodoni text-36 font-normal leading-40 text-[#0B0B0B]">
+              {heading}
+            </h2>
+          </div>
+          <div className="mt-24 flex w-full flex-col md:mt-24">
+            {preguntas.map((pregunta, index) => (
+              <details
+                key={`${pregunta.titulo}-${index}`}
+                className="group border-t border-solid py-16 last:border-b"
+                style={{ borderColor }}
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-16 text-left font-poppins text-17 font-light leading-22 text-[#383838] [&::-webkit-details-marker]:hidden">
+                  {pregunta.titulo}
+                  <span
+                    aria-hidden
+                    className="shrink-0 text-15 leading-20 transition-transform group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                {pregunta.respuesta ? (
+                  <div className={answerClass} dangerouslySetInnerHTML={{ __html: pregunta.respuesta }} />
+                ) : null}
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     );

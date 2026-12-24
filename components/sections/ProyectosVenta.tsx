@@ -23,8 +23,11 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
   const { filtered, filters } = useProjectFilters(proyectos);
 
   return (
-    <section data-layout={dataLayout} className={`w-full bg-white pl-15 pr-15 md:px-4 py-52 md:py-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}>
-      <div className="mx-auto max-w-1440 px-0 md:px-80">
+    <section
+      data-layout={dataLayout}
+      className={`w-full bg-white px-15 py-52 md:px-80 md:py-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}
+    >
+      <div className="mx-auto w-full max-w-1440">
         {preTitulo && (
           <p className="mb-16 font-poppins text-13 font-light uppercase tracking-[0.05em] text-[#555555] md:mb-27">
               {preTitulo}

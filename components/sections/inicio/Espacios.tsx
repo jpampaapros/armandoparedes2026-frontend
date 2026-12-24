@@ -13,8 +13,8 @@ export function Espacios({ titulo, subtitulo, indicadores, ocultar_en_movil = fa
   const items = indicadores?.filter(Boolean) ?? [];
 
   return (
-    <section className={`w-full bg-white px-4 pt-52 md:pt-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}>
-      <div className="max-w-1440 px-4 md:px-80">
+    <section className={`w-full bg-white px-15 pt-52 md:px-80 md:pt-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}>
+      <div className="mx-auto w-full max-w-1440">
         <div className="mb-0 max-w-1296 md:mb-60">
           {subtitulo && (
             <p className="md:block hidden mb-5 font-poppins text-13 font-light uppercase tracking-[0.05em] text-near-black md:mb-27">
@@ -27,7 +27,7 @@ export function Espacios({ titulo, subtitulo, indicadores, ocultar_en_movil = fa
         </div>
 
         <div className="pt-32 pb-40 md:py-40 hidden md:block">
-          <div className="flex flex-col md:grid md:grid-cols-3 gap-24 md:gap-0">
+          <div className="flex flex-col md:grid md:grid-cols-3 gap-24 md:gap-10">
             {items.map((item, i) => (
               <div key={i} className={`flex items-center justify-center gap-24 md:gap-0 ${i !== items.length - 1 && ''}`}>
                 <div className="flex items-center md:gap-10 border-b border-[#555555]">
