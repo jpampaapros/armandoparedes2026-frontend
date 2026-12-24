@@ -1,59 +1,60 @@
-import type { CSSProperties } from "react";
+import { CountUpNumber } from "@/components/CountUpNumber";
 import type { ArmandoIndicator } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type MiVidaProps = {
   titulo?: string;
+  texto?: string;
   indicadores?: ArmandoIndicator[];
 };
 
-export function MiVida({ titulo, indicadores }: MiVidaProps) {
-  const items = indicadores?.filter(Boolean) ?? [];
-  const marqueeStyle = {
-    "--armando-life-duration": `${Math.max(items.length * 6, 12)}s`,
-  } as CSSProperties;
+export function MiVida({ titulo, texto, indicadores }: MiVidaProps) {
+  const items = indicadores?.filter((item) => item?.numero) ?? [];
 
   return (
-    <section className="w-full bg-white">
-      <div className="mx-auto max-w-1440 px-16 py-80 md:px-80 md:py-120">
-        {titulo && (
-          <h2
-            className="armando-life-title text-center font-gotham font-normal leading-[1.1] text-near-black [&_strong]:font-medium"
-            dangerouslySetInnerHTML={{ __html: titulo }}
-          />
-        )}
-
-        <div className="mt-40 md:mt-60">
-          <div className="border-y border-near-black py-24 md:py-31">
-            <div className="h-201 overflow-hidden">
-              <div
-                className={items.length > 1 ? "armando-life-marquee flex h-full w-max" : "flex h-full"}
-                style={marqueeStyle}
-              >
-                {(items.length > 1 ? [false, true] : [false]).map((duplicate) => (
-                  <div
-                    key={String(duplicate)}
-                    className="flex h-full shrink-0"
-                    aria-hidden={duplicate || undefined}
-                  >
-                    {items.map((item, index) => (
-                      <div
-                        key={`${duplicate ? "duplicate" : "original"}-${index}`}
-                        className="flex h-full w-382 shrink-0 flex-col items-center justify-center gap-10 border-r border-near-black px-24 md:w-427 md:px-50"
-                      >
-                        <span className="font-gotham text-52 font-bold leading-[1] text-peach md:text-76">
-                          {item.numero}
-                        </span>
-                        <p className="armando-life-label text-center font-poppins font-light leading-[1.3] text-near-black">
-                          {item.texto}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+    <section data-section="mi_vida" className="w-full bg-[#1d1d1b] text-white md:bg-[#0b0b0b]">
+      <div className="mx-auto flex w-full max-w-1440 flex-col gap-24 px-15 pb-94 pt-53 md:min-h-526 md:flex-row md:items-center md:justify-between md:gap-60 md:py-80 md:pl-80 md:pr-73">
+        <div className="flex flex-col gap-17 md:w-546 md:gap-18">
+          {titulo && (
+            <h2
+              className="m-0 text-balance font-libre-bodoni text-47 font-bold leading-53 md:text-70 md:leading-76"
+              dangerouslySetInnerHTML={{ __html: titulo }}
+            />
+          )}
+          {texto && (
+            <div
+              className="font-poppins text-14 font-light leading-20 md:text-17 md:leading-22 [&_p]:m-0 [&_p]:font-light [&_p+p]:mt-12"
+              dangerouslySetInnerHTML={{ __html: texto }}
+            />
+          )}
         </div>
+
+        {/* Van de a dos por fila; si son impares, el último ocupa la fila completa. */}
+        {items.length > 0 && (
+          <ul className="m-0 grid list-none grid-cols-2 border-0 border-t border-solid border-white p-0 md:w-634 md:shrink-0">
+            {items.map((item, index) => {
+              const ocupaFila = index === items.length - 1 && index % 2 === 0;
+              return (
+                <li
+                  key={index}
+                  className={cn(
+                    "flex min-h-105 flex-wrap content-end items-end gap-x-10 gap-y-4 border-0 border-b border-solid border-white px-15 py-12 md:min-h-110 md:flex-nowrap md:px-16 md:py-14",
+                    ocupaFila && "col-span-2",
+                    !ocupaFila && index % 2 === 0 && "max-md:border-r",
+                  )}
+                >
+                  <CountUpNumber
+                    value={item.numero}
+                    className="whitespace-nowrap font-libre-bodoni text-45 font-bold leading-45 md:text-60 md:leading-55"
+                  />
+                  <span className="font-poppins text-16 font-light leading-21 md:pb-4 md:text-17 md:leading-22">
+                    {item.texto}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
     </section>
   );
