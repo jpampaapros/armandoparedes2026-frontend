@@ -138,7 +138,7 @@ export function MapaProyecto({
   return (
     <section
       data-layout="mapa"
-      className={`w-full ${ocultar_en_movil ? "hidden md:flex" : "flex"} flex-col md:h-606 md:flex-row`}
+      className={`w-full ${ocultar_en_movil ? "hidden md:flex" : "flex"} flex-col-reverse md:h-606 md:flex-row`}
     >
       <MapaSeleccionProvider>
         <aside
