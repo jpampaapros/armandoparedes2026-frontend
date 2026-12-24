@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { EstadoProyecto } from "./EstadoProyecto";
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useState } from "react";
+import Autoplay from "embla-carousel-autoplay";
+import Fade from "embla-carousel-fade";
 import type { EmblaCarouselType } from "embla-carousel";
 import { EmblaSlider } from "@/components/EmblaSlider";
 import type { ACFImage } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type BannerSlide = {
   imagen?: ACFImage;
@@ -13,12 +15,20 @@ type BannerSlide = {
 };
 
 type BannerProyectoProps = {
+  logo?: string;
   badge?: string;
   badge_color?: string;
   distrito?: string;
   slides?: BannerSlide[];
   ocultar_en_movil?: boolean;
 };
+
+function slideHasImage(slide: BannerSlide) {
+  return Boolean(
+    slide?.imagen?.url ||
+      (slide?.imagen_mobile && typeof slide.imagen_mobile === "object" && slide.imagen_mobile.url),
+  );
+}
 
 /** Imagen desktop + imagen_mobile con corte md (767px), como el banner del home. */
 function BannerSlideImage({
@@ -75,110 +85,133 @@ function BannerSlideImage({
   );
 }
 
-export function BannerProyecto({ badge, badge_color, distrito, slides = [], ocultar_en_movil = false }: BannerProyectoProps) {
-  const items = slides.length > 0 ? slides : [{ imagen: undefined }];
+/** Ritmo del hero en Figma: ~3s por slide con fundido. */
+const SLIDE_DELAY_MS = 3000;
+const FADE_DURATION = 25;
+
+export function BannerProyecto({
+  logo,
+  badge,
+  badge_color,
+  distrito,
+  slides = [],
+  ocultar_en_movil = false,
+}: BannerProyectoProps) {
+  const items = useMemo(() => slides.filter(slideHasImage), [slides]);
+  const hasMultiple = items.length > 1;
+
+  const plugins = useMemo(
+    () =>
+      hasMultiple
+        ? [
+            Fade(),
+            Autoplay({
+              delay: SLIDE_DELAY_MS,
+              stopOnInteraction: false,
+              breakpoints: {
+                "(prefers-reduced-motion: reduce)": { active: false },
+              },
+            }),
+          ]
+        : [],
+    [hasMultiple],
+  );
+
   const [api, setApi] = useState<EmblaCarouselType>();
   const [selected, setSelected] = useState(0);
-  const progressRef = useRef<HTMLSpanElement>(null);
-  const restartRef = useRef(() => {});
 
-  useEffect(() => {
-    if (!api || items.length < 2) return;
-    let started = performance.now();
-    let frame: number;
-    let dragging = false;
-    const restart = () => {
-      started = performance.now();
-      setSelected(api.selectedScrollSnap());
-      if (progressRef.current) progressRef.current.style.transform = "scaleX(0)";
-    };
-    restartRef.current = restart;
-    const pause = () => { dragging = true; };
-    const resume = () => { dragging = false; restart(); };
-    const tick = (now: number) => {
-      if (!dragging) {
-        const progress = Math.min((now - started) / 3000, 1);
-        if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
-        if (progress === 1) {
-          if (api.canScrollNext()) api.scrollNext();
-          else api.scrollTo(0);
-          restart();
-        }
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    restart();
-    frame = requestAnimationFrame(tick);
-    api.on("select", restart).on("reInit", restart).on("pointerDown", pause).on("pointerUp", resume);
-    return () => {
-      cancelAnimationFrame(frame);
-      restartRef.current = () => {};
-      api.off("select", restart).off("reInit", restart).off("pointerDown", pause).off("pointerUp", resume);
-    };
-  }, [api, items.length]);
+  const badgeBg = badge_color?.trim() || "#707070";
+  const distritoLabel = distrito?.trim() || undefined;
+  const badgeLabel = badge?.trim() || undefined;
 
   return (
     <section
       data-layout="banner_proyecto"
       className={`w-full ${ocultar_en_movil ? "hidden md:block" : ""}`}
     >
-      <div className="relative h-672 w-full overflow-hidden md:h-700">
-        <EmblaSlider
-          slides={items}
-          onApiReady={setApi}
-          renderSlide={(slide, index) => (
-            <div className="relative h-full w-full">
-              {slide?.imagen?.url || (slide?.imagen_mobile && typeof slide.imagen_mobile === "object" && slide.imagen_mobile.url) ? (
+      <div className="relative isolate flex h-672 w-full flex-col items-center justify-center overflow-hidden pt-60 md:h-800">
+        {items.length > 0 ? (
+          <EmblaSlider
+            slides={items}
+            className="absolute inset-0 z-[1] h-full"
+            viewportClassName="h-full"
+            effect="fade"
+            duration={FADE_DURATION}
+            loop={hasMultiple}
+            draggable={hasMultiple}
+            plugins={plugins}
+            onApiReady={setApi}
+            onSelectChange={setSelected}
+            showArrows={false}
+            showBullets={false}
+            renderSlide={(slide, index) => (
+              <div className="relative h-full min-h-full w-full">
                 <BannerSlideImage
                   image={slide.imagen}
                   imageMobile={slide.imagen_mobile}
                   priority={index === 0}
                 />
-              ) : (
-                <div className="h-full w-full bg-neutral-800" />
-              )}
+              </div>
+            )}
+          />
+        ) : (
+          <div className="absolute inset-0 z-[1] bg-neutral-800" aria-hidden />
+        )}
+
+        <div className="pointer-events-none absolute inset-0 z-[2] bg-[#00000040]" aria-hidden />
+
+        <div className="relative z-[4] flex w-full max-w-[90%] flex-col items-center justify-center px-16 text-center">
+          {logo ? (
+            <header className="relative h-130 w-214 shrink-0 md:h-183 md:w-301">
+              <Image
+                src={logo}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 214px, 301px"
+                className="object-contain"
+                priority
+              />
+            </header>
+          ) : null}
+
+          {(distritoLabel || badgeLabel) && (
+            <div className={cn("flex flex-col items-center gap-8", logo && "mt-20 md:mt-24")}>
+              {distritoLabel ? (
+                <p className="m-0 font-poppins text-24 font-bold leading-29 text-white">{distritoLabel}</p>
+              ) : null}
+              {badgeLabel ? (
+                <p
+                  className="m-0 rounded-4 border border-solid border-[#ffffff42] px-12 py-4 font-poppins text-15 font-light leading-20 text-white backdrop-blur-[7.3px]"
+                  style={{ backgroundColor: `${badgeBg}61` }}
+                >
+                  {badgeLabel}
+                </p>
+              ) : null}
             </div>
           )}
-          loop={items.length > 1}
-          draggable={items.length > 1}
-          showArrows={false}
-          showBullets={false}
-          gap={0}
-          bulletsContainerClassName="bottom-120 gap-3"
-          bulletClassName="h-6 w-27 rounded-full bg-white/80 shrink-0"
-          bulletActiveClassName="w-91 bg-white"
-        />
+        </div>
 
-        {items.length > 1 && (
-          <div className="absolute bottom-120 left-1/2 z-10 hidden -translate-x-1/2 gap-3 md:flex">
+        {hasMultiple && (
+          <div className="absolute bottom-20 left-1/2 z-[4] flex -translate-x-1/2 gap-12">
             {items.map((_, index) => (
               <button
                 key={index}
                 type="button"
                 aria-label={`Ir al slide ${index + 1}`}
                 aria-current={selected === index ? "true" : undefined}
-                onClick={() => { api?.scrollTo(index); restartRef.current(); }}
-                className="relative h-6 shrink-0 cursor-pointer overflow-hidden rounded-full border-0 bg-white/40 p-0"
-                style={{ width: `calc(${selected === index ? 91 : 27}*var(--fx))` }}
-              >
-                {selected === index && (
-                  <span ref={progressRef} className="absolute inset-0 origin-left bg-white" style={{ transform: "scaleX(0)" }} />
+                onClick={() => {
+                  api?.scrollTo(index);
+                  api?.plugins().autoplay?.reset();
+                }}
+                className={cn(
+                  "h-[4px] w-56 shrink-0 cursor-pointer rounded-[2px] border-0 bg-white p-0 transition-opacity",
+                  selected === index ? "opacity-100" : "opacity-50",
                 )}
-              </button>
+              />
             ))}
           </div>
         )}
-
-
-        {distrito && (
-          <div className="absolute left-1/2 top-405 w-274 -translate-x-1/2 border border-white px-24 py-10 md:top-312 md:px-48 md:py-12 text-center">
-            <span className="font-poppins text-18 text-white md:text-24">
-              {distrito}
-            </span>
-          </div>
-        )}
       </div>
-      <EstadoProyecto texto={badge} color_fondo={badge_color} />
     </section>
   );
 }

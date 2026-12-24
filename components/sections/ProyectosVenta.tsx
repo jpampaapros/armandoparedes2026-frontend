@@ -29,13 +29,13 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
     >
       <div className="mx-auto w-full max-w-1440">
         {preTitulo && (
-          <p className="mb-16 font-poppins text-13 font-light uppercase tracking-[0.05em] text-[#555555] md:mb-27">
+          <p className="mb-16 font-poppins text-13 font-light uppercase tracking-[0.05em] text-[#555555] md:mb-12">
               {preTitulo}
           </p>
         )}
         <div className="mb-40 flex flex-col gap-24 ">
           {titulo && (
-            <h2 className="my-0 text-left font-libre-bodoni text-38 font-bold leading-[1.1] md:text-55"
+            <h2 className="my-0 text-left font-libre-bodoni text-36 font-bold leading-[1.1] md:text-70"
             style={{ color: color_titulo || "#0B0B0B" }}>
               {mobileTitle ? (
                 <>

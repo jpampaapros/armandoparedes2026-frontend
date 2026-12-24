@@ -4,7 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Autoplay from "embla-carousel-autoplay";
 import { EmblaSlider } from "@/components/EmblaSlider";
-import type { ACFImage, HomeBannerSlide } from "@/lib/types";
+import { SmartLink } from "@/components/SmartLink";
+import type { ACFImage, ACFLink, HomeBannerSlide } from "@/lib/types";
 import { HOME_INTRO_SKIP_ATTRIBUTE, hasSeenHomeIntroRecently, markHomeIntroSeen } from "@/lib/home-intro";
 import { TypewriterTitle } from "./TypewriterTitle";
 
@@ -94,6 +95,16 @@ function processTitle(html?: string) {
     .replace(/<\/strong>/gi, "</span>");
 }
 
+/** Dos líneas del titular de video (Figma `CarruselVideo`, nodo `20146:10840`). */
+function splitVideoTitle(title: string): [string, string] {
+  const trimmed = title.trim();
+  const match = trimmed.match(/^(.+?)(\s+de\s+.+)$/i);
+  if (match) return [match[1].trim(), match[2].trim()];
+  const space = trimmed.indexOf(" ");
+  if (space > 0) return [trimmed.slice(0, space), trimmed.slice(space + 1)];
+  return [trimmed, ""];
+}
+
 /* Controles propios, sin barra de duración: los nativos no dejan ocultar solo el tiempo. */
 function VideoControls({
   paused,
@@ -148,11 +159,17 @@ function BannerVideo({
   mobileSrc,
   poster,
   active,
+  titulo_video,
+  subtitulo_video,
+  boton_video,
 }: {
   src: string;
   mobileSrc?: string;
   poster?: string;
   active: boolean;
+  titulo_video?: string;
+  subtitulo_video?: string;
+  boton_video?: ACFLink;
 }) {
   const desktopRef = useRef<HTMLVideoElement>(null);
   const mobileRef = useRef<HTMLVideoElement>(null);
@@ -295,6 +312,11 @@ function BannerVideo({
     };
   }, [poster, src, mobileUrl]);
 
+  const videoTitle = titulo_video?.trim();
+  const videoSubtitle = subtitulo_video?.trim();
+  const showVideoCopy = Boolean(videoTitle || videoSubtitle || boton_video?.url);
+  const [titleLine1, titleLine2] = videoTitle ? splitVideoTitle(videoTitle) : ["", ""];
+
   return (
     <div ref={rootRef} className="group absolute inset-0">
       {/* Móvil: video_mobile (o desktop si no hay). */}
@@ -321,6 +343,31 @@ function BannerVideo({
         aria-label="Video del proyecto"
         className="absolute inset-0 hidden h-full w-full object-cover md:block"
       />
+      {showVideoCopy ? (
+        <div className="pointer-events-none absolute inset-0 z-10">
+          <div
+            className="absolute inset-y-0 left-0 w-[min(514px,72%)] bg-gradient-to-r from-black/70 via-black/35 to-transparent"
+            aria-hidden
+          />
+          <div className="pointer-events-auto absolute bottom-72 left-16 flex max-w-[min(900px,85%)] flex-col items-start gap-12 md:bottom-80 md:left-80 md:gap-16">
+            {videoTitle ? (
+              <h2 className="m-0 font-libre-bodoni text-38 font-bold leading-[1.09] text-white md:text-70 md:leading-76">
+                <span className="block">{titleLine1}</span>
+                {titleLine2 ? <span className="block">{titleLine2}</span> : null}
+              </h2>
+            ) : null}
+            {videoSubtitle ? (
+              <p className="m-0 font-poppins text-15 font-light leading-20 text-white">{videoSubtitle}</p>
+            ) : null}
+            {boton_video?.url ? (
+              <SmartLink
+                link={boton_video}
+                className="inline-flex items-center justify-center rounded-4 bg-[#f9f9f9] px-21 py-13 font-poppins text-17 font-light leading-22 text-[#0B0B0B] transition-opacity hover:opacity-90"
+              />
+            ) : null}
+          </div>
+        </div>
+      ) : null}
       <VideoControls
         paused={paused}
         muted={muted}
@@ -341,6 +388,9 @@ export function Banner({ titleSlides, imageSlides, ocultar_en_movil = false }: B
     videoUrl?: string;
     videoUrlMobile?: string;
     enlace?: string;
+    titulo_video?: string;
+    subtitulo_video?: string;
+    boton_video?: ACFLink;
   }>((slide) => {
     const image = slide.imagen?.url ? slide.imagen : undefined;
     const imageMobile = slide.imagen_mobile?.url ? slide.imagen_mobile : undefined;
@@ -355,7 +405,16 @@ export function Banner({ titleSlides, imageSlides, ocultar_en_movil = false }: B
     if (!videoUrl && !videoUrlMobile) {
       return image || imageMobile ? [{ image, imageMobile, enlace }] : [];
     }
-    return [{ image, imageMobile, videoUrl: videoUrl || videoUrlMobile, videoUrlMobile, enlace }];
+    return [{
+      image,
+      imageMobile,
+      videoUrl: videoUrl || videoUrlMobile,
+      videoUrlMobile,
+      enlace,
+      titulo_video: slide.titulo_video,
+      subtitulo_video: slide.subtitulo_video,
+      boton_video: slide.boton_video,
+    }];
   }), [imageSlides]);
   // Delay por slide: video 15s, imagen 5s (API de Embla Autoplay).
   const autoplay = useMemo(
@@ -696,6 +755,9 @@ export function Banner({ titleSlides, imageSlides, ocultar_en_movil = false }: B
                         mobileSrc={slide.videoUrlMobile}
                         poster={posterUrl}
                         active={active}
+                        titulo_video={slide.titulo_video}
+                        subtitulo_video={slide.subtitulo_video}
+                        boton_video={slide.boton_video}
                       />
                     ) : (
                       <BannerImage

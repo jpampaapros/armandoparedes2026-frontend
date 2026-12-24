@@ -73,6 +73,9 @@ export type HomeBannerSlide = {
   video_mobile?: { url?: string; mime_type?: string } | false;
   /** URL a la que apunta el slide; vacío o ausente = slide sin enlace. */
   enlace?: string;
+  titulo_video?: string;
+  subtitulo_video?: string;
+  boton_video?: ACFLink;
 };
 
 export type HomeSection =
@@ -134,8 +137,8 @@ export type EntregadosSingleSection =
   | { acf_fc_layout: "proyectos_venta"; subtitulo?: string; titulo?: string; post?: ACFList<ACFPostObject> };
 
 export type ProyectosPageSection =
-  | { acf_fc_layout: "banner"; titulo?: string; imagen?: ACFImage }
-  | { acf_fc_layout: "proyectos_en_venta"; titulo?: string; post?: ACFList<ACFPostObject> };
+  | { acf_fc_layout: "banner"; titulo?: string; imagen?: ACFImage; video?: string }
+  | { acf_fc_layout: "proyectos_en_venta"; pre_titulo?: string; titulo?: string; post?: ACFList<ACFPostObject> };
 
 export type ProjectSlide = {
   imagen?: ACFImage;
@@ -196,7 +199,7 @@ export type ProjectCotizador = {
 };
 
 export type ProjectSection =
-  | { acf_fc_layout: "banner_proyecto"; badge?: string; badget_color_fondo?: string; distrito?: string; slides?: ACFList<ProjectSlide>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
+  | { acf_fc_layout: "banner_proyecto"; logo?: string; badge?: string; badget_color_fondo?: string; distrito?: string; slides?: ACFList<ProjectSlide>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "descripcion_proyecto"; titulo?: string; descripcion?: string; descripcion_simple?: string; imagen?: ACFImage; cambiar_lado?: boolean; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "ficha_tecnica"; color_iconos?: string; titulo?: string; color_fondo?: string; color_titulo?: string; color_botones?: string; direccion?: string; pisos?: string; area?: string; dormitorios?: string; brochure?: ACFLink; planos?: ACFLink; icono_direccion?: ACFImage; icono_pisos?: ACFImage; icono_area?: ACFImage; icono_dormitorios?: ACFImage; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "ficha_tecnica_detallada"; imagen?: ACFImage; titulo?: string; info?: ACFList<{ icono?: ACFImage; texto?: string }>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
