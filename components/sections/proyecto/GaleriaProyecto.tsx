@@ -83,11 +83,11 @@ export function GaleriaProyecto(props: GaleriaProyectoProps) {
       className={`w-full flex-col bg-white ${ocultar_en_movil ? "hidden md:flex" : "flex"}`}
       style={color_fondo ? { backgroundColor: color_fondo } : undefined}
     >
-      <div className="flex w-full flex-col gap-48 px-12 pb-50 pt-12">
+      <div className="flex w-full flex-col gap-32 px-12 pb-100 pt-12 md:gap-48 md:pb-50">
         <EmblaSlider
           slides={slides}
           className="w-full"
-          slidesPerView={1.2}
+          slidesPerView={{ base: 1.12, md: 1.2 }}
           gap={12}
           align="start"
           loop={false}
@@ -97,13 +97,13 @@ export function GaleriaProyecto(props: GaleriaProyectoProps) {
           onApiReady={setApi}
           renderSlide={(slide) => (
             <article className="flex w-full flex-col gap-26">
-              <div className="relative h-400 w-full overflow-hidden md:h-800">
+              <div className="relative h-420 w-full overflow-hidden md:h-800">
                 {slide.imagen?.url ? (
                   <Image
                     src={slide.imagen.url}
                     alt={slide.imagen.alt || slide.titulo || "Área del departamento"}
                     fill
-                    sizes="(max-width: 768px) 88vw, 1186px"
+                    sizes="(max-width: 768px) 370px, 1186px"
                     className="object-cover"
                     draggable={false}
                   />
@@ -121,7 +121,7 @@ export function GaleriaProyecto(props: GaleriaProyectoProps) {
                   )}
                   {stripHtml(slide.descripcion).trim() && (
                     <div
-                      className="font-poppins text-17 font-light leading-22 text-[#868686] [&_p]:m-0 [&_p+p]:mt-8"
+                      className="font-poppins text-15 font-light leading-20 text-[#868686] md:text-17 md:leading-22 [&_p]:m-0 [&_p+p]:mt-8"
                       dangerouslySetInnerHTML={{ __html: slide.descripcion! }}
                     />
                   )}

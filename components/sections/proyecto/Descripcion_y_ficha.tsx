@@ -76,7 +76,9 @@ function FichaRow({
       }}
     >
       <FichaIconCell icono={icono} fallback={fallback} iconColor={iconColor} />
-      <span className="min-w-0 py-16 font-poppins text-17 font-light leading-22">{value}</span>
+      <span className="min-w-0 font-poppins text-15 font-light leading-20 md:py-16 md:text-17 md:leading-22">
+        {value}
+      </span>
     </li>
   );
 }
@@ -174,13 +176,13 @@ export function Descripcion_y_ficha({
       style={{ backgroundColor: fondo }}
     >
       <div
-        className="mx-auto flex w-full max-w-1440 flex-col items-start justify-between gap-48 px-15 py-52 md:flex-row md:gap-24 md:px-72 md:py-100"
+        className="mx-auto flex w-full max-w-1440 flex-col items-start justify-between gap-36 px-24 pb-32 pt-48 md:flex-row md:gap-24 md:px-72 md:py-100"
         style={{ color: textColor }}
       >
         {descripcionOk ? (
           <div className="flex w-full max-w-524 flex-col gap-16 md:w-524 md:shrink-0">
             {tituloDescripcion ? (
-              <h2 className="m-0 font-libre-bodoni text-36 font-bold leading-40 md:text-50 md:leading-58">
+              <h2 className="m-0 font-libre-bodoni text-50 font-bold leading-58">
                 {hasTitleMarkup(tituloDescripcion) ? (
                   <span dangerouslySetInnerHTML={{ __html: tituloDescripcion }} />
                 ) : (
@@ -193,7 +195,7 @@ export function Descripcion_y_ficha({
             ) : null}
             {htmlDescripcion ? (
               <div
-                className="font-poppins text-17 font-light leading-22 [&_*]:text-inherit [&_a]:underline [&_p]:m-0 [&_p]:font-light [&_p+p]:mt-12"
+                className="font-poppins text-15 font-light leading-20 md:text-17 md:leading-22 [&_*]:text-inherit [&_a]:underline [&_p]:m-0 [&_p]:font-light [&_p+p]:mt-12"
                 dangerouslySetInnerHTML={{ __html: htmlDescripcion }}
               />
             ) : null}
@@ -201,10 +203,12 @@ export function Descripcion_y_ficha({
         ) : null}
 
         {fichaOk ? (
-          <div className="flex w-full max-w-526 flex-col gap-48 md:w-526 md:shrink-0">
+          <div className="flex w-full max-w-526 flex-col gap-36 md:gap-48 md:w-526 md:shrink-0">
             {filas.length > 0 ? (
               <div className="flex w-full flex-col gap-14">
-                <h3 className="m-0 font-poppins text-24 font-bold leading-29">{tituloFicha}</h3>
+                <h3 className="m-0 font-poppins text-17 font-bold leading-22 md:text-24 md:leading-29">
+                  {tituloFicha}
+                </h3>
                 <ul className="m-0 flex list-none flex-col p-0">
                   {filas.map((row, index) => (
                     <FichaRow

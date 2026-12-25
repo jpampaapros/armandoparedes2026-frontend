@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import Viewer from "viewerjs";
@@ -22,8 +22,57 @@ type PlanosProyectoProps = {
   ocultar_en_movil?: boolean;
 };
 
-function abbreviateDormitorios(value?: string) {
-  return value?.replace(/\bdormitorios?\b/gi, "dorm.");
+const FICHA_ICON_SPRITE = "/icons/ficha-iconos.webp";
+
+function PlanoDormitorioIcon() {
+  const mask = `url(${FICHA_ICON_SPRITE}) 0 0 / 100% 100% no-repeat`;
+  return (
+    <span aria-hidden className="relative block size-44 shrink-0 overflow-hidden text-[#0b0b0b]">
+      <span
+        className="absolute bg-current"
+        style={{
+          left: "-112.65%",
+          top: "-109.69%",
+          width: "216.95%",
+          height: "216.95%",
+          mask,
+          WebkitMask: mask,
+        }}
+      />
+    </span>
+  );
+}
+
+function FiltroPill({
+  active,
+  onClick,
+  children,
+  activeColor,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: ReactNode;
+  activeColor?: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`shrink-0 cursor-pointer rounded-4 px-14 py-8 font-poppins text-13 font-light leading-18 transition-colors ${
+        active
+          ? "border border-transparent text-white"
+          : "border border-[#727272] bg-transparent text-[#0b0b0b]"
+      }`}
+      style={
+        active
+          ? { backgroundColor: activeColor?.trim() || "#0b0b0b" }
+          : undefined
+      }
+    >
+      {children}
+    </button>
+  );
 }
 
 const ETIQUETAS_VISOR: Record<string, string> = {
@@ -95,7 +144,8 @@ export function PlanosProyecto({
   const dormitorio = dormitorios[activeDorm];
   const tipologias = toArray(dormitorio?.tipologias);
   const tipologia = tipologias[activeTipo] ?? tipologias[0];
-  const buttonColor = color_botones?.trim() || "#dda783";
+  const filterActiveColor = color_botones?.trim() || "#0b0b0b";
+  const primaryCtaColor = color_boton_quiero_este_depa?.trim() || "#0b0b0b";
 
   useEffect(() => {
     const onEsc = (e: KeyboardEvent) => {
@@ -130,152 +180,150 @@ export function PlanosProyecto({
   };
 
   return (
-    <section data-layout="planos" className={`w-full bg-white ${ocultar_en_movil ? "hidden md:block" : ""}`}>
-      <div className="mx-auto max-w-1440 px-24 py-52 md:px-80 md:py-90">
-        {titulo && (
-          <h2 className="mb-30 mt-0 ml-12 md:ml-0 text-left md:text-center font-gotham text-30 font-semibold md:font-bold md:mb-50 md:text-60"
-          style={{
-            color: color_titulo?.trim() || "#748ca4",
-          }}
+    <section
+      data-layout="planos"
+      className={`w-full bg-[#f9f9f9] ${ocultar_en_movil ? "hidden md:block" : ""}`}
+    >
+      <div className="mx-auto flex max-w-1440 flex-col gap-24 px-16 py-80 md:px-72 md:pb-100 md:pt-100">
+        <div className="flex flex-col gap-12 border-b border-[#868686] pb-24 md:flex-row md:items-end md:justify-between md:gap-32">
+          <h2
+            className="m-0 font-libre-bodoni text-70 font-bold leading-76 text-[#0b0b0b] md:text-50 md:leading-58"
+            style={color_titulo?.trim() ? { color: color_titulo.trim() } : undefined}
           >
-            {titulo}
+            {titulo?.trim() || "Planos"}
           </h2>
-        )}
 
-        <div className={`flex flex-wrap justify-center gap-15 ${titulo ? "" : "mt-30 md:mt-50"} ${tipologias.length > 1 ? "" : "mb-40 md:mb-60"}`}>
-          {dormitorios.map((d, i) => {
-            const active = i === activeDorm;
-            return (
-              <button
-                key={i}
-                type="button"
-                onClick={() => {
-                  setActiveDorm(i);
-                  setActiveTipo(0);
-                }}
-                className={`min-w-120 h-50 border px-20 py-12 font-gotham text-14 transition-colors md:h-50 md:w-212 md:p-10 md:text-18 ${
-                  active ? "font-normal text-white" : "font-normal text-near-black"
-                }`}
-                style={{
-                  borderColor: buttonColor,
-                  backgroundColor: active ? buttonColor : "transparent",
-                }}
-              >
-                <span className="md:hidden">{abbreviateDormitorios(d.numero)}</span>
-                <span className="hidden md:inline">{d.numero}</span>
-              </button>
-            );
-          })}
-        </div>
+          {(dormitorios.length > 0 || tipologias.length > 0) && (
+            <div className="flex flex-wrap content-center items-start gap-x-24 gap-y-16 md:flex-nowrap md:items-start md:gap-56">
+              {dormitorios.length > 0 && (
+                <div className="flex min-w-0 flex-col gap-8">
+                  <p className="m-0 font-poppins text-15 font-light leading-20 text-[#555]">
+                    Dormitorios:
+                  </p>
+                  <div className="flex flex-wrap gap-4">
+                    {dormitorios.map((d, i) => (
+                      <FiltroPill
+                        key={i}
+                        active={i === activeDorm}
+                        activeColor={filterActiveColor}
+                        onClick={() => {
+                          setActiveDorm(i);
+                          setActiveTipo(0);
+                        }}
+                      >
+                        {d.numero}
+                      </FiltroPill>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-        {tipologias.length >= 1 && (
-          <div className={`mb-40 mt-16 flex flex-wrap justify-center gap-15 px-15 md:mx-auto md:mb-60 md:mt-30 md:max-w-full md:px-0 
-                          ${tipologias.length === 1 ? "md:w-1/4" : "md:w-682"}`}>
-            {tipologias.map((t, i) => {
-              const active = i === activeTipo;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => setActiveTipo(i)}
-                  className={`min-w-0 flex-1 border px-20 py-10 font-gotham text-14 transition-colors cursor-pointer h-50 md:p-10 md:text-18 ${
-                    active ? "font-normal text-white" : "font-normal text-near-black"
-                  }`}
-                  style={{
-                    borderColor: buttonColor,
-                    backgroundColor: active ? buttonColor : "transparent",
-                  }}
-                >
-                  {t.titulo || t.nombre}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {tipologia && (
-          <div className="grid grid-cols-1 gap-24 md:grid-cols-[minmax(0,1fr)_calc(382*var(--fx))] md:gap-109">
-            <div className="relative order-2 md:order-1">
-              {tipologia.imagen?.url ? (
-                <button
-                  type="button"
-                  aria-label="Ampliar plano"
-                  onClick={() =>
-                    abrirPlano(
-                      tipologia.imagen?.url || "",
-                      tipologia.imagen?.alt || tipologia.titulo || tipologia.nombre || "Plano",
-                      visorRef,
-                    )
-                  }
-                  className="relative block h-304 w-full cursor-zoom-in border-0 bg-transparent p-0 md:h-470"
-                >
-                  <Image
-                    src={tipologia.imagen.url}
-                    alt={tipologia.imagen.alt || tipologia.titulo || ""}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-contain"
-                  />
-                </button>
-              ) : (
-                <div className="relative h-304 w-full bg-neutral-100 md:h-470" />
+              {tipologias.length > 0 && (
+                <div className="flex min-w-0 flex-col gap-8 md:w-213">
+                  <p className="m-0 font-poppins text-15 font-light leading-20 text-[#555]">
+                    Metraje
+                    <span className="hidden md:inline">:</span>
+                  </p>
+                  <div className="flex flex-wrap gap-4">
+                    {tipologias.map((t, i) => (
+                      <FiltroPill
+                        key={i}
+                        active={i === activeTipo}
+                        activeColor={filterActiveColor}
+                        onClick={() => setActiveTipo(i)}
+                      >
+                        {t.titulo || t.nombre}
+                      </FiltroPill>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
+          )}
+        </div>
 
-            <div className="contents md:order-2 md:mx-auto md:flex md:w-382 md:max-w-full md:flex-col md:justify-center md:gap-18">
-              <div className="order-1 mx-auto flex w-382 max-w-full flex-col gap-18 md:contents">
-              <h3 className="font-gotham text-40 font-bold text-near-black md:text-60">
-                {tipologia.nombre}
-              </h3>
-              <p className="font-gotham text-24 font-bold text-near-black md:text-32">
-                <span className="md:hidden">{abbreviateDormitorios(dormitorio?.numero)}</span>
-                <span className="hidden md:inline">{dormitorio?.numero}</span>
-              </p>
-
-              <hr className="h-px w-full border-0 bg-near-black m-0" />
-
-              <div className="flex flex-col gap-9">
-                {tipologia.area_techada && (
-                  <span className="font-poppins text-16 text-near-black md:text-18">
-                    Área techada: {tipologia.area_techada}
-                  </span>
-                )}
-                {tipologia.area_libre && (
-                  <span className="font-poppins text-16 text-near-black md:text-18">
-                    Área libre: {tipologia.area_libre}
-                  </span>
-                )}
-                {tipologia.area_total && (
-                  <span className="font-poppins text-16 text-near-black md:text-18">
-                    Área total: {tipologia.area_total}
-                  </span>
-                )}
-                {tipologia.descripcion && (
-                  <div
-                    className="font-poppins text-16 text-near-black md:text-18 [&_p]:m-0"
-                    dangerouslySetInnerHTML={{ __html: tipologia.descripcion }}
-                  />
+        {tipologia && (
+          <div className="bg-[#eee] p-16 md:bg-transparent md:p-0">
+            <div className="flex flex-col gap-24 md:min-h-652 md:flex-row md:items-stretch md:bg-[#eee] md:gap-0">
+              <div className="relative h-358 w-full shrink-0 overflow-hidden rounded-3 bg-white mix-blend-multiply md:h-652 md:w-[743px] md:rounded-none">
+                {tipologia.imagen?.url ? (
+                  <button
+                    type="button"
+                    aria-label="Ampliar plano"
+                    onClick={() =>
+                      abrirPlano(
+                        tipologia.imagen?.url || "",
+                        tipologia.imagen?.alt || tipologia.titulo || tipologia.nombre || "Plano",
+                        visorRef,
+                      )
+                    }
+                    className="relative block size-full cursor-zoom-in border-0 bg-transparent p-0"
+                  >
+                    <Image
+                      src={tipologia.imagen.url}
+                      alt={tipologia.imagen.alt || tipologia.titulo || tipologia.nombre || "Plano"}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 743px"
+                      className="object-contain object-center opacity-95 md:opacity-90"
+                    />
+                  </button>
+                ) : (
+                  <div className="size-full" />
                 )}
               </div>
-              </div>
 
-              <div className="order-3 mx-auto flex w-382 max-w-full flex-col gap-16 md:mt-26">
-                <button
-                  type="button"
-                  onClick={() => openModal(tipologia.nombre)}
-                  className="inline-flex h-50 w-full cursor-pointer items-center justify-center bg-slate px-20 font-gotham text-14 font-bold uppercase text-white transition-opacity hover:opacity-90 md:text-18"
-                  style={{ backgroundColor: color_boton_quiero_este_depa?.trim() || undefined }}
-                >
-                  QUIERO ESTE DEPA
-                </button>
-                {boton_mas_planos?.url && boton_mas_planos.url !== "#" && (
-                <SmartLink
-                  link={boton_mas_planos}
-                  className="inline-flex h-50 w-full items-center justify-center border border-slate px-20 font-gotham text-14 font-bold uppercase text-slate transition-colors hover:bg-slate hover:text-white md:text-18"
-                >
-                  {boton_mas_planos.title || "MÁS PLANOS"}
-                </SmartLink>
-                )}
+              <div className="flex w-full flex-col gap-27 md:flex-1 md:items-center md:justify-center md:pl-24 md:pr-[calc(8.33%+2px)]">
+                <div className="flex w-full flex-col gap-27 md:max-w-306">
+                  <div className="flex flex-col gap-8">
+                    <h3 className="m-0 font-poppins text-50 font-bold leading-42 text-[#0b0b0b] md:font-gotham">
+                      {tipologia.nombre}
+                    </h3>
+                    {dormitorio?.numero?.trim() && (
+                      <p className="m-0 flex items-center gap-8 font-poppins text-17 font-bold leading-22 text-[#0b0b0b]">
+                        <PlanoDormitorioIcon />
+                        <span>{dormitorio.numero}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  <ul className="m-0 list-none p-0 font-poppins text-15 font-light leading-20 text-[#555]">
+                    {tipologia.area_techada && (
+                      <li>Área techada: {tipologia.area_techada}</li>
+                    )}
+                    {tipologia.area_libre && (
+                      <li>Área libre: {tipologia.area_libre}</li>
+                    )}
+                    {tipologia.area_total && (
+                      <li>Área total: {tipologia.area_total}</li>
+                    )}
+                  </ul>
+
+                  {tipologia.descripcion && (
+                    <div
+                      className="font-poppins text-15 font-light leading-20 text-[#555] [&_p]:m-0 [&_p+p]:mt-8"
+                      dangerouslySetInnerHTML={{ __html: tipologia.descripcion }}
+                    />
+                  )}
+
+                  <div className="flex w-full flex-col gap-12 md:gap-8">
+                    <button
+                      type="button"
+                      onClick={() => openModal(tipologia.nombre)}
+                      className="inline-flex w-full cursor-pointer items-center justify-center rounded-4 px-21 py-13 font-poppins text-17 font-light leading-22 text-white transition-opacity hover:opacity-90"
+                      style={{ backgroundColor: primaryCtaColor }}
+                    >
+                      Quiero este depa
+                    </button>
+                    {boton_mas_planos?.url && boton_mas_planos.url !== "#" && (
+                      <SmartLink
+                        link={boton_mas_planos}
+                        className="inline-flex w-full items-center justify-center rounded-4 border border-[#727272] bg-transparent px-21 py-13 font-poppins text-17 font-light leading-22 text-[#0b0b0b] transition-colors hover:bg-[#0b0b0b] hover:text-white"
+                      >
+                        {boton_mas_planos.title || "Quiero más planos"}
+                      </SmartLink>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -283,7 +331,7 @@ export function PlanosProyecto({
 
         {texto_adicional && (
           <div
-            className="mt-24 text-center font-poppins text-12 text-near-black md:text-14 [&_p]:m-0"
+            className="mt-24 text-center font-poppins text-12 text-[#555] md:text-14 [&_p]:m-0"
             dangerouslySetInnerHTML={{ __html: texto_adicional }}
           />
         )}
