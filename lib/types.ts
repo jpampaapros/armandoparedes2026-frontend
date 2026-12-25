@@ -219,7 +219,14 @@ export type ProjectSection =
     }
   | { acf_fc_layout: "quiero_mas_info"; titulo?: string; formulario_id?: string | number; imagen_fondo?: ACFImage; blog_titulo?: string; blog_boton?: ACFLink; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "banner_pre_lanzamiento"; badge?: string; slides?: ACFList<{ imagen_fondo?: ACFImage; titulo?: string; descripcion?: string }>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
-  | { acf_fc_layout: "mas_proyectos"; titulo?: string; color_titulo?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
+  | {
+      acf_fc_layout: "mas_proyectos";
+      titulo?: string;
+      texto?: string;
+      adorno?: string | ACFImage | false | null;
+      color_titulo?: string;
+      ocultar_seccion?: boolean | 0 | 1 | "0" | "1";
+    }
   | { acf_fc_layout: "blog"; titulo?: string; boton?: ACFLink; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "preguntas_frecuentes"; titulo?: string; preguntas?: ACFList<ContactoPregunta>; color_boton?: string; color_titulo?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1"; color_borde?: string};
 

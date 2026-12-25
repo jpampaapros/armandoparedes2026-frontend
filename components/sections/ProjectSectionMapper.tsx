@@ -220,11 +220,12 @@ export function ProjectSectionMapper({
         return (
           <MasProyectos
             key={key}
-            titulo="Otros Proyectos"
+            titulo={section.titulo}
+            texto={section.texto}
+            adorno={section.adorno}
             color_titulo={section.color_titulo}
-            proyectos={proyectos?.filter(
-              (p) => p.template !== GRACIAS_TEMPLATE,
-            )}
+            proyectos={proyectos}
+            excludeProjectId={project?.id}
             ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
           />
         );
