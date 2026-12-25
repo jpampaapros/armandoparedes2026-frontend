@@ -103,6 +103,28 @@ export type DescripcionYFichaFicha = {
   icono_dormitorios?: ACFImage;
 };
 
+export function hasDescripcionProyectoContent(section: {
+  titulo?: string;
+  descripcion?: string;
+}): boolean {
+  const titulo = section.titulo?.trim();
+  const descripcion = stripHtml(section.descripcion ?? "").trim();
+  return Boolean(titulo && descripcion);
+}
+
+export function hasFichaTecnicaContent(section: {
+  direccion?: string;
+  pisos?: string;
+  area?: string;
+  dormitorios?: string;
+  brochure?: ACFLink;
+}): boolean {
+  const hasRow = [section.direccion, section.pisos, section.area, section.dormitorios].some(
+    (value) => value?.trim(),
+  );
+  return Boolean(hasRow || section.brochure?.url?.trim());
+}
+
 type Descripcion_y_fichaProps = {
   descripcion?: DescripcionYFichaDescripcion;
   ficha?: DescripcionYFichaFicha;
@@ -137,9 +159,11 @@ export function Descripcion_y_ficha({
     },
   ].filter((row) => row.texto?.trim());
 
-  const hasLeft = Boolean(tituloDescripcion || htmlDescripcion);
-  const hasRight = Boolean(filas.length > 0 || ficha?.brochure?.url);
-  if (!hasLeft && !hasRight) return null;
+  const descripcionOk = Boolean(
+    tituloDescripcion && stripHtml(htmlDescripcion ?? "").trim(),
+  );
+  const fichaOk = Boolean(ficha && (filas.length > 0 || ficha.brochure?.url?.trim()));
+  if (!descripcionOk || !fichaOk) return null;
 
   const tituloPlano = tituloDescripcion ? stripHtml(tituloDescripcion) : "";
 
@@ -153,7 +177,7 @@ export function Descripcion_y_ficha({
         className="mx-auto flex w-full max-w-1440 flex-col items-start justify-between gap-48 px-15 py-52 md:flex-row md:gap-24 md:px-72 md:py-100"
         style={{ color: textColor }}
       >
-        {hasLeft ? (
+        {descripcionOk ? (
           <div className="flex w-full max-w-524 flex-col gap-16 md:w-524 md:shrink-0">
             {tituloDescripcion ? (
               <h2 className="m-0 font-libre-bodoni text-36 font-bold leading-40 md:text-50 md:leading-58">
@@ -176,7 +200,7 @@ export function Descripcion_y_ficha({
           </div>
         ) : null}
 
-        {hasRight ? (
+        {fichaOk ? (
           <div className="flex w-full max-w-526 flex-col gap-48 md:w-526 md:shrink-0">
             {filas.length > 0 ? (
               <div className="flex w-full flex-col gap-14">
