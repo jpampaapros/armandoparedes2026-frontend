@@ -59,9 +59,11 @@ function PlaceCard({
         ) : (
           <span className="block h-30 w-24 shrink-0" aria-hidden />
         )}
-        <div className="min-w-0 flex-1 font-poppins text-13 font-light leading-18 text-white">
-          {ubicacion.nombre?.trim() ? <p className="m-0">{ubicacion.nombre.trim()}</p> : null}
-          {minutos ? <p className="m-0">{minutos}</p> : null}
+        <div className="min-w-0 flex-1 font-poppins text-13 leading-18 text-white">
+          {ubicacion.nombre?.trim() ? (
+            <p className="m-0 font-bold">{ubicacion.nombre.trim()}</p>
+          ) : null}
+          {minutos ? <p className="m-0 font-light">{minutos}</p> : null}
         </div>
       </div>
     </UbicacionItem>
@@ -142,10 +144,10 @@ export function MapaProyecto({
     >
       <MapaSeleccionProvider>
         <aside
-          className="flex w-full shrink-0 flex-col gap-24 px-15 py-40 md:w-512 md:justify-center md:px-72 md:py-48"
+          className="flex w-full shrink-0 flex-col gap-32 px-24 py-32 md:w-512 md:justify-center md:gap-24 md:px-72 md:py-48"
           style={{ backgroundColor: panelBg }}
         >
-          <h2 className="m-0 font-libre-bodoni text-36 font-bold leading-40 text-white md:text-50 md:leading-58">
+          <h2 className="m-0 font-libre-bodoni text-50 font-bold leading-58 text-white">
             {heading}
           </h2>
 
@@ -159,7 +161,7 @@ export function MapaProyecto({
           {ubicaciones.length > 0 ? <VerTodos variant="button" className="self-start" /> : null}
         </aside>
 
-        <div className="relative h-400 w-full md:h-606 md:min-h-0 md:flex-1">
+        <div className="relative h-440 w-full md:h-606 md:min-h-0 md:flex-1">
           {apiKey && puntos.length > 0 ? (
             <MapaUbicaciones
               apiKey={apiKey}

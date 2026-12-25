@@ -10,42 +10,49 @@ type ProyectosListaProps = {
   proyectos: Project[];
 };
 
-export function ProyectosLista({ titulo, pretitulo, proyectos }: ProyectosListaProps) {
+const LISTING_FILTER_STYLES = {
+  className: "w-full min-w-0 md:w-220",
+  buttonClassName:
+    "border-[#c1c1c1] px-10 py-4 text-15 font-light leading-20 text-[#555] md:py-4",
+  optionClassName: "gap-12 text-14 text-[#555]",
+  checkboxClassName: "h-24 w-24 border-[#c1c1c1]",
+};
 
+export function ProyectosLista({ titulo, pretitulo, proyectos }: ProyectosListaProps) {
   const { filtered, filters } = useProjectFilters(proyectos);
 
   return (
-    <section data-section="proyectos_en_venta" className="w-full bg-[#f9f9f9] px-15 pb-12 pt-52 md:px-24 md:pt-120 md:pb-12">
-      <div className="mx-auto w-full max-w-1440 md:px-60">
-        <div className="mb-40 flex flex-col gap-24">
-        {pretitulo && (
-          <p className="mb-16 font-poppins text-13 font-light uppercase tracking-[0.05em] text-[#555555] md:mb-12">
-              {pretitulo}
-          </p>
-        )}
-          {titulo && (
-            <h2 className="order-1 font-libre-bodoni text-36 font-semibold leading-[1.1] text-[#0B0B0B] md:order-1 md:text-70">
-              {titulo}
-            </h2>
-          )}
+    <section
+      data-section="proyectos_en_venta"
+      className="w-full bg-[#f9f9f9] px-16 pb-80 pt-48 md:px-12 md:pb-12 md:pt-120"
+    >
+      <div className="mx-auto flex w-full max-w-1440 flex-col gap-48">
+        <header className="flex flex-col gap-20 px-0 md:px-12">
+          <div className="flex flex-col gap-16 md:gap-12">
+            {pretitulo ? (
+              <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">
+                {pretitulo}
+              </p>
+            ) : null}
+            {titulo ? (
+              <h2 className="m-0 font-libre-bodoni text-50 font-bold leading-58 text-[#0b0b0b] md:text-70 md:leading-76">
+                {titulo}
+              </h2>
+            ) : null}
+          </div>
           <ProjectFilters
             filters={filters}
-            className="order-2 grid grid-cols-2 gap-16 max-md:[&>:first-child]:col-span-2 md:relative md:order-2 md:flex md:flex-row md:gap-24"
-            styles={{
-              className: "w-full md:w-205",
-              buttonClassName: "px-8 pb-8 pt-0 text-16 font-extralight leading-24 text-text-muted border-text",
-              optionClassName: "gap-12 text-14 text-text-muted",
-              checkboxClassName: "h-24 w-24 border-text-muted",
-            }}
+            className="flex flex-wrap content-center items-center gap-12 max-md:[&>*:first-child]:w-full max-md:[&>*:not(:first-child)]:w-[calc(50%-6px)] md:flex md:flex-row md:flex-nowrap md:gap-12"
+            styles={LISTING_FILTER_STYLES}
           />
-        </div>
+        </header>
 
         {filtered.length === 0 ? (
-          <p className="text-center font-poppins text-16 text-text-muted">
+          <p className="px-0 text-center font-poppins text-16 text-text-muted md:px-12">
             No hay proyectos que coincidan con los filtros.
           </p>
         ) : (
-          <div className="grid grid-cols-1 justify-items-stretch gap-15 md:grid-cols-2 md:gap-11">
+          <div className="grid grid-cols-1 justify-items-stretch gap-16 px-0 md:grid-cols-2 md:gap-11 md:px-12">
             {filtered.map((project) => (
               <ProjectCard key={project.id} project={project} saleListing />
             ))}

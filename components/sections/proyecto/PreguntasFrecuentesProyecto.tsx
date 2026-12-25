@@ -29,13 +29,13 @@ export function PreguntasFrecuentesProyecto({
       : "m-0 font-poppins text-13 font-light leading-18 text-[#643c2b]";
   const sectionId = layout === "home" ? "home-faq" : "proyecto-faq";
   const answerClass =
-    "mt-13 font-poppins text-14 leading-[1.6] text-near-black md:text-16 [&_p]:font-light [&_p]:m-0 [&_p+p]:mt-12 [&_ul]:mt-12 [&_ul]:list-disc [&_ul]:pl-24 [&_ol]:mt-12 [&_ol]:list-decimal [&_ol]:pl-24 [&_a]:text-peach [&_a]:underline [&_strong]:font-semibold";
+    "mt-13 font-poppins text-15 leading-20 text-near-black md:text-16 md:leading-[1.6] [&_p]:font-light [&_p]:m-0 [&_p+p]:mt-12 [&_ul]:mt-12 [&_ul]:list-disc [&_ul]:pl-24 [&_ol]:mt-12 [&_ol]:list-decimal [&_ol]:pl-24 [&_a]:text-peach [&_a]:underline [&_strong]:font-semibold";
   const headerGap = layout === "home" ? "mt-24 md:mt-24" : "mt-48";
 
   return (
     <section
       aria-labelledby={sectionId}
-      className={`w-full px-15 py-52 md:px-80 md:py-100 ${ocultar_en_movil ? "hidden md:block" : ""} ${margin}`}
+      className={`w-full px-16 py-80 md:px-80 md:py-100 ${ocultar_en_movil ? "hidden md:block" : ""} ${margin}`}
     >
       <div className="mx-auto w-full max-w-1440">
         <div className="flex flex-col gap-12">

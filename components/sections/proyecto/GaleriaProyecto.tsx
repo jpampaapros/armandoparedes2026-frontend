@@ -5,6 +5,7 @@ import type { EmblaCarouselType } from "embla-carousel";
 import Image from "next/image";
 import { EmblaSlider } from "@/components/EmblaSlider";
 import type { ACFImage, ProjectGaleriaTab } from "@/lib/types";
+import { stripHtml } from "@/lib/utils";
 
 type GaleriaProyectoProps = {
   titulo?: string;
@@ -18,252 +19,133 @@ type GaleriaProyectoProps = {
   titulo_flotante?: string;
 };
 
-function TabButton({
-  label,
-  active,
-  onClick,
-  activeColor,
-  onBar = false,
-}: {
-  label?: string;
-  active: boolean;
-  onClick: () => void;
-  activeColor?: string;
-  onBar?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`relative w-fit shrink-0 cursor-pointer border-0 bg-transparent p-0 text-left ${onBar ? "pb-8" : "pb-24 md:pb-8"}`}
-    >
-      <span
-        // El color del admin solo pinta el tab móvil. En desktop el activo se queda blanco.
-        style={onBar && active && activeColor ? { color: activeColor } : undefined}
-        className={
-          onBar
-            ? `font-gotham text-16 ${active ? "font-bold text-near-black" : "font-light text-warm-gray"}`
-            : `font-gotham text-20 md:text-26 ${active ? "font-medium text-white" : "font-light text-white"}`
-        }
-      >
-        {label}
-      </span>
-      {active && (
-        <span
-          className={`absolute bottom-0 left-0 w-full ${onBar ? "h-2" : "h-px bg-white"}`}
-          style={onBar ? { backgroundColor: activeColor || "#c4786a" } : undefined}
-        />
-      )}
-    </button>
-  );
-}
+type GaleriaSlide = {
+  imagen?: ACFImage;
+  titulo?: string;
+  descripcion?: string;
+};
 
 export function GaleriaProyecto(props: GaleriaProyectoProps) {
-  const { descripcion, tabs = [], color_fondo, color_barra_tabs_movil, color_active_tab_movil, ocultar_en_movil = false, titulo_flotante = "" } = props;
-  // titulo se recibe por contrato de ACF pero no se rendera según Figma
+  const {
+    descripcion,
+    tabs = [],
+    color_fondo,
+    ocultar_en_movil = false,
+  } = props;
 
-  // Un único carrusel con las imágenes de todas las pestañas concatenadas: así el
-  // cambio de pestaña usa el mismo deslizamiento que el cambio entre imágenes de
-  // una misma pestaña (sin remount ni corte). `tabStarts` guarda el índice del
-  // primer slide de cada pestaña para poder saltar a ella.
-  const { slides, tabStarts } = useMemo(() => {
-    const flat: { imagen?: ACFImage }[] = [];
-    const starts: number[] = [];
-    for (const tab of tabs) {
-      starts.push(flat.length);
+  const slides = useMemo(() => {
+    const flat: GaleriaSlide[] = [];
+    tabs.forEach((tab, tabIndex) => {
+      const tabDescription =
+        tab.descripcion?.trim() || (tabIndex === 0 ? descripcion : undefined);
       for (const item of tab.imagenes || []) {
-        flat.push({ imagen: item.imagen });
+        flat.push({
+          imagen: item.imagen,
+          titulo: tab.titulo,
+          descripcion: tabDescription,
+        });
       }
-    }
-    return { slides: flat, tabStarts: starts };
-  }, [tabs]);
-
-  // Proporción del marco: la de la primera imagen con dimensiones (las de una galería suelen compartirla).
-  const frameRatio = useMemo(() => {
-    const ref = slides.find((s) => s.imagen?.width && s.imagen?.height)?.imagen;
-    return ref ? `${ref.width} / ${ref.height}` : undefined;
-  }, [slides]);
+    });
+    return flat;
+  }, [tabs, descripcion]);
 
   const [api, setApi] = useState<EmblaCarouselType>();
-  const [selected, setSelected] = useState(0);
-  // Pestaña a la que pertenece el slide seleccionado.
-  const active = useMemo(() => {
-    let tab = 0;
-    for (let i = 0; i < tabStarts.length; i++) {
-      if (tabStarts[i] <= selected) tab = i;
-      else break;
-    }
-    return tab;
-  }, [tabStarts, selected]);
-
-  const activeTab = tabs[active] ?? { imagenes: [] };
-  const activeDescription = activeTab.descripcion ?? (active === 0 ? descripcion : undefined);
-  const tabStart = tabStarts[active] ?? 0;
-  const tabImageCount = (tabs[active]?.imagenes || []).length;
-  const localIndex = selected - tabStart;
-
-  const goToTab = (tabIndex: number) => {
-    const start = tabStarts[tabIndex];
-    if (start == null) return;
-    api?.scrollTo(start);
-  };
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    if (!api || slides.length === 0) return;
-    let timer: ReturnType<typeof setTimeout>;
+    if (!api) return;
 
-    const scheduleNext = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (api.canScrollNext()) api.scrollNext();
-        else {
-          api.scrollTo(0);
-          scheduleNext();
-        }
-      }, 5000);
+    const updateProgress = () => {
+      setScrollProgress(api.scrollProgress());
     };
-    const pause = () => clearTimeout(timer);
 
-    scheduleNext();
-    api.on("select", scheduleNext).on("pointerDown", pause).on("pointerUp", scheduleNext);
+    updateProgress();
+    api.on("scroll", updateProgress);
+    api.on("reInit", updateProgress);
+    api.on("select", updateProgress);
+
     return () => {
-      clearTimeout(timer);
-      api.off("select", scheduleNext).off("pointerDown", pause).off("pointerUp", scheduleNext);
+      api.off("scroll", updateProgress);
+      api.off("reInit", updateProgress);
+      api.off("select", updateProgress);
     };
-  }, [api, slides.length]);
+  }, [api]);
+
+  if (slides.length === 0) return null;
+
+  const thumbShare = slides.length > 1 ? Math.min(1, 1.2 / slides.length) : 1;
+  const thumbWidthPercent = thumbShare * 100;
+  const thumbOffsetPercent = scrollProgress * Math.max(0, 100 - thumbWidthPercent);
 
   return (
     <section
       data-layout="galeria"
-      className={`w-full flex-col overflow-hidden ${ocultar_en_movil ? "hidden md:flex" : "flex"}`}
+      className={`w-full flex-col bg-white ${ocultar_en_movil ? "hidden md:flex" : "flex"}`}
+      style={color_fondo ? { backgroundColor: color_fondo } : undefined}
     >
-      <div className="flex gap-24 overflow-x-auto  px-20 py-16 md:hidden"
-       style={{ backgroundColor: color_barra_tabs_movil || '#ffffff' }}>
-        {tabs.map((tab, i) => (
-          <TabButton
-            key={i}
-            label={tab.titulo}
-            active={i === active}
-            activeColor={color_active_tab_movil}
-            onBar
-            onClick={() => goToTab(i)}
-          />
-        ))}
-      </div>
-
-      {/* El carrusel va en absolute: su alto no entra en el flujo. El marco es el único que mide.
-          Con dimensiones conocidas, el marco toma la proporción de la primera imagen para que se vea completa. */}
-      <div
-        className="relative w-full shrink-0 overflow-hidden"
-        style={
-          frameRatio
-            ? { aspectRatio: frameRatio }
-            : { height: "calc(640 * var(--fx))", maxHeight: "calc(640 * var(--fx))", contain: "size" }
-        }
-      >
-        <div className="absolute inset-0">
-        {/* Con loop, seguir avanzando en el último slide vuelve al primero (drag y autoplay). */}
+      <div className="flex w-full flex-col gap-32 px-12 pb-100 pt-12 md:gap-48 md:pb-50">
         <EmblaSlider
           slides={slides}
-          slideClassName="h-full overflow-hidden"
-          onApiReady={(instance) => setApi(instance)}
-          onSelectChange={setSelected}
-          renderSlide={(slide) => (
-            <div
-              className="relative h-full w-full overflow-hidden"
-              onDragStart={(event) => event.preventDefault()}
-            >
-              {slide.imagen?.url ? (
-                <Image
-                  src={slide.imagen.url}
-                  alt={slide.imagen.alt || ""}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 75vw"
-                  draggable={false}
-                  className="object-contain"
-                />
-              ) : (
-                <div className="h-full w-full bg-neutral-800" />
-              )}
-            </div>
-          )}
-          loop
+          className="w-full"
+          slidesPerView={{ base: 1.12, md: 1.2 }}
+          gap={12}
+          align="start"
+          loop={false}
           showArrows={false}
           showBullets={false}
+          draggable
+          onApiReady={setApi}
+          renderSlide={(slide) => (
+            <article className="flex w-full flex-col gap-26">
+              <div className="relative h-420 w-full overflow-hidden md:h-800">
+                {slide.imagen?.url ? (
+                  <Image
+                    src={slide.imagen.url}
+                    alt={slide.imagen.alt || slide.titulo || "Área del departamento"}
+                    fill
+                    sizes="(max-width: 768px) 370px, 1186px"
+                    className="object-cover"
+                    draggable={false}
+                  />
+                ) : (
+                  <div className="h-full w-full bg-[#eee]" />
+                )}
+              </div>
+
+              {(slide.titulo || slide.descripcion) && (
+                <div className="flex max-w-305 flex-col gap-18">
+                  {slide.titulo?.trim() && (
+                    <h3 className="m-0 font-libre-bodoni text-36 font-normal leading-40 text-black">
+                      {slide.titulo.trim()}
+                    </h3>
+                  )}
+                  {stripHtml(slide.descripcion).trim() && (
+                    <div
+                      className="font-poppins text-15 font-light leading-20 text-[#868686] md:text-17 md:leading-22 [&_p]:m-0 [&_p+p]:mt-8"
+                      dangerouslySetInnerHTML={{ __html: slide.descripcion! }}
+                    />
+                  )}
+                </div>
+              )}
+            </article>
+          )}
         />
-        {/* Bullets móvil: sólo cuentan las imágenes de la pestaña activa. */}
-        {/* {tabImageCount > 0 && (
-          <div className="absolute bottom-16 left-1/2 z-10 flex -translate-x-1/2 items-center gap-8 md:hidden">
-            {Array.from({ length: tabImageCount }, (_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => api?.scrollTo(tabStart + i)}
-                aria-label={`Ir a la imagen ${i + 1}`}
-                aria-current={i === localIndex ? "true" : undefined}
-                className={`h-4 rounded-full transition-all ${i === localIndex ? "w-24 bg-white" : "w-12 bg-white/75"}`}
-              />
-            ))}
-          </div>
-        )} */}
-        </div>
-        {(activeTab.titulo || activeDescription) && (
-          // Solo escritorio. El velo sale de la esquina y se desvanece hacia arriba y a la derecha, sin borde de caja.
-          <div className="pointer-events-none absolute bottom-0 left-0 z-10 hidden w-[58%] max-w-680 bg-[radial-gradient(ellipse_at_bottom_left,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.5)_24%,rgba(0,0,0,0.18)_52%,transparent_74%)] pb-55 pl-40 pr-100 pt-120 md:block">
-            <div className="max-w-420">
-              {activeTab.titulo && (
-                <p className="m-0 font-gotham text-24 font-medium text-white">{activeTab.titulo}</p>
-              )}
-              {activeDescription && (
-                <div
-                  className="mt-8 font-poppins text-16 font-light leading-[1.4] text-white [&_p]:m-0 [&_p+p]:mt-8"
-                  dangerouslySetInnerHTML={{ __html: activeDescription }}
-                />
-              )}
-            </div>
-          </div>
-        )}
-        {activeDescription && (
+
+        {slides.length > 1 && (
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] bg-gradient-to-t from-black/70 via-black/30 to-transparent px-20 pt-48 pb-50 font-poppins text-16 font-light leading-[1.4] text-white md:hidden [&_p]:m-0"
-            dangerouslySetInnerHTML={{ __html: activeDescription }}
-          />
-        )}
-        {titulo_flotante && (
-          <div className="absolute top-20 left-20 md:left-40 z-10 font-gotham text-24 font-medium text-white">
-            {titulo_flotante}
-          </div>
-        )}
-        {tabs.length > 1 && (
-          <div className="absolute bottom-13 md:bottom-16 left-1/2 z-10 flex -translate-x-1/2 items-center gap-8 shrink-0 items-center justify-center gap-8 py-16 md:flex">
-            {tabs.map((tab, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={tab.titulo || `Ir a la imagen ${i + 1}`}
-                aria-current={i === active ? "true" : undefined}
-                onClick={() => goToTab(i)}
-                className={`cursor-pointer h-4 md:h-8 rounded-full ${i === active ? "md:w-28 w-24 bg-white" : "md:w-14 w-12 bg-white/75"}`}
-              />
-            ))}
+            className="h-6 w-full overflow-hidden rounded-full bg-[#eee]"
+            aria-hidden
+          >
+            <div
+              className="h-6 rounded-full bg-[#e0e0e0] transition-[margin-left] duration-150 ease-out"
+              style={{
+                width: `${thumbWidthPercent}%`,
+                marginLeft: `${thumbOffsetPercent}%`,
+              }}
+            />
           </div>
         )}
       </div>
-        {/* {tabs.length > 1 && (
-          <div className="hidden shrink-0 items-center justify-center gap-8 bg-white py-16 md:flex">
-            {tabs.map((tab, i) => (
-              <button
-                key={i}
-                type="button"
-                aria-label={tab.titulo || `Ir a la imagen ${i + 1}`}
-                aria-current={i === active ? "true" : undefined}
-                onClick={() => goToTab(i)}
-                className={`cursor-pointer h-8 rounded-full ${i === active ? "w-28 bg-near-black/40" : "w-14 bg-near-black/35"}`}
-              />
-            ))}
-          </div>
-        )} */}
     </section>
   );
 }

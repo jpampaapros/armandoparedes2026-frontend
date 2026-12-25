@@ -1,10 +1,15 @@
 import { BannerProyecto } from "@/components/sections/proyecto/BannerProyecto";
 import { BannerPreLanzamiento } from "@/components/sections/proyecto/BannerPreLanzamiento";
-import { Descripcion_y_ficha } from "@/components/sections/proyecto/Descripcion_y_ficha";
+import {
+  Descripcion_y_ficha,
+  hasDescripcionProyectoContent,
+  hasFichaTecnicaContent,
+} from "@/components/sections/proyecto/Descripcion_y_ficha";
 import { FichaTecnicaDetallada } from "@/components/sections/proyecto/FichaTecnicaDetallada";
 import { QuieroMasInfo } from "@/components/sections/proyecto/QuieroMasInfo";
 import { VideoProyecto } from "@/components/sections/proyecto/VideoProyecto";
 import { GaleriaProyecto } from "@/components/sections/proyecto/GaleriaProyecto";
+import { RecorridoVirtual } from "@/components/sections/proyecto/RecorridoVirtual";
 import { PlanosProyecto } from "@/components/sections/proyecto/PlanosProyecto";
 import { MapaProyecto } from "@/components/sections/proyecto/MapaProyecto";
 import { FormularioContacto } from "@/components/sections/FormularioContacto";
@@ -67,7 +72,16 @@ export function ProjectSectionMapper({
         const next = sections[index + 1];
         const fichaSection =
           next?.acf_fc_layout === "ficha_tecnica" ? next : undefined;
-        if (fichaSection) mergedFichaIndices.add(index + 1);
+
+        if (
+          !hasDescripcionProyectoContent(section) ||
+          !fichaSection ||
+          !hasFichaTecnicaContent(fichaSection)
+        ) {
+          return null;
+        }
+
+        mergedFichaIndices.add(index + 1);
 
         return (
           <Descripcion_y_ficha
@@ -76,57 +90,29 @@ export function ProjectSectionMapper({
               titulo: section.titulo,
               descripcion: section.descripcion,
             }}
-            ficha={
-              fichaSection?.acf_fc_layout === "ficha_tecnica"
-                ? {
-                    titulo: fichaSection.titulo,
-                    color_fondo: fichaSection.color_fondo,
-                    color_titulo: fichaSection.color_titulo,
-                    color_iconos: fichaSection.color_iconos,
-                    color_botones: fichaSection.color_botones,
-                    direccion: fichaSection.direccion,
-                    pisos: fichaSection.pisos,
-                    area: fichaSection.area,
-                    dormitorios: fichaSection.dormitorios,
-                    brochure: fichaSection.brochure,
-                    icono_direccion: fichaSection.icono_direccion,
-                    icono_pisos: fichaSection.icono_pisos,
-                    icono_area: fichaSection.icono_area,
-                    icono_dormitorios: fichaSection.icono_dormitorios,
-                  }
-                : undefined
-            }
+            ficha={{
+              titulo: fichaSection.titulo,
+              color_fondo: fichaSection.color_fondo,
+              color_titulo: fichaSection.color_titulo,
+              color_iconos: fichaSection.color_iconos,
+              color_botones: fichaSection.color_botones,
+              direccion: fichaSection.direccion,
+              pisos: fichaSection.pisos,
+              area: fichaSection.area,
+              dormitorios: fichaSection.dormitorios,
+              brochure: fichaSection.brochure,
+              icono_direccion: fichaSection.icono_direccion,
+              icono_pisos: fichaSection.icono_pisos,
+              icono_area: fichaSection.icono_area,
+              icono_dormitorios: fichaSection.icono_dormitorios,
+            }}
             ocultar_en_movil={
               isAcfTrue(section.ocultar_seccion) ||
-              (fichaSection != null && isAcfTrue(fichaSection.ocultar_seccion))
+              isAcfTrue(fichaSection.ocultar_seccion)
             }
           />
         );
       }
-      case "ficha_tecnica":
-        return (
-          <Descripcion_y_ficha
-            key={key}
-            ficha={{
-              titulo: section.titulo,
-              color_fondo: section.color_fondo,
-              color_titulo: section.color_titulo,
-              color_iconos: section.color_iconos,
-              color_botones: section.color_botones,
-              direccion: section.direccion,
-              pisos: section.pisos,
-              area: section.area,
-              dormitorios: section.dormitorios,
-              brochure: section.brochure,
-              icono_direccion: section.icono_direccion,
-              icono_pisos: section.icono_pisos,
-              icono_area: section.icono_area,
-              icono_dormitorios: section.icono_dormitorios,
-            }}
-            ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
-          />
-        );
-
       case "video":
         return (
           <VideoProyecto
@@ -151,6 +137,18 @@ export function ProjectSectionMapper({
             color_active_tab_movil={section.color_active_tab_movil}
             ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
             titulo_flotante={section.titulo_flotante}
+          />
+        );
+      case "recorrido_virtual":
+        return (
+          <RecorridoVirtual
+            key={key}
+            titulo_seccion={section.titulo_seccion}
+            subtitulo_seccion={section.subtitulo_seccion}
+            titulo_recorrido={section.titulo_recorrido}
+            subtitulo_recorrido={section.subtitulo_recorrido}
+            menu={toArray(section.menu)}
+            ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
           />
         );
       case "planos":
@@ -190,6 +188,8 @@ export function ProjectSectionMapper({
           <FormularioContacto
             key={key}
             titulo={section.titulo}
+            texto={section.texto}
+            adorno={section.adorno}
             formulario_id={section.formulario_id}
             color_titulo={section.color_titulo}
             color_boton={section.color_boton}
@@ -233,11 +233,12 @@ export function ProjectSectionMapper({
         return (
           <MasProyectos
             key={key}
-            titulo="Otros Proyectos"
+            titulo={section.titulo}
+            texto={section.texto}
+            adorno={section.adorno}
             color_titulo={section.color_titulo}
-            proyectos={proyectos?.filter(
-              (p) => p.template !== GRACIAS_TEMPLATE,
-            )}
+            proyectos={proyectos}
+            excludeProjectId={project?.id}
             ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
           />
         );

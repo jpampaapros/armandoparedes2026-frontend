@@ -22,6 +22,13 @@ export const controlClass = "min-h-0 w-full border-0 bg-transparent p-0 font-pop
 
 const DEFAULT_DISTRICTS = ["Miraflores", "San Isidro", "Barranco", "Surco", "San Borja", "Lima"];
 const DEFAULT_SOURCES = ["Instagram", "Facebook", "Google", "TikTok", "YouTube", "Referido", "Otro"];
+const DEFAULT_PRESUPUESTOS = [
+  "Hasta S/ 200,000",
+  "S/ 200,000 - S/ 300,000",
+  "S/ 300,000 - S/ 400,000",
+  "S/ 400,000 - S/ 500,000",
+  "Más de S/ 500,000",
+];
 
 function options(value: string | string[] | undefined, fallback: string[]) {
   if (Array.isArray(value)) return value.filter(Boolean);
@@ -54,15 +61,17 @@ function splitHomeTitle(title: string): [string, string] {
 
 const homeLineLabelClass = "font-poppins text-13 font-light leading-18 text-[#555555]";
 const homeLineControlClass =
-  "min-h-0 w-full border-0 bg-transparent p-0 font-poppins text-15 font-light leading-20 text-[#0B0B0B] outline-none placeholder:text-[#999999] md:text-15";
-const homeLineFieldWrap = "flex flex-col gap-8 border-b border-[#aeaeae] pb-6";
+  "min-h-0 w-full border-0 bg-transparent p-0 font-poppins text-15 font-light leading-21 text-[#0B0B0B] outline-none placeholder:text-[#999999] lg:leading-20";
+const homeLineFieldWrap = "flex flex-col gap-6 border-b border-[#aeaeae] pb-6";
 
 type Props = ContactoPageFields & {
   proyectos?: Project[];
   lead?: LeadContext;
-  variant?: "default" | "home";
+  variant?: "default" | "home" | "project";
   texto?: string;
   adorno?: string | ACFImage | false | null;
+  presupuestos?: string[];
+  color_boton?: string;
 };
 
 export function ContactoForm({
@@ -75,11 +84,22 @@ export function ContactoForm({
   variant = "default",
   texto,
   adorno,
+  presupuestos,
+  color_boton,
 }: Props) {
+  const isProject = variant === "project";
   const { register, handleSubmit, control, formState: { errors } } = useForm<LeadFormValues>({
     defaultValues: {
-      nombres: "", apellido: "", correo: "", celular: "", distrito: "",
-      proyecto: "", medio: "", terminos: false, marketing: false,
+      nombres: "",
+      apellido: "",
+      correo: "",
+      celular: "",
+      distrito: "",
+      proyecto: "",
+      medio: "",
+      presupuesto: "",
+      terminos: false,
+      marketing: false,
     },
   });
   const { submit, isPending, status } = useLeadSubmit({
@@ -96,9 +116,12 @@ export function ContactoForm({
 
   const adornoUrl = resolveAcfMediaUrl(adorno);
   const isHome = variant === "home";
+  const usesMarketingLayout = isHome || isProject;
+  const opcionesPresupuesto =
+    presupuestos?.length ? presupuestos : DEFAULT_PRESUPUESTOS;
 
   const formContent = (
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className={isHome ? "flex w-full flex-col gap-32" : "mt-24 flex flex-col gap-16 md:mt-44 md:gap-24"}>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate className={usesMarketingLayout ? "flex w-full flex-col gap-32" : "mt-24 flex flex-col gap-16 md:mt-44 md:gap-24"}>
         {isHome ? (
           <>
             <div className="grid grid-cols-1 gap-32 lg:grid-cols-2 lg:gap-20">
@@ -177,10 +200,10 @@ export function ContactoForm({
               classes={{ fieldClass, labelClass, controlClass }}
             />
             <div className="flex flex-col gap-32 lg:gap-16">
-              <Consent name="terminos" required control={control} idPrefix="contacto-home">
+              <Consent name="terminos" required control={control} idPrefix="contacto-home" layout="marketing">
                 Acepto las <Link href="/politica-de-privacidad" className="form-legal-link">Políticas de Privacidad</Link>
               </Consent>
-              <Consent name="marketing" control={control} idPrefix="contacto-home">
+              <Consent name="marketing" control={control} idPrefix="contacto-home" layout="marketing">
                 Autorizo el uso de mis datos para fines de marketing
               </Consent>
             </div>
@@ -188,6 +211,93 @@ export function ContactoForm({
               type="submit"
               disabled={isPending || !isClient}
               className="flex h-48 w-full cursor-pointer items-center justify-center rounded-4 bg-[#0B0B0B] px-21 py-13 font-poppins text-17 font-light leading-22 text-white transition-opacity hover:opacity-90 disabled:opacity-50 lg:h-auto lg:max-w-230"
+            >
+              {isPending ? "Enviando..." : "Enviar"}
+            </button>
+          </>
+        ) : isProject ? (
+          <>
+            <div className="grid grid-cols-1 gap-32 lg:grid-cols-2 lg:gap-20">
+              <HomeLineField id="contacto-proyecto-nombres" label="Nombre" error={errors.nombres}>
+                <input
+                  id="contacto-proyecto-nombres"
+                  type="text"
+                  placeholder="Escribe aquí"
+                  aria-invalid={errors.nombres ? "true" : "false"}
+                  aria-describedby="contacto-proyecto-nombres-error"
+                  className={homeLineControlClass}
+                  {...register("nombres", nameRules)}
+                />
+              </HomeLineField>
+              <HomeLineField id="contacto-proyecto-apellido" label="Apellido" error={errors.apellido}>
+                <input
+                  id="contacto-proyecto-apellido"
+                  type="text"
+                  placeholder="Escribe aquí"
+                  aria-invalid={errors.apellido ? "true" : "false"}
+                  aria-describedby="contacto-proyecto-apellido-error"
+                  className={homeLineControlClass}
+                  {...register("apellido", nameRules)}
+                />
+              </HomeLineField>
+              <HomeLineField id="contacto-proyecto-correo" label="Correo electrónico" error={errors.correo}>
+                <input
+                  id="contacto-proyecto-correo"
+                  type="email"
+                  placeholder="Escribe aquí"
+                  aria-invalid={errors.correo ? "true" : "false"}
+                  aria-describedby="contacto-proyecto-correo-error"
+                  className={homeLineControlClass}
+                  {...register("correo", emailRules)}
+                />
+              </HomeLineField>
+              <HomeLineField id="contacto-proyecto-celular" label="Celular" error={errors.celular}>
+                <input
+                  id="contacto-proyecto-celular"
+                  type="tel"
+                  inputMode="numeric"
+                  placeholder="999 999 999"
+                  maxLength={11}
+                  aria-invalid={errors.celular ? "true" : "false"}
+                  aria-describedby="contacto-proyecto-celular-error"
+                  className={homeLineControlClass}
+                  {...register("celular", phoneRules)}
+                />
+              </HomeLineField>
+            </div>
+            <SelectField
+              variant="home"
+              idPrefix="contacto-proyecto"
+              label="Estoy buscando depa en"
+              name="distrito"
+              values={options(distritos, DEFAULT_DISTRICTS)}
+              register={register}
+              error={errors.distrito}
+              classes={{ fieldClass, labelClass, controlClass }}
+            />
+            <SelectField
+              variant="home"
+              idPrefix="contacto-proyecto"
+              label="Presupuesto"
+              name="presupuesto"
+              values={opcionesPresupuesto}
+              register={register}
+              error={errors.presupuesto}
+              classes={{ fieldClass, labelClass, controlClass }}
+            />
+            <div className="flex flex-col gap-32 lg:gap-16">
+              <Consent name="terminos" required control={control} idPrefix="contacto-proyecto" layout="marketing">
+                Acepto las <Link href="/politica-de-privacidad" className="form-legal-link">Políticas de Privacidad</Link>
+              </Consent>
+              <Consent name="marketing" control={control} idPrefix="contacto-proyecto" layout="marketing">
+                Autorizo el uso de mis datos para fines de marketing
+              </Consent>
+            </div>
+            <button
+              type="submit"
+              disabled={isPending || !isClient}
+              className="flex h-48 w-full cursor-pointer items-center justify-center rounded-4 px-21 py-13 font-poppins text-17 font-light leading-22 text-white transition-opacity hover:opacity-90 disabled:opacity-50 lg:h-auto lg:max-w-230"
+              style={{ backgroundColor: color_boton?.trim() || "#0B0B0B" }}
             >
               {isPending ? "Enviando..." : "Enviar"}
             </button>
@@ -239,11 +349,11 @@ export function ContactoForm({
             </button>
           </>
         )}
-        {status && <p role="status" className={`m-0 text-14 ${isHome ? "" : "text-center"} ${status.ok ? "text-green-700" : "text-red-700"}`}>{status.message}</p>}
+        {status && <p role="status" className={`m-0 text-14 ${usesMarketingLayout ? "" : "text-center"} ${status.ok ? "text-green-700" : "text-red-700"}`}>{status.message}</p>}
       </form>
   );
 
-  if (isHome) {
+  if (usesMarketingLayout) {
     const heading = titulo?.trim() || "Quiero más información";
     const body = texto?.trim() || "Cuéntanos qué buscas y te escribimos.";
     const [titleLine1, titleLine2] = splitHomeTitle(heading);
@@ -251,7 +361,7 @@ export function ContactoForm({
       <div className="mx-auto flex w-full max-w-1296 flex-col gap-48 lg:flex-row lg:items-start">
         <header className="flex w-full flex-col items-center gap-16 lg:hidden">
           {adornoUrl ? (
-            <DeviceAdorno src={adornoUrl} className="size-132 object-cover" />
+            <DeviceAdorno src={adornoUrl} className="size-132 object-contain" />
           ) : null}
           <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">CONTACTO</p>
           <h2 className="m-0 text-center font-libre-bodoni text-46 font-bold leading-[1.04] text-[#0B0B0B]">
@@ -415,13 +525,31 @@ type ConsentProps<T extends FieldValues> = {
   idPrefix?: string;
   /** Mensaje cuando falta marcarlo; por defecto el de las Políticas de Privacidad. */
   requiredMessage?: string;
+  layout?: "default" | "marketing";
 };
 
-export function Consent<T extends FieldValues>({ name, required, control, children, idPrefix = "contacto", requiredMessage = TERMS_MESSAGE }: ConsentProps<T>) {
+export function Consent<T extends FieldValues>({
+  name,
+  required,
+  control,
+  children,
+  idPrefix = "contacto",
+  requiredMessage = TERMS_MESSAGE,
+  layout = "default",
+}: ConsentProps<T>) {
+  const marketing = layout === "marketing";
   return <Controller name={name} control={control} rules={required ? { required: requiredMessage } : undefined} render={({ field, fieldState }) => (
     <div className="flex flex-col gap-6">
-    <div className="flex items-start gap-8 font-inter text-13 leading-20 text-near-black md:text-14">
-      <div className="relative mt-1 h-18 w-30 shrink-0">
+    <div
+      className={
+        marketing
+          ? "flex items-center gap-10 font-poppins text-15 font-light leading-21 text-[#383838] lg:items-start lg:gap-8 lg:font-inter lg:text-13 lg:leading-20 lg:text-near-black"
+          : "flex items-start gap-8 font-inter text-13 leading-20 text-near-black md:text-14"
+      }
+    >
+      <div
+        className={`relative shrink-0 ${marketing ? "h-20 w-33 lg:mt-1 lg:h-18 lg:w-30" : "mt-1 h-18 w-30"}`}
+      >
         <input id={`${idPrefix}-${name}`} aria-labelledby={`${idPrefix}-${name}-texto`} ref={field.ref} name={field.name} type="checkbox" aria-invalid={fieldState.error ? "true" : "false"} aria-describedby={`${idPrefix}-${name}-error`} checked={Boolean(field.value)} onBlur={field.onBlur} onChange={(event) => field.onChange(event.target.checked)} className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0" />
         <label htmlFor={`${idPrefix}-${name}`} className={`flex h-full w-full cursor-pointer items-center overflow-hidden rounded-full px-3 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-slate ${field.value ? "justify-end bg-slate" : "justify-start bg-light-gray"}`}>
           <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-white" />

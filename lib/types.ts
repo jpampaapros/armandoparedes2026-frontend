@@ -198,6 +198,11 @@ export type ProjectCotizador = {
   api_nivel_id?: string | number;
 };
 
+export type ProjectRecorridoVirtualMenu = {
+  opcion?: string;
+  imagen?: ACFImage;
+};
+
 export type ProjectSection =
   | { acf_fc_layout: "banner_proyecto"; logo?: string | false; badge?: string; badget_color_fondo?: string; distrito?: string; slides?: ACFList<ProjectSlide>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "descripcion_proyecto"; titulo?: string; descripcion?: string; descripcion_simple?: string; imagen?: ACFImage; cambiar_lado?: boolean; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
@@ -205,12 +210,29 @@ export type ProjectSection =
   | { acf_fc_layout: "ficha_tecnica_detallada"; imagen?: ACFImage; titulo?: string; info?: ACFList<{ icono?: ACFImage; texto?: string }>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "video"; titulo?: string; imagen_previa?: ACFImage; url_youtube?: string; desactivar_seccion?: boolean; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "galeria"; titulo?: string; descripcion?: string; tabs?: ACFList<ProjectGaleriaTab>; color_fondo?: string; color_activo?: string; color_barra_tabs_movil?: string; color_active_tab_movil?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1"; titulo_flotante?: string }
-    | { acf_fc_layout: "planos"; titulo?: string; dormitorios?: ACFList<ProjectDormitorio>; boton_mas_planos?: ACFLink; texto_adicional?: string; leyenda?: ACFList<ProjectLeyendaItem>; color_botones?: string, color_boton_quiero_este_depa?: string, color_titulo?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
+  | { acf_fc_layout: "recorrido_virtual"; titulo_seccion?: string; subtitulo_seccion?: string; titulo_recorrido?:string; subtitulo_recorrido?: string; menu?: ACFList<ProjectRecorridoVirtualMenu>;ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
+  | { acf_fc_layout: "planos"; titulo?: string; dormitorios?: ACFList<ProjectDormitorio>; boton_mas_planos?: ACFLink; texto_adicional?: string; leyenda?: ACFList<ProjectLeyendaItem>; color_botones?: string, color_boton_quiero_este_depa?: string, color_titulo?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "mapa"; titulo?: string; google_maps?: string; imagen?: ACFImage; latitud?: number | string; longitud?: number | string; ubicaciones?: ACFList<ProjectMapaUbicacion>; color_tarjeta?: string; color_box_alrededores?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1"; color_de_pin?: string; color_hover_de_pin?: string }
-  | { acf_fc_layout: "formulario_contacto"; titulo?: string; formulario_id?: string | number; color_titulo?: string; color_boton?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
+  | {
+      acf_fc_layout: "formulario_contacto";
+      titulo?: string;
+      texto?: string;
+      adorno?: string | ACFImage | false | null;
+      formulario_id?: string | number;
+      color_titulo?: string;
+      color_boton?: string;
+      ocultar_seccion?: boolean | 0 | 1 | "0" | "1";
+    }
   | { acf_fc_layout: "quiero_mas_info"; titulo?: string; formulario_id?: string | number; imagen_fondo?: ACFImage; blog_titulo?: string; blog_boton?: ACFLink; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "banner_pre_lanzamiento"; badge?: string; slides?: ACFList<{ imagen_fondo?: ACFImage; titulo?: string; descripcion?: string }>; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
-  | { acf_fc_layout: "mas_proyectos"; titulo?: string; color_titulo?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
+  | {
+      acf_fc_layout: "mas_proyectos";
+      titulo?: string;
+      texto?: string;
+      adorno?: string | ACFImage | false | null;
+      color_titulo?: string;
+      ocultar_seccion?: boolean | 0 | 1 | "0" | "1";
+    }
   | { acf_fc_layout: "blog"; titulo?: string; boton?: ACFLink; ocultar_seccion?: boolean | 0 | 1 | "0" | "1" }
   | { acf_fc_layout: "preguntas_frecuentes"; titulo?: string; preguntas?: ACFList<ContactoPregunta>; color_boton?: string; color_titulo?: string; ocultar_seccion?: boolean | 0 | 1 | "0" | "1"; color_borde?: string};
 

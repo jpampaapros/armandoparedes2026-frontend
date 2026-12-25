@@ -74,19 +74,25 @@ export function ProjectCard({
   mobileDescriptionSemibold = false,
   saleCarousel = false,
   saleListing = false,
+  projectPageMobile = false,
 }: {
   project: Project;
   compact?: boolean;
   mobileDescriptionSemibold?: boolean;
   saleCarousel?: boolean;
   saleListing?: boolean;
+  /** Tarjeta móvil de «Otros proyectos» en ficha (Figma `20147:23638`). */
+  projectPageMobile?: boolean;
 }) {
+  const masProyectosMobile = saleCarousel && projectPageMobile;
   const sliderCard = compact || saleCarousel;
   const [showAlternateImage, setShowAlternateImage] = useState(false);
   const image = project._embedded?.["wp:featuredmedia"]?.[0];
   const mobileImage = saleCarousel || saleListing ? project.acf.general_imagen_mobile : undefined;
   const mobileImageUrl = mobileImage ? mobileImage.url : undefined;
-  const imageSizes = saleCarousel
+  const imageSizes = masProyectosMobile
+    ? "(max-width: 768px) 358px, 560px"
+    : saleCarousel
     ? "(max-width: 768px) 382px, 817px"
     : saleListing
       ? "(max-width: 768px) 382px, 50vw"
@@ -105,7 +111,7 @@ export function ProjectCard({
       className={`group relative flex w-full min-w-0 flex-col overflow-hidden bg-black ${
         // Proyectos en venta: 465 en móvil y 584 desde md.
         saleListing
-          ? "h-465 md:h-800"
+          ? "h-370 max-md:rounded-5 md:h-800"
           : saleCarousel
             ? "h-370 md:w-817 md:h-665"
             : compact
@@ -154,8 +160,10 @@ export function ProjectCard({
       <div
         className={`project-card-veil pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
           saleListing
-            ? "bg-gradient-to-t from-black/85 via-black/55 via-40% to-transparent to-85% md:top-auto md:h-[380px] md:bg-gradient-to-b md:from-transparent md:to-black"
-            : "bg-gradient-to-t from-black/85 via-black/55 via-40% to-transparent to-85%"
+            ? "bg-gradient-to-t from-black/85 via-black/55 via-40% to-transparent to-85% max-md:top-auto max-md:h-180 max-md:bg-gradient-to-b max-md:from-transparent max-md:to-black md:top-auto md:h-[380px] md:bg-gradient-to-b md:from-transparent md:to-black"
+            : masProyectosMobile
+              ? "bg-gradient-to-t from-black/85 via-black/55 via-40% to-transparent to-85% max-md:top-auto max-md:h-180 max-md:bg-gradient-to-b max-md:from-transparent max-md:to-black"
+              : "bg-gradient-to-t from-black/85 via-black/55 via-40% to-transparent to-85%"
         }`}
       />
 
@@ -169,18 +177,10 @@ export function ProjectCard({
         />
       )}
 
-      {descripcionSimple && saleListing && (
-        <div className="absolute right-12 top-16 z-10 max-w-[calc(100%-48px)] md:hidden">
-          <span className="inline-block rounded-4 border border-[#ffffff42] bg-[#70707061] px-12 py-4 font-poppins text-14 font-light uppercase leading-none text-white backdrop-blur-[7px]">
-            {descripcionSimple}
-          </span>
-        </div>
-      )}
-
       {saleListing ? (
         <div
           data-card-content
-          className="relative z-10 mt-auto hidden flex-col gap-24 px-30 pb-37 pl-38 md:flex"
+          className="relative z-10 mt-auto hidden flex-col gap-24 pb-37 pl-38 pr-30 md:flex"
         >
           {descripcionSimple ? (
             <span className="inline-flex w-fit rounded-4 border border-[#ffffff42] bg-[#70707061] px-12 py-4 font-poppins text-15 font-light leading-20 text-white backdrop-blur-[7px]">
@@ -219,24 +219,35 @@ export function ProjectCard({
 
       <div
         data-card-content
-        className={`relative z-10 mt-auto flex flex-col gap-16 p-24 md:p-54 ${saleCarousel ? "max-md:gap-0" : ""} ${saleListing ? "flex max-md:flex md:hidden" : ""}`}
+        className={`relative z-10 mt-auto flex flex-col gap-16 p-24 md:p-54 ${saleCarousel && !masProyectosMobile ? "max-md:gap-0" : ""} ${masProyectosMobile ? "max-md:gap-16 max-md:p-20" : ""} ${saleListing ? "hidden" : ""}`}
       >
-        <div className="flex flex-col">
+        <div className={`flex flex-col ${masProyectosMobile ? "max-md:gap-16" : ""}`}>
           {descripcionSimple && saleCarousel && (
             <div
-              className="mb-12 w-fit max-w-full rounded border border-white/70 bg-black/30 px-12 py-5 md:mb-20 md:px-14 md:py-6"
+              className={`w-fit max-w-full rounded-4 md:mb-20 md:px-14 md:py-6 ${
+                masProyectosMobile
+                  ? "mb-0 border border-[#ffffff42] bg-[#70707061] px-12 py-4 backdrop-blur-[7px] md:mb-20 md:border-white/70 md:bg-black/30 md:px-14 md:py-6"
+                  : "mb-12 border border-white/70 bg-black/30 px-12 py-5"
+              }`}
               data-card-badge
             >
-              <span className="font-poppins text-11 font-medium uppercase leading-none text-white md:text-15">
+              <span
+                className={`font-poppins uppercase text-white ${
+                  masProyectosMobile
+                    ? "text-10 font-light leading-17 tracking-[0.05em] md:text-15 md:font-medium md:leading-none md:tracking-normal"
+                    : "text-11 font-medium leading-none md:text-15"
+                }`}
+              >
                 {descripcionSimple}
               </span>
             </div>
           )}
-          <div className="flex items-center justify-between">
+          <div className={`flex flex-col ${masProyectosMobile ? "max-md:gap-12" : ""}`}>
+          <div className={`flex items-center justify-between ${masProyectosMobile ? "max-md:block" : ""}`}>
             <h3
               className={`mb-20 text-26 leading-33 text-white ${
                 saleCarousel ? "normal-case font-libre-bodoni font-regular max-md:mb-16" : saleListing ? "font-libre-bodoni font-normal normal-case max-md:mb-0" : "uppercase"
-              } ${sliderCard && !saleListing ? "md:text-25" : saleListing ? "max-md:text-14" : "md:text-25 font-bold font-gotham"}`}
+              } ${masProyectosMobile ? "max-md:mb-0 max-md:text-36 max-md:leading-40" : ""} ${sliderCard && !saleListing ? "md:text-25" : saleListing ? "max-md:text-14" : "md:text-25 font-bold font-gotham"}`}
             >
               {project.title.rendered}
             </h3>
@@ -256,9 +267,19 @@ export function ProjectCard({
           </div>
           {!saleListing && <hr className="my-0 h-px w-full border-0 bg-white" />}
           {saleCarousel && (
-            <div className="flex items-center justify-between pt-12 md:hidden">
+            <div
+              className={`flex items-center justify-between md:hidden ${
+                masProyectosMobile ? "max-md:items-end max-md:pt-0" : "pt-12"
+              }`}
+            >
               {distrito && (
-                <span className="font-poppins text-17 font-medium leading-none text-white [text-box:trim-both_cap_alphabetic]">
+                <span
+                  className={`font-poppins font-medium text-white [text-box:trim-both_cap_alphabetic] ${
+                    masProyectosMobile
+                      ? "text-15 leading-20"
+                      : "text-17 leading-none"
+                  }`}
+                >
                   {distrito.name}
                 </span>
               )}
@@ -268,12 +289,17 @@ export function ProjectCard({
                   url: `/proyectos/${project.slug}`,
                   target: "",
                 }}
-                className="relative z-30 inline-flex h-50 shrink-0 items-center justify-end px-10 font-poppins text-16 font-semibold text-white transition-colors duration-500 ease-out motion-reduce:transition-none"
+                className={`relative z-30 inline-flex shrink-0 items-center justify-end text-white transition-colors duration-500 ease-out motion-reduce:transition-none ${
+                  masProyectosMobile
+                    ? "h-auto px-0 font-poppins text-13 font-light leading-18"
+                    : "h-50 px-10 font-poppins text-16 font-semibold"
+                }`}
               >
                 Ver proyecto &rarr;
               </SmartLink>
             </div>
           )}
+          </div>
           {!saleListing && (
           <div className="hidden items-center justify-between pt-16 md:flex">
             {distrito && (
@@ -292,20 +318,39 @@ export function ProjectCard({
             />
           </div>
           )}
-          {saleListing && distrito && (
-            <div className="md:hidden">
-              <span className="font-poppins text-9 font-light leading-none text-white">{distrito.name}</span>
-            </div>
-          )}
-          {saleListing && project.acf.descripcion?.trim() && (
-            <div
-              data-card-description
-              className="font-poppins text-9 font-light leading-[1.45] text-white md:hidden [&_p]:m-0 [&_p]:font-normal"
-              dangerouslySetInnerHTML={{ __html: project.acf.descripcion }}
-            />
-          )}
         </div>
       </div>
+
+      {saleListing ? (
+        <div
+          data-card-content
+          className="relative z-10 mt-auto flex flex-col gap-16 px-20 pb-20 pt-0 md:hidden"
+        >
+          {descripcionSimple ? (
+            <span className="inline-flex w-fit max-w-full rounded-4 border border-[#ffffff42] bg-[#70707061] px-12 py-4 font-poppins text-10 font-light uppercase leading-17 tracking-[0.05em] text-white backdrop-blur-[7px]">
+              {descripcionSimple}
+            </span>
+          ) : null}
+          <div className="flex flex-col gap-12">
+            <h3 className="m-0 font-libre-bodoni text-36 font-normal leading-40 text-white">
+              {project.title.rendered}
+            </h3>
+            <hr className="m-0 h-px w-full border-0 bg-white" />
+            <div className="flex items-end gap-20 text-white">
+              {distrito ? (
+                <span className="min-w-0 flex-1 font-poppins text-15 font-medium leading-20">
+                  {distrito.name}
+                </span>
+              ) : (
+                <span className="flex-1" />
+              )}
+              <span className="shrink-0 font-poppins text-13 font-light leading-18">
+                Ver proyecto &rarr;
+              </span>
+            </div>
+          </div>
+        </div>
+      ) : null}
       {(saleCarousel || saleListing) && (
         // Enlace que cubre toda la tarjeta: clicleable completo en móvil y desktop.
         <SmartLink
@@ -316,7 +361,7 @@ export function ProjectCard({
           {/* El "+" solo se muestra en móvil; en desktop el diseño usa el botón "Ver proyecto". */}
           <span
             className={`absolute bottom-12 right-12 flex md:hidden ${
-              saleListing ? "" : "h-36 w-36 items-center justify-center"
+              saleListing || masProyectosMobile ? "hidden" : "h-36 w-36 items-center justify-center"
             }`}
           >
             <svg
