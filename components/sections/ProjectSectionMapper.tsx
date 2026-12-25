@@ -175,6 +175,8 @@ export function ProjectSectionMapper({
           <FormularioContacto
             key={key}
             titulo={section.titulo}
+            texto={section.texto}
+            adorno={section.adorno}
             formulario_id={section.formulario_id}
             color_titulo={section.color_titulo}
             color_boton={section.color_boton}
