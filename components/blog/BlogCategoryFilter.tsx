@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { decodeHtmlEntities } from "@/components/blog/BlogPostCard";
+import { decodeHtmlEntities } from "@/lib/blog-utils";
 import type { WPCategory } from "@/lib/types";
 
 function ChevronDownIcon({ className }: { className?: string }) {
