@@ -9,6 +9,7 @@ import { FichaTecnicaDetallada } from "@/components/sections/proyecto/FichaTecni
 import { QuieroMasInfo } from "@/components/sections/proyecto/QuieroMasInfo";
 import { VideoProyecto } from "@/components/sections/proyecto/VideoProyecto";
 import { GaleriaProyecto } from "@/components/sections/proyecto/GaleriaProyecto";
+import { RecorridoVirtual } from "@/components/sections/proyecto/RecorridoVirtual";
 import { PlanosProyecto } from "@/components/sections/proyecto/PlanosProyecto";
 import { MapaProyecto } from "@/components/sections/proyecto/MapaProyecto";
 import { FormularioContacto } from "@/components/sections/FormularioContacto";
@@ -136,6 +137,18 @@ export function ProjectSectionMapper({
             color_active_tab_movil={section.color_active_tab_movil}
             ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
             titulo_flotante={section.titulo_flotante}
+          />
+        );
+      case "recorrido_virtual":
+        return (
+          <RecorridoVirtual
+            key={key}
+            titulo_seccion={section.titulo_seccion}
+            subtitulo_seccion={section.subtitulo_seccion}
+            titulo_recorrido={section.titulo_recorrido}
+            subtitulo_recorrido={section.subtitulo_recorrido}
+            menu={toArray(section.menu)}
+            ocultar_en_movil={isAcfTrue(section.ocultar_seccion)}
           />
         );
       case "planos":
