@@ -33,6 +33,13 @@ export function acfPlainText(value?: string | null): string | undefined {
   return text || undefined;
 }
 
+/** Campo ACF que devuelve URL o texto; vacío suele llegar como `false`, no como `""`. */
+export function acfTrimmedString(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  return trimmed || undefined;
+}
+
 /** Nombre del término `distrito` asignado al proyecto en WordPress. */
 export function projectDistritoName(project?: Project | null): string | undefined {
   const name = project?._embedded?.["wp:term"]

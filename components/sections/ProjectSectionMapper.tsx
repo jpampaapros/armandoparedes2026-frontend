@@ -12,7 +12,7 @@ import { MasProyectos } from "@/components/sections/MasProyectos";
 import { PreguntasFrecuentesProyecto } from "@/components/sections/proyecto/PreguntasFrecuentesProyecto";
 import type { LeadContext } from "@/lib/lead";
 import type { Project, ProjectSection } from "@/lib/types";
-import { acfPlainText, isAcfTrue, projectDistritoName, toArray } from "@/lib/utils";
+import { acfPlainText, acfTrimmedString, isAcfTrue, projectDistritoName, toArray } from "@/lib/utils";
 
 /** Template de WordPress que usan las páginas de gracias de cada proyecto. */
 const GRACIAS_TEMPLATE =
@@ -46,7 +46,7 @@ export function ProjectSectionMapper({
         return (
           <BannerProyecto
             key={key}
-            logo={section.logo?.trim() || undefined}
+            logo={acfTrimmedString(section.logo)}
             badge={section.badge}
             badge_color={section.badget_color_fondo}
             distrito={acfPlainText(section.distrito) ?? projectDistritoName(project)}
