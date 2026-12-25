@@ -41,50 +41,6 @@
 }
 
 @media (max-width: 767px) {
-  /* Listado proyectos en venta: tarjeta compacta horizontal (no home carousel). */
-  [data-sale-listing] {
-    width: calc(382 * var(--fx));
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 382 / 209;
-    box-sizing: border-box;
-  }
-
-  [data-sale-listing] > .bg-white {
-    right: 0;
-    top: calc(16 * var(--fx));
-  }
-
-  [data-sale-listing] > .bg-white span {
-    font-size: calc(14 * var(--fx));
-    line-height: 1;
-  }
-
-  [data-sale-listing] [data-card-content] {
-    gap: calc(6 * var(--fx));
-    padding: calc(12 * var(--fx));
-    padding-right: calc(60 * var(--fx));
-  }
-
-  [data-sale-listing] h3 {
-    margin: 0;
-    font-size: calc(14 * var(--fx));
-    line-height: 1.2;
-  }
-
-  [data-sale-listing] hr {
-    display: none;
-  }
-
-  [data-sale-listing] [data-card-description] {
-    font-size: calc(9 * var(--fx));
-    line-height: 1.45;
-  }
-
-  [data-sale-listing] [data-card-description] p {
-    font-weight: 400;
-  }
-
   [data-sale-carousel] {
     width: 100%;
     max-width: 100%;
