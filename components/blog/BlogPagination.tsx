@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
@@ -8,22 +9,16 @@ type BlogPaginationProps = {
   totalPages: number;
 };
 
-function DoubleChevron({ direction }: { direction: "left" | "right" }) {
-  const rotate = direction === "left" ? "rotate-180" : "";
+function PageNavIcon({ direction }: { direction: "left" | "right" }) {
   return (
-    <svg
-      className={`h-24 w-24 text-current ${rotate}`}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <polyline points="9 18 15 12 9 6" />
-      <polyline points="13 18 19 12 13 6" />
-    </svg>
+    <Image
+      src="/icons/nav-arrow-forward.svg"
+      alt=""
+      width={13}
+      height={13}
+      className={`size-13 ${direction === "left" ? "rotate-180" : ""}`}
+      aria-hidden
+    />
   );
 }
 
@@ -62,72 +57,76 @@ export function BlogPagination({ currentPage, totalPages }: BlogPaginationProps)
     pages.push(totalPages);
   }
 
+  const pageBtnBase =
+    "grid size-33 min-w-33 place-items-center rounded-4 border border-solid border-[#727272] font-poppins text-13 font-light leading-18 transition-colors";
+
   return (
     <nav aria-label="Paginación del blog">
-      <div className="flex items-center justify-center gap-12">
-        <span className="hidden font-gotham text-18 font-normal text-peach md:inline md:text-20">
-          Ir a página
-        </span>
-        <div className="flex items-center gap-12 md:gap-4">
-          {currentPage === 1 && (
-            <span
-              aria-hidden="true"
-              className="-mr-8 inline-flex h-30 w-30 items-center justify-center text-near-black opacity-40 md:hidden"
-            >
-              <DoubleChevron direction="left" />
-            </span>
-          )}
-          {currentPage > 1 && (
-            <Link
-              href={buildHref(currentPage - 1)}
-              aria-label="Ir a la página anterior"
-              className="-mr-8 inline-flex h-30 w-30 items-center justify-center text-near-black transition-colors hover:text-peach md:mr-0"
-            >
-              <DoubleChevron direction="left" />
-            </Link>
-          )}
-          <ul className="flex list-none items-center gap-4 [padding-inline:0] md:[padding-inline:revert]">
-            {pages.map((page, index) => {
-              if (page === -1) {
-                return (
-                  <li key={`ellipsis-${index}`}>
-                    <span className="inline-flex h-30 w-24 items-center justify-center font-gotham text-20 font-normal text-near-black">
-                      …
-                    </span>
-                  </li>
-                );
-              }
-              const isActive = page === currentPage;
+      <div className="flex items-center gap-10">
+        {currentPage > 1 ? (
+          <Link
+            href={buildHref(currentPage - 1)}
+            scroll={false}
+            className={`${pageBtnBase} bg-transparent text-[#0b0b0b] hover:bg-[#0b0b0b]/5`}
+            aria-label="Página anterior"
+          >
+            <PageNavIcon direction="left" />
+          </Link>
+        ) : (
+          <span
+            className={`${pageBtnBase} pointer-events-none bg-transparent text-[#0b0b0b] opacity-40`}
+            aria-hidden
+          >
+            <PageNavIcon direction="left" />
+          </span>
+        )}
+
+        <ul className="m-0 flex list-none items-center gap-10 p-0">
+          {pages.map((page, index) => {
+            if (page === -1) {
               return (
-                <li key={page}>
-                  <Link
-                    href={buildHref(page)}
-                    className={`grid size-[30px] place-items-center rounded-full font-gotham text-20 font-normal leading-none transition-colors ${
-                      isActive
-                        ? "bg-peach text-near-black"
-                        : "text-near-black hover:text-peach"
-                    }`}
-                    aria-current={isActive ? "page" : undefined}
-                  >
-                    <span className="block leading-none">{page}</span>
-                  </Link>
+                <li key={`ellipsis-${index}`}>
+                  <span className="px-4 font-poppins text-13 text-[#0b0b0b]">…</span>
                 </li>
               );
-            })}
-          </ul>
+            }
+            const isActive = page === currentPage;
+            return (
+              <li key={page}>
+                <Link
+                  href={buildHref(page)}
+                  scroll={false}
+                  className={`${pageBtnBase} ${
+                    isActive
+                      ? "border-[#0b0b0b] bg-[#0b0b0b] text-white"
+                      : "bg-transparent text-[#0b0b0b] hover:bg-[#0b0b0b]/5"
+                  }`}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {page}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        {currentPage < totalPages ? (
           <Link
-            href={currentPage < totalPages ? buildHref(currentPage + 1) : "#"}
-            aria-disabled={currentPage >= totalPages}
-            aria-label="Ir a la página siguiente"
-            className={`inline-flex h-30 w-30 items-center justify-center text-near-black transition-colors ${
-              currentPage >= totalPages
-                ? "pointer-events-none opacity-40"
-                : "hover:text-peach"
-            }`}
+            href={buildHref(currentPage + 1)}
+            scroll={false}
+            className={`${pageBtnBase} bg-transparent text-[#0b0b0b] hover:bg-[#0b0b0b]/5`}
+            aria-label="Página siguiente"
           >
-            <DoubleChevron direction="right" />
+            <PageNavIcon direction="right" />
           </Link>
-        </div>
+        ) : (
+          <span
+            className={`${pageBtnBase} pointer-events-none bg-transparent text-[#0b0b0b] opacity-40`}
+            aria-hidden
+          >
+            <PageNavIcon direction="right" />
+          </span>
+        )}
       </div>
     </nav>
   );
