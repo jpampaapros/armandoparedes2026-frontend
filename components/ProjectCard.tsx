@@ -113,7 +113,7 @@ export function ProjectCard({
         saleListing
           ? "h-370 max-md:rounded-5 md:h-800"
           : saleCarousel
-            ? "h-370 md:w-817 md:h-665"
+            ? "h-370 max-md:rounded-5 md:h-665 md:w-full md:rounded-5"
             : compact
               ? "h-430 md:max-w-630 md:h-680"
               : "h-465 md:max-w-630 md:h-825 md:max-lap:h-640"
