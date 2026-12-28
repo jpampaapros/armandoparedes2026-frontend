@@ -60,7 +60,7 @@ function splitHomeTitle(title: string): [string, string] {
 }
 
 const homeLineLabelClass = "font-poppins text-13 font-light leading-18 text-[#555555]";
-const homeLineControlClass =
+export const homeLineControlClass =
   "min-h-0 w-full border-0 bg-transparent p-0 font-poppins text-15 font-light leading-21 text-[#0B0B0B] outline-none placeholder:text-[#999999] lg:leading-20";
 const homeLineFieldWrap = "flex flex-col gap-6 border-b border-[#aeaeae] pb-6";
 
@@ -413,15 +413,17 @@ function DeviceAdorno({ src, className }: { src: string; className?: string }) {
   );
 }
 
-function HomeLineField({
+export function HomeLineField({
   id,
   label,
   error,
+  labelClass = homeLineLabelClass,
   children,
 }: {
   id: string;
   label: string;
   error?: RHFFieldError;
+  labelClass?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -430,7 +432,7 @@ function HomeLineField({
         className={homeLineFieldWrap}
         style={{ borderColor: error ? ERROR_BORDER_COLOR : "#aeaeae" }}
       >
-        <label htmlFor={id} className={homeLineLabelClass}>
+        <label htmlFor={id} className={labelClass}>
           {label}
         </label>
         {children}
@@ -525,7 +527,8 @@ type ConsentProps<T extends FieldValues> = {
   idPrefix?: string;
   /** Mensaje cuando falta marcarlo; por defecto el de las Políticas de Privacidad. */
   requiredMessage?: string;
-  layout?: "default" | "marketing";
+  /** `line` acompaña a los campos con línea inferior de Referidos. */
+  layout?: "default" | "marketing" | "line";
 };
 
 export function Consent<T extends FieldValues>({
@@ -538,24 +541,27 @@ export function Consent<T extends FieldValues>({
   layout = "default",
 }: ConsentProps<T>) {
   const marketing = layout === "marketing";
+  const line = layout === "line";
   return <Controller name={name} control={control} rules={required ? { required: requiredMessage } : undefined} render={({ field, fieldState }) => (
     <div className="flex flex-col gap-6">
     <div
       className={
-        marketing
+        line
+          ? "flex items-center gap-9 font-poppins text-14 font-light leading-20 text-[#383838] md:gap-12 md:text-15 md:leading-20"
+          : marketing
           ? "flex items-center gap-10 font-poppins text-15 font-light leading-21 text-[#383838] lg:items-start lg:gap-8 lg:font-inter lg:text-13 lg:leading-20 lg:text-near-black"
           : "flex items-start gap-8 font-inter text-13 leading-20 text-near-black md:text-14"
       }
     >
       <div
-        className={`relative shrink-0 ${marketing ? "h-20 w-33 lg:mt-1 lg:h-18 lg:w-30" : "mt-1 h-18 w-30"}`}
+        className={`relative shrink-0 ${line ? "h-19 w-31 md:h-20 md:w-33" : marketing ? "h-20 w-33 lg:mt-1 lg:h-18 lg:w-30" : "mt-1 h-18 w-30"}`}
       >
         <input id={`${idPrefix}-${name}`} aria-labelledby={`${idPrefix}-${name}-texto`} ref={field.ref} name={field.name} type="checkbox" aria-invalid={fieldState.error ? "true" : "false"} aria-describedby={`${idPrefix}-${name}-error`} checked={Boolean(field.value)} onBlur={field.onBlur} onChange={(event) => field.onChange(event.target.checked)} className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0" />
-        <label htmlFor={`${idPrefix}-${name}`} className={`flex h-full w-full cursor-pointer items-center overflow-hidden rounded-full px-3 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-slate ${field.value ? "justify-end bg-slate" : "justify-start bg-light-gray"}`}>
-          <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-white" />
+        <label htmlFor={`${idPrefix}-${name}`} className={`flex h-full w-full cursor-pointer items-center overflow-hidden rounded-full px-3 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-slate ${field.value ? `justify-end ${line ? "bg-[#383838]" : "bg-slate"}` : `justify-start ${line ? "bg-[#aeaeae]" : "bg-light-gray"}`}`}>
+          <span aria-hidden="true" className={`shrink-0 rounded-full bg-white ${line ? "h-14 w-14" : "h-12 w-12"}`} />
         </label>
       </div>
-      <span id={`${idPrefix}-${name}-texto`}>{children}{required && "*"}</span>
+      <span id={`${idPrefix}-${name}-texto`}>{children}{required && !line && "*"}</span>
     </div>
     <FieldError id={`${idPrefix}-${name}-error`} error={fieldState.error} />
     </div>

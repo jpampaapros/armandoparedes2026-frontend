@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useForm, Controller, type FieldError as RHFFieldError, type RegisterOptions, type UseFormRegister } from "react-hook-form";
-import { FieldError } from "@/components/forms/FieldError";
+import { useForm, type FieldErrors, type RegisterOptions, type UseFormRegister } from "react-hook-form";
+import { Consent, HomeLineField } from "@/components/forms/ContactoForm";
 import { useCf7Submit, type Cf7FormValues } from "@/hooks/useCf7Submit";
 import { useIsClient } from "@/hooks/useIsClient";
-import { REQUIRED_MESSAGE, TERMS_MESSAGE } from "@/lib/form-validation";
+import { REQUIRED_MESSAGE } from "@/lib/form-validation";
 
 type SeParteProps = {
   title?: string;
@@ -27,7 +27,7 @@ type ReferidosFormValues = {
   autorizoReferido: boolean;
 };
 
-/** Campos de texto: los checkboxes se validan aparte con `Controller`. */
+/** Campos de texto: los checkboxes se validan aparte con `Consent`. */
 type TextFieldName = Exclude<keyof ReferidosFormValues, "aceptoTerminos" | "autorizoMarketing" | "autorizoReferido">;
 type Rules = RegisterOptions<ReferidosFormValues, TextFieldName>;
 
@@ -41,10 +41,10 @@ const emailRules: Rules = {
   required,
   pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, message: "Ingresa un correo electrónico válido." },
 };
-/** Celular peruano: 9 dígitos que empiezan con 9. Se guarda sin espacios ni guiones. */
+/** Celular peruano: 9 dígitos que empiezan con 9. Se guarda sin espacios, guiones ni el prefijo +51. */
 const phoneRules: Rules = {
   required,
-  setValueAs: (value: unknown) => (typeof value === "string" ? value.replace(/[\s-]/g, "") : value),
+  setValueAs: (value: unknown) => (typeof value === "string" ? value.replace(/[\s-]/g, "").replace(/^\+?51(?=9\d{8}$)/, "") : value),
   pattern: { value: /^9\d{8}$/, message: "Ingresa un celular de 9 dígitos que empiece con 9." },
 };
 const dniRules: Rules = {
@@ -53,106 +53,48 @@ const dniRules: Rules = {
   pattern: { value: /^\d{8}$/, message: "El DNI debe tener 8 dígitos." },
 };
 
-const BORDER_COLOR = "rgba(255, 255, 255, 0.4)";
-const ERROR_BORDER_COLOR = "#FCA5A5";
-const borderColor = (invalid: unknown) => ({ borderColor: invalid ? ERROR_BORDER_COLOR : BORDER_COLOR });
-const ERROR_TEXT_CLASS = "mt-4 text-red-300";
-
-const fieldClass = "flex min-w-0 h-50 flex-col justify-center border border-white/40 px-10";
-const fieldLabelClass = "font-poppins text-12 font-semibold not-italic leading-[normal] text-white/70";
-const inputClass =
-  "min-h-0 min-w-0 w-full border-0 bg-transparent p-0 font-poppins text-18 leading-[1.2] text-white outline-none";
-
-type TextFieldProps = {
-  name: Exclude<TextFieldName, "tu-telefono" | "referido-telefono">;
+type LineInputProps = {
+  name: TextFieldName;
   label: string;
-  type?: "text" | "email";
+  placeholder: string;
+  type?: "text" | "email" | "tel";
   inputMode?: "numeric";
   maxLength?: number;
-  autoComplete?: string;
+  autoComplete: string;
   rules: Rules;
   register: UseFormRegister<ReferidosFormValues>;
-  error?: RHFFieldError;
-  className?: string;
+  errors: FieldErrors<ReferidosFormValues>;
 };
 
-function TextField({ name, label, type = "text", inputMode, maxLength, autoComplete, rules, register, error, className }: TextFieldProps) {
+const labelClass = "font-poppins text-12 font-light leading-17 text-[#555] md:text-13 md:leading-18";
+const controlClass =
+  "min-h-0 w-full border-0 bg-transparent p-0 font-poppins text-14 font-light leading-20 text-[#0B0B0B] outline-none placeholder:text-[#999] md:text-15";
+
+function LineInput({ name, label, type = "text", rules, register, errors, ...input }: LineInputProps) {
   const id = `referidos-${name}`;
+  const error = errors[name];
   return (
-    <div className={className}>
-      <label htmlFor={id} className={`${fieldLabelClass} mb-6 block`}>{label}</label>
-      <div className={fieldClass} style={borderColor(error)}>
+    <div className="min-h-56 md:min-h-60">
+      <HomeLineField id={id} label={label} error={error} labelClass={labelClass}>
         <input
           id={id}
           type={type}
-          inputMode={inputMode}
-          maxLength={maxLength}
-          autoComplete={autoComplete}
           aria-invalid={error ? "true" : "false"}
           aria-describedby={`${id}-error`}
-          className={inputClass}
+          className={controlClass}
+          {...input}
           {...register(name, rules)}
         />
-      </div>
-      <FieldError id={`${id}-error`} error={error} className={ERROR_TEXT_CLASS} />
+      </HomeLineField>
     </div>
   );
 }
 
-type PhoneInputProps = {
-  name: "tu-telefono" | "referido-telefono";
-  label: string;
-  rules: Rules;
-  register: UseFormRegister<ReferidosFormValues>;
-  error?: RHFFieldError;
-};
-
-function PhoneInput({ name, label, rules, register, error }: PhoneInputProps) {
-  const id = `referidos-${name}`;
-  return (
-    <div className="flex flex-col gap-6">
-      <label htmlFor={id} className="font-poppins text-12 font-semibold leading-[normal] text-white/70">{label}</label>
-      <div className="flex h-50 min-w-0 w-full">
-        <div className="flex shrink-0 items-center gap-4 border border-r-0 border-white/40 bg-transparent px-10" style={borderColor(error)}>
-          <Image
-            unoptimized
-            src="/images/referidos/icon-flag.svg"
-            alt="Perú"
-            width={20}
-            height={15}
-            className="pointer-events-none h-15 w-20"
-          />
-          <span className="sr-only">+51</span>
-          <Image
-            unoptimized
-            src="/images/referidos/icon-dropdown.svg"
-            alt=""
-            width={24}
-            height={24}
-            className="h-18 w-18"
-          />
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col justify-center border border-white/40 px-10" style={borderColor(error)}>
-          <input
-            id={id}
-            type="tel"
-            inputMode="numeric"
-            maxLength={11}
-            autoComplete={name === "tu-telefono" ? "tel-national" : "off"}
-            aria-invalid={error ? "true" : "false"}
-            aria-describedby={`${id}-error`}
-            className={inputClass}
-            {...register(name, rules)}
-          />
-        </div>
-      </div>
-      <FieldError id={`${id}-error`} error={error} className="text-red-300" />
-    </div>
-  );
-}
+const subtitleClass = "m-0 font-poppins text-16 font-bold leading-21 text-[#555] md:text-17 md:leading-22";
+const rowClass = "grid grid-cols-1 gap-19 md:grid-cols-2 md:gap-20";
+const legalLinkClass = "form-legal-link text-inherit! [font-size:inherit]! [font-weight:inherit]!";
 
 export function SeParte({ title, form_id }: SeParteProps) {
-  const titleParts = title?.trim().match(/^([\s\S]*?)\s+(plan\s+de\s+referidos)\s*$/i);
   const {
     register,
     handleSubmit,
@@ -198,197 +140,104 @@ export function SeParte({ title, form_id }: SeParteProps) {
     if (ok) reset();
   };
 
-
   return (
-    <section data-layout="se_parte" className="w-full bg-slate px-16 py-52 md:px-24 md:py-90">
-      <div className="mx-auto max-w-1025">
-        {title && (
-          <h2 className="m-0 text-center font-medium not-italic leading-[normal] text-white">
-            {titleParts ? (
-              <>
-                <span className="block font-gotham text-24 md:text-40">
-                  {titleParts[1]}
-                </span>
-                <span className="mt-5 block font-gotham-black text-36 md:text-60">
-                  {titleParts[2]}
-                </span>
-              </>
-            ) : (
-              <span className="whitespace-pre-line font-gotham-black text-36 md:text-60">{title}</span>
+    <section data-layout="se_parte" className="w-full bg-[#f9f9f9]">
+      <div className="mx-auto flex w-full max-w-1440 flex-col gap-34 px-15 pb-75 pt-113 md:flex-row md:gap-48 md:px-80 md:py-120">
+        <div className="flex items-start justify-between gap-19 md:w-401 md:shrink-0 md:flex-col md:justify-start md:gap-50">
+          <div className="flex flex-col gap-19 md:gap-20">
+            <span className="font-poppins text-12 font-light uppercase leading-17 text-[#555] md:text-13 md:leading-18">
+              Formulario
+            </span>
+            {title && (
+              <h2 className="m-0 max-w-255 whitespace-pre-line font-libre-bodoni text-36 font-bold leading-40 text-[#0b0b0b] md:max-w-none md:text-50 md:leading-58">
+                {title}
+              </h2>
             )}
-          </h2>
-        )}
+          </div>
+          <Image
+            unoptimized
+            src="/images/referidos/llaves.webp"
+            alt=""
+            width={300}
+            height={300}
+            className="mr-7 h-103 w-103 shrink-0 mix-blend-multiply brightness-105 md:mr-0 md:h-300 md:w-300"
+          />
+        </div>
 
         <form
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          className="mt-24 flex flex-col gap-16 md:mt-36 md:gap-36"
+          className="flex min-w-0 flex-1 flex-col gap-30 border-0 border-solid border-[#aeaeae] md:gap-32 md:border-l md:pl-48"
         >
-          {/* Tus datos */}
-          <div className="flex flex-col gap-16">
-            <p className="m-0 text-center font-gotham text-24 font-medium italic text-white" style={{ lineHeight: 1.3 }}>
-              Ingresa tus datos:
-            </p>
-
-            <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-30 [&>div]:min-w-0">
-              <TextField name="tu-nombre" label="Nombres*" autoComplete="given-name" rules={nameRules} register={register} error={errors["tu-nombre"]} />
-              <TextField name="tu-apellido" label="Apellido*" autoComplete="family-name" rules={nameRules} register={register} error={errors["tu-apellido"]} />
-              <TextField name="tu-email" label="Correo electrónico*" type="email" autoComplete="email" rules={emailRules} register={register} error={errors["tu-email"]} className="md:col-span-2" />
-              <PhoneInput name="tu-telefono" label="Celular*" rules={phoneRules} register={register} error={errors["tu-telefono"]} />
-              <TextField name="tu-dni" label="DNI*" inputMode="numeric" maxLength={8} rules={dniRules} register={register} error={errors["tu-dni"]} />
-            </div>
+          <p className={subtitleClass}>Ingresa tus datos:</p>
+          <div className={rowClass}>
+            <LineInput name="tu-nombre" label="Nombre" placeholder="Armando" autoComplete="given-name" rules={nameRules} register={register} errors={errors} />
+            <LineInput name="tu-apellido" label="Apellido" placeholder="Paredes" autoComplete="family-name" rules={nameRules} register={register} errors={errors} />
+          </div>
+          <LineInput name="tu-email" label="Correo electrónico" placeholder="armando@gmail.com" type="email" autoComplete="email" rules={emailRules} register={register} errors={errors} />
+          <div className={rowClass}>
+            <LineInput name="tu-dni" label="DNI" placeholder="01234567" inputMode="numeric" maxLength={8} autoComplete="off" rules={dniRules} register={register} errors={errors} />
+            <LineInput name="tu-telefono" label="Celular" placeholder="+51 999 999 999" type="tel" maxLength={15} autoComplete="tel-national" rules={phoneRules} register={register} errors={errors} />
           </div>
 
-          {/* Datos del referido */}
-          <div className="flex flex-col gap-16 mt-24 md:mt-0">
-            <p className="m-0 text-center font-gotham text-24 font-medium not-italic text-white" style={{ lineHeight: 1.3 }}>
-              Ingresa los datos de tu referido:
-            </p>
-
-            <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-30 [&>div]:min-w-0">
-              <TextField name="referido-nombre" label="Nombres*" autoComplete="off" rules={nameRules} register={register} error={errors["referido-nombre"]} />
-              <TextField name="referido-apellido" label="Apellido*" autoComplete="off" rules={nameRules} register={register} error={errors["referido-apellido"]} />
-              <TextField
-                name="referido-email"
-                label="Correo electrónico*"
-                type="email"
-                autoComplete="off"
-                rules={{
-                  ...emailRules,
-                  validate: (value, values) =>
-                    String(value).trim().toLowerCase() !== values["tu-email"].trim().toLowerCase() ||
-                    "El correo de tu referido debe ser distinto al tuyo.",
-                }}
-                register={register}
-                error={errors["referido-email"]}
-              />
-              <PhoneInput
-                name="referido-telefono"
-                label="Celular*"
-                rules={{
-                  ...phoneRules,
-                  validate: (value, values) =>
-                    value !== values["tu-telefono"] || "El celular de tu referido debe ser distinto al tuyo.",
-                }}
-                register={register}
-                error={errors["referido-telefono"]}
-              />
-            </div>
+          <p className={subtitleClass}>Ingresa los datos de tu referido:</p>
+          <div className={rowClass}>
+            <LineInput name="referido-nombre" label="Nombre" placeholder="Armando" autoComplete="off" rules={nameRules} register={register} errors={errors} />
+            <LineInput name="referido-apellido" label="Apellido" placeholder="Paredes" autoComplete="off" rules={nameRules} register={register} errors={errors} />
+          </div>
+          <div className={rowClass}>
+            <LineInput
+              name="referido-email"
+              label="Correo electrónico"
+              placeholder="armando@gmail.com"
+              type="email"
+              autoComplete="off"
+              rules={{
+                ...emailRules,
+                validate: (value, values) =>
+                  String(value).trim().toLowerCase() !== values["tu-email"].trim().toLowerCase() ||
+                  "El correo de tu referido debe ser distinto al tuyo.",
+              }}
+              register={register}
+              errors={errors}
+            />
+            <LineInput
+              name="referido-telefono"
+              label="Celular"
+              placeholder="+51 999 999 999"
+              type="tel"
+              maxLength={15}
+              autoComplete="off"
+              rules={{
+                ...phoneRules,
+                validate: (value, values) =>
+                  value !== values["tu-telefono"] || "El celular de tu referido debe ser distinto al tuyo.",
+              }}
+              register={register}
+              errors={errors}
+            />
           </div>
 
-          {/* Checkboxes */}
-          <div className="flex flex-col gap-12">
-            <Controller
-              name="aceptoTerminos"
-              control={control}
-              defaultValue={false}
-              rules={{ required: TERMS_MESSAGE }}
-              render={({ field: { value, onChange, ref, name } }) => (
-                <div className="flex items-start gap-8">
-                  <div className="relative mt-1 h-18 w-30 shrink-0">
-                    <input
-                      id={`referidos-${name}`}
-                      aria-labelledby={`referidos-${name}-texto`}
-                      aria-describedby={`referidos-${name}-error`}
-                      ref={ref}
-                      name={name}
-                      type="checkbox"
-                      checked={Boolean(value)}
-                      onChange={(e) => onChange(e.target.checked)}
-                      className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
-                    />
-                    <label htmlFor={`referidos-${name}`} className={`flex h-full w-full cursor-pointer items-center overflow-hidden rounded-full px-3 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white ${value ? "justify-end bg-peach" : "justify-start bg-white/40"}`}>
-                      <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-white" />
-                    </label>
-                  </div>
-                  <span id={`referidos-${name}-texto`} className="font-poppins text-14 text-white">
-                    He leído y acepto las{" "}
-                    <a
-                      href="/politica-de-privacidad"
-                      className="form-legal-link !text-white"
-                    >
-                      Políticas de Privacidad
-                    </a>
-                    .
-                  </span>
-                </div>
-              )}
-            />
-
-            <FieldError id="referidos-aceptoTerminos-error" error={errors.aceptoTerminos} className="-mt-6 text-red-300" />
-
-            <Controller
-              name="autorizoMarketing"
-              control={control}
-              defaultValue={false}
-              render={({ field: { value, onChange, ref, name } }) => (
-                <div className="flex items-start gap-8">
-                  <div className="relative mt-1 h-18 w-30 shrink-0">
-                    <input
-                      id={`referidos-${name}`}
-                      aria-labelledby={`referidos-${name}-texto`}
-                      aria-describedby={`referidos-${name}-error`}
-                      ref={ref}
-                      name={name}
-                      type="checkbox"
-                      checked={Boolean(value)}
-                      onChange={(e) => onChange(e.target.checked)}
-                      className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
-                    />
-                    <label htmlFor={`referidos-${name}`} className={`flex h-full w-full cursor-pointer items-center overflow-hidden rounded-full px-3 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white ${value ? "justify-end bg-peach" : "justify-start bg-white/40"}`}>
-                      <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-white" />
-                    </label>
-                  </div>
-                  <span id={`referidos-${name}-texto`} className="font-poppins text-14 text-white">
-                    Autorizo a Armando Paredes para que realice las actividades de
-                    prospección comercial y marketing descritas en las{" "}
-                    <a
-                      href="/politica-de-privacidad"
-                      className="form-legal-link !text-white"
-                    >
-                      Políticas de Privacidad
-                    </a>
-                    .
-                  </span>
-                </div>
-              )}
-            />
-
-            <Controller
-              name="autorizoReferido"
-              control={control}
-              defaultValue={false}
-              rules={{ required: "Debes confirmar que tienes autorización para compartir los datos de tu referido." }}
-              render={({ field: { value, onChange, ref, name } }) => (
-                <div className="flex items-start gap-8">
-                  <div className="relative mt-1 h-18 w-30 shrink-0">
-                    <input
-                      id={`referidos-${name}`}
-                      aria-labelledby={`referidos-${name}-texto`}
-                      aria-describedby={`referidos-${name}-error`}
-                      ref={ref}
-                      name={name}
-                      type="checkbox"
-                      checked={Boolean(value)}
-                      onChange={(e) => onChange(e.target.checked)}
-                      className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0"
-                    />
-                    <label htmlFor={`referidos-${name}`} className={`flex h-full w-full cursor-pointer items-center overflow-hidden rounded-full px-3 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white ${value ? "justify-end bg-peach" : "justify-start bg-white/40"}`}>
-                      <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-white" />
-                    </label>
-                  </div>
-                  <span id={`referidos-${name}-texto`} className="font-poppins text-14 text-white">
-                    He recibido la autorización de mi referido para compartir sus datos
-                    personales.
-                  </span>
-                </div>
-              )}
-            />
-            <FieldError id="referidos-autorizoReferido-error" error={errors.autorizoReferido} className="-mt-6 text-red-300" />
-          </div>
+          <Consent name="aceptoTerminos" required control={control} idPrefix="referidos" layout="line">
+            He leído y acepto las <a href="/politica-de-privacidad" className={legalLinkClass}>Políticas de Privacidad</a>
+          </Consent>
+          <Consent name="autorizoMarketing" control={control} idPrefix="referidos" layout="line">
+            Autorizo a Armando Paredes para que realice las actividades de prospección comercial y marketing descritas en
+            las <a href="/politica-de-privacidad" className={legalLinkClass}>Políticas de Privacidad</a>.
+          </Consent>
+          <Consent
+            name="autorizoReferido"
+            required
+            requiredMessage="Debes confirmar que tienes autorización para compartir los datos de tu referido."
+            control={control}
+            idPrefix="referidos"
+            layout="line"
+          >
+            He recibido la autorización de mi referido para compartir sus datos personales.
+          </Consent>
 
           {Object.keys(errors).length > 0 && (
-            <p className="text-center font-poppins text-14 text-red-300" role="alert">
+            <p className="m-0 font-poppins text-14 text-red-700" role="alert">
               Revisa los campos y las autorizaciones obligatorias indicados arriba.
             </p>
           )}
@@ -396,17 +245,15 @@ export function SeParte({ title, form_id }: SeParteProps) {
           <button
             type="submit"
             disabled={isPending || !isClient}
-            className="mx-auto inline-flex h-50 cursor-pointer w-full items-center justify-center bg-peach font-gotham text-18 font-bold uppercase text-white transition-opacity hover:opacity-90 disabled:opacity-50 md:mt-22"
+            className="flex h-45 w-full cursor-pointer items-center justify-center rounded-4 bg-[#0B0B0B] px-21 font-poppins text-16 font-light leading-21 text-white md:text-17 md:leading-22 transition-opacity hover:opacity-90 disabled:opacity-50 md:h-48 md:w-230"
           >
-            {isPending ? "Enviando..." : "ENVIAR"}
+            {isPending ? "Enviando..." : "Enviar"}
           </button>
 
           {status && (
             <div
               role={status.ok ? "status" : "alert"}
-              className={`text-center font-poppins text-14 ${
-                status.ok ? "text-green-300" : "text-red-300"
-              }`}
+              className={`font-poppins text-14 ${status.ok ? "text-green-700" : "text-red-700"}`}
             >
               <p>{status.message}</p>
               {status.invalidFields?.map(({ field, message }) => {
