@@ -18,92 +18,118 @@
                     "id": ""
                 },
                 "layouts": {
-                    "layout_6c13a01c0001": {
-                        "key": "layout_6c13a01c0001",
-                        "name": "banner",
-                        "label": "Banner",
-                        "display": "block",
-                        "sub_fields": [
-                            {
-                                "key": "field_6c13a001b000b",
-                                "label": "Fotos",
-                                "name": "fotos",
-                                "aria-label": "",
-                                "type": "gallery",
-                                "instructions": "Carga 4 fotos, de izquierda a derecha. Verticales, de al menos 660 x 970 px. Si se deja vacío se muestran las fotos por defecto.",
-                                "required": 0,
-                                "conditional_logic": 0,
-                                "wrapper": {
-                                    "width": "",
-                                    "class": "",
-                                    "id": ""
-                                },
-                                "return_format": "array",
-                                "library": "all",
-                                "min": "",
-                                "max": 4,
-                                "min_width": "",
-                                "min_height": "",
-                                "min_size": "",
-                                "max_width": "",
-                                "max_height": "",
-                                "max_size": "",
-                                "mime_types": "",
-                                "insert": "append",
-                                "preview_size": "medium"
-                            },
-                            {
-                                "key": "field_6c13a001b000c",
-                                "label": "Título",
-                                "name": "titulo",
-                                "aria-label": "",
-                                "type": "textarea",
-                                "instructions": "Cada salto de línea empieza una línea nueva. Si se deja vacío se muestra el texto por defecto.",
-                                "required": 0,
-                                "conditional_logic": 0,
-                                "wrapper": {
-                                    "width": "",
-                                    "class": "",
-                                    "id": ""
-                                },
-                                "default_value": "Cuéntanos qué buscas,\nel resto lo armamos juntos",
-                                "maxlength": "",
-                                "allow_in_bindings": 0,
-                                "rows": 2,
-                                "placeholder": "",
-                                "new_lines": ""
-                            },
-                            {
-                                "key": "field_6c13a001b000d",
-                                "label": "Texto",
-                                "name": "texto",
-                                "aria-label": "",
-                                "type": "text",
-                                "instructions": "Si se deja vacío se muestra el texto por defecto.",
-                                "required": 0,
-                                "conditional_logic": 0,
-                                "wrapper": {
-                                    "width": "",
-                                    "class": "",
-                                    "id": ""
-                                },
-                                "default_value": "Escríbenos, llámanos o pasa por una sala de ventas.",
-                                "maxlength": "",
-                                "allow_in_bindings": 0,
-                                "placeholder": "",
-                                "prepend": "",
-                                "append": ""
-                            }
-                        ],
-                        "min": "",
-                        "max": "1"
-                    },
                     "layout_6acff7fd3c26d": {
                         "key": "layout_6acff7fd3c26d",
                         "name": "formulario",
                         "label": "Formulario",
                         "display": "block",
                         "sub_fields": [
+                            {
+                                "key": "field_6c13a02d0001",
+                                "label": "Banner",
+                                "name": "",
+                                "aria-label": "",
+                                "type": "tab",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "placement": "top",
+                                "endpoint": 0,
+                                "selected": 0
+                            },
+                            {
+                                "key": "field_6c13a02d0002",
+                                "label": "Banner",
+                                "name": "banner",
+                                "aria-label": "",
+                                "type": "group",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "layout": "block",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_6c13a02d0003",
+                                        "label": "Fotos",
+                                        "name": "fotos",
+                                        "aria-label": "",
+                                        "type": "gallery",
+                                        "instructions": "Carga 4 fotos, de izquierda a derecha. Verticales, de al menos 660 x 970 px. Si se deja vacío se muestran las fotos por defecto.",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "return_format": "array",
+                                        "library": "all",
+                                        "min": "",
+                                        "max": 4,
+                                        "min_width": "",
+                                        "min_height": "",
+                                        "min_size": "",
+                                        "max_width": "",
+                                        "max_height": "",
+                                        "max_size": "",
+                                        "mime_types": "",
+                                        "insert": "append",
+                                        "preview_size": "medium"
+                                    },
+                                    {
+                                        "key": "field_6c13a02d0004",
+                                        "label": "Título",
+                                        "name": "titulo",
+                                        "aria-label": "",
+                                        "type": "textarea",
+                                        "instructions": "Cada salto de línea empieza una línea nueva. Si se deja vacío se muestra el texto por defecto.",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "Cuéntanos qué buscas,\nel resto lo armamos juntos",
+                                        "maxlength": "",
+                                        "allow_in_bindings": 0,
+                                        "rows": 2,
+                                        "placeholder": "",
+                                        "new_lines": ""
+                                    },
+                                    {
+                                        "key": "field_6c13a02d0005",
+                                        "label": "Texto",
+                                        "name": "texto",
+                                        "aria-label": "",
+                                        "type": "text",
+                                        "instructions": "Si se deja vacío se muestra el texto por defecto.",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "default_value": "Escríbenos, llámanos o pasa por una sala de ventas.",
+                                        "maxlength": "",
+                                        "allow_in_bindings": 0,
+                                        "placeholder": "",
+                                        "prepend": "",
+                                        "append": ""
+                                    }
+                                ]
+                            },
                             {
                                 "key": "field_6c13a001b0009",
                                 "label": "General",

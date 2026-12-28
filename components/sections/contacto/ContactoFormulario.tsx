@@ -22,7 +22,7 @@ function isTabId(value: string | null): value is TabId {
   return TABS.some((tab) => tab.id === value);
 }
 
-type ContactoFormularioProps = Omit<ContactoFormularioSection, "acf_fc_layout"> & {
+type ContactoFormularioProps = Omit<ContactoFormularioSection, "acf_fc_layout" | "banner"> & {
   /** Campos del formulario de leads (ids de CF7, opciones de los selects) que no viven en el layout. */
   formulario: Omit<ContactoPageFields, "secciones">;
   proyectos: Project[];
