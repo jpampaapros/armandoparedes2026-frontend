@@ -24,15 +24,18 @@ function formatLegalText(html: string) {
   });
 }
 
-function BenefitCard({ card }: { card: ReferidosCard }) {
+/** `large`: en el diseño la cifra de la segunda tarjeta es un poco mayor. */
+function BenefitCard({ card, large }: { card: ReferidosCard; large: boolean }) {
   return (
-    <div className="flex items-end justify-between gap-12 border-0 border-b border-solid border-[#0b0b0b] pb-9 text-[#0b0b0b] md:w-305 md:pb-10">
+    <div className="flex items-end justify-between gap-12 border-0 border-b border-solid border-[#0b0b0b] pb-8 text-[#0b0b0b] md:w-305 md:pb-10">
       <div className="flex flex-col gap-2 font-poppins text-14 leading-19 md:text-15 md:leading-20">
         {card.label && <span className="font-bold">{card.label}</span>}
         {card.subtitle && <span className="font-light opacity-70">{card.subtitle}</span>}
       </div>
       {card.amount && (
-        <span className="whitespace-nowrap font-poppins text-34 font-bold leading-39 opacity-80 md:text-36 md:leading-42">
+        <span
+          className={`whitespace-nowrap font-poppins font-bold leading-39 opacity-80 md:leading-42 ${large ? "text-36 md:text-39" : "text-32 md:text-34"}`}
+        >
           {card.amount}
         </span>
       )}
@@ -100,7 +103,7 @@ export function BannerReferidos({
         {cards && cards.length > 0 && (
           <div className="mt-35 flex w-283 flex-col gap-22 text-left md:mt-70 md:w-auto md:flex-row md:gap-24">
             {cards.map((card, index) => (
-              <BenefitCard key={index} card={card} />
+              <BenefitCard key={index} card={card} large={index === 1} />
             ))}
           </div>
         )}
