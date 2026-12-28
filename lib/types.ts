@@ -451,7 +451,64 @@ export type BlogPostSection =
   | { acf_fc_layout: "imagen"; imagen?: ACFImage }
   | { acf_fc_layout: "galeria"; imagenes?: ACFList<{ imagen?: ACFImage }> }
   | { acf_fc_layout: "donde"; titulo?: string; direccion?: string }
-  | { acf_fc_layout: "cita"; contenido?: string };
+  | { acf_fc_layout: "cita"; contenido?: string }
+  | {
+      acf_fc_layout: "mas_proyectos";
+      titulo?: string;
+      texto?: string;
+      adorno?: string | ACFImage | false | null;
+      color_titulo?: string;
+    };
+
+export type BlogPlantillaTipo = "sin_plantilla" | "plantilla_1" | "plantilla_2";
+
+/** Fila del repetidor `frentes_s4` (plantilla 1: imagen; plantilla 2: número + texto). */
+export type BlogPostFrenteS4 = {
+  imagen?: ACFImage | false;
+  numero?: string;
+  /** Nombre en REST del WYSIWYG del repetidor (ACF). */
+  texto?: string;
+  /** Alias usado en código / exports antiguos. */
+  contenido?: string;
+};
+
+/**
+ * ACF del grupo «Post type: Blog» (tabs Sección 1–5 + tipo de plantilla).
+ * Las imágenes vacías llegan como `false` desde la REST API.
+ */
+export type BlogPostAcf = {
+  tipo_de_plantilla?: BlogPlantillaTipo;
+  /** Flexible content legacy; puede no usarse si el editor rellena s1–s5. */
+  sections?: ACFList<BlogPostSection>;
+
+  imagen_principal_s1?: ACFImage | false;
+  imagen_secundaria_s1?: ACFImage | false;
+  texto_s1?: string;
+
+  imagen_principal_s2?: ACFImage | false;
+  texto_s2?: string;
+  texto_derecha_s2?: string;
+
+  imagen_principal_s3?: ACFImage | false;
+  imagen_secundaria_s3?: ACFImage | false;
+  texto_s3?: string;
+
+  imagen_principal_s4?: ACFImage | false;
+  imagen_secundaria_s4?: ACFImage | false;
+  texto_s4?: string;
+  frentes_s4?: ACFList<BlogPostFrenteS4>;
+
+  imagen_principal_s5?: ACFImage | false;
+  texto_s5?: string;
+  /** Campo ACF «Pregunta» (texto, pestaña Sección 5). */
+  pregunta_s5?: string;
+};
+
+/** Pestaña Sección 5 — `imagen_principal_s5`, `texto_s5`, `pregunta_s5`. */
+export type BlogPostAcfSeccion5 = Pick<
+  BlogPostAcf,
+  "imagen_principal_s5" | "texto_s5" | "pregunta_s5"
+>;
 
 export type BlogPost = {
   id: number;
@@ -461,9 +518,7 @@ export type BlogPost = {
   excerpt: { rendered: string };
   date: string;
   featured_media: number;
-  acf: {
-    sections?: ACFList<BlogPostSection>;
-  };
+  acf: BlogPostAcf;
   _embedded?: {
     "wp:featuredmedia"?: WPMedia[];
     "wp:term"?: WPTerm[][];
