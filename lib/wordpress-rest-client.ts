@@ -80,7 +80,13 @@ export function createWordPressRestClient(options: {
         const response = await collection<BlogPost[]>(
           `/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&acf_format=standard&_embed=1`,
         );
-        return response.data[0] ?? null;
+        const post = response.data[0];
+        if (!post) return null;
+        // WP/ACF devuelve `acf: []` cuando el grupo no tiene "Show in REST API".
+        if (Array.isArray(post.acf)) {
+          return { ...post, acf: {} };
+        }
+        return post;
       } catch {
         return null;
       }
