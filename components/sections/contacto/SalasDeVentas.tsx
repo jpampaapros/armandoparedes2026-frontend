@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import type { ACFImage, ACFLink, ContactoSalaCard } from "@/lib/types";
+import { ImagenAcf } from "@/components/ImagenAcf";
+import type { ACFLink, ContactoSalaCard } from "@/lib/types";
 
 type SalasDeVentasProps = {
   titulo?: string;
@@ -36,7 +36,7 @@ function SalaCard({ titulo, telefono, direccion, horario, google_maps, waze, ima
   return (
     <article className="flex min-w-0 flex-col gap-20">
       <div className="relative h-317 w-full md:h-530">
-        {imagen && <SalaImagen imagen={imagen} alt={imagen.alt || titulo || ""} />}
+        {imagen && <ImagenAcf imagen={imagen} alt={imagen.alt || titulo || ""} sizes="(min-width: 768px) 45vw, 100vw" />}
       </div>
       <div className="flex flex-col gap-8 border-0 border-t border-solid border-[#868686] pt-8 text-[#383838]">
         {titulo && <h3 className="m-0 font-poppins text-17 font-bold leading-22 md:text-24 md:leading-29">{titulo}</h3>}
@@ -56,26 +56,6 @@ function SalaCard({ titulo, telefono, direccion, horario, google_maps, waze, ima
         )}
       </div>
     </article>
-  );
-}
-
-function SalaImagen({ imagen, alt }: { imagen: ACFImage; alt: string }) {
-  // Recorte de WP antes que el original: el optimizador de Next corta la descarga externa a
-  // los 7s y los originales de varios MB terminan en 500 (mismo criterio que ProjectCard).
-  const src = [imagen.sizes?.large, imagen.sizes?.medium_large, imagen.url].find((s): s is string => typeof s === "string" && s !== "");
-  // Si aun así el optimizador falla, el navegador la descarga directo, sin ese límite.
-  const [directo, setDirecto] = useState(false);
-  if (!src) return null;
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      sizes="(min-width: 768px) 45vw, 100vw"
-      unoptimized={directo}
-      onError={() => setDirecto(true)}
-      className="object-cover"
-    />
   );
 }
 

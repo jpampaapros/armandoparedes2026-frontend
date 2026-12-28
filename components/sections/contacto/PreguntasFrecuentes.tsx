@@ -6,18 +6,17 @@ import { BotonOpcion } from "@/components/sections/contacto/BotonOpcion";
 import type { ContactoFaqGrupo } from "@/lib/types";
 import { toArray } from "@/lib/utils";
 
-const ETIQUETA = "Preguntas frecuentes";
-
-export function PreguntasFrecuentes({ titulo, grupos }: { titulo?: string; grupos: ContactoFaqGrupo[] }) {
+export function PreguntasFrecuentes({ etiqueta, titulo, grupos }: { etiqueta?: string; titulo?: string; grupos: ContactoFaqGrupo[] }) {
   const [activo, setActivo] = useState(0);
   const grupo = grupos[Math.min(activo, grupos.length - 1)];
-  // La etiqueta ya dice "Preguntas frecuentes": si WordPress trae ese mismo título no se repite.
+  const etiquetaVisible = etiqueta?.trim() || "Preguntas frecuentes";
+  // Si WordPress trae el mismo texto en la etiqueta y en el título, no se repite.
   const tituloPropio = titulo?.trim();
-  const heading = tituloPropio && tituloPropio.toLowerCase() !== ETIQUETA.toLowerCase() ? tituloPropio : "¿Tienes alguna duda?";
+  const heading = tituloPropio && tituloPropio.toLowerCase() !== etiquetaVisible.toLowerCase() ? tituloPropio : "¿Tienes alguna duda?";
 
   return (
     <section aria-labelledby="postventa-faq">
-      <p className="m-0 font-poppins text-13 font-light uppercase leading-18 text-[#643c2b]">{ETIQUETA}</p>
+      <p className="m-0 font-poppins text-13 font-light uppercase leading-18 text-[#643c2b]">{etiquetaVisible}</p>
       {/* El margen de scroll deja libre la cabecera de pestañas, que queda fija en desktop. */}
       <h2 id="postventa-faq" className="m-0 mt-12 scroll-mt-100 font-libre-bodoni text-26 font-normal leading-29 md:text-36 md:leading-40 text-[#0b0b0b] md:scroll-mt-220">
         {heading}

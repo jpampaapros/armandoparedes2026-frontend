@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { FloatingButtons } from "@/components/FloatingButtons";
-import { BannerContacto } from "@/components/sections/contacto/BannerContacto";
 import { ContactoSectionMapper } from "@/components/sections/ContactoSectionMapper";
 import { createWordPressRestClient } from "@/lib/wordpress-rest-client";
 import type { ContactoPageFields, ContactoPageSection, Delivered, Project } from "@/lib/types";
@@ -42,12 +41,15 @@ export default async function ContactoPage() {
   // para no perder `secciones`. ACF devuelve `[]` (no un objeto) cuando no hay campos.
   const acf = Array.isArray(page?.acf) ? {} : page?.acf;
   const { secciones, ...formulario }: ContactoPageFields = { ...acf, ...page?.acf_full, secciones: page?.acf_full?.secciones ?? acf?.secciones };
-  // Sin secciones cargadas en ACF se muestra el bloque de formulario con sus textos por defecto.
+  // Lo que aún no esté cargado en ACF se muestra con sus textos y fotos por defecto.
   const sections = toArray(secciones);
-  const contenido: ContactoPageSection[] = sections.length ? sections : [{ acf_fc_layout: "formulario" }];
+  const contenido: ContactoPageSection[] = [
+    ...(sections.some((s) => s.acf_fc_layout === "banner") ? [] : [{ acf_fc_layout: "banner" } as const]),
+    ...sections,
+    ...(sections.some((s) => s.acf_fc_layout === "formulario") ? [] : [{ acf_fc_layout: "formulario" } as const]),
+  ];
   return (
     <main className="w-full max-w-none p-0">
-      <BannerContacto />
       <ContactoSectionMapper sections={contenido} formulario={formulario} proyectos={projects} entregados={delivered} />
       <FloatingButtons whatsapp={WHATSAPP_GENERAL} compact />
     </main>
