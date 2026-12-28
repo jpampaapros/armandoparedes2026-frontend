@@ -11,7 +11,7 @@ import type { BlogPostAcf } from "@/lib/types";
 const TEXT_S1_CLASS = `${BLOG_PLANTILLA1_TEXT_CLASS} text-17 leading-22 md:max-w-[416px]`;
 /** Cuerpo 15/20 en S2–S4 (mobile y desktop en P1). */
 const TEXT_S15_CLASS =
-  "min-w-0 max-w-full font-poppins text-15 font-light leading-20 text-[#868686] [&_p]:m-0 [&_p+p]:mt-16 [&_strong]:font-bold [&_em]:italic [&_a]:font-light [&_a]:text-[#868686] [&_a]:underline";
+  "min-w-0 max-w-full font-poppins text-15 font-light leading-20 text-[#868686] [&_p]:m-0 [&_p+p]:mt-16 [&_strong]:font-bold [&_em]:italic [&_a]:font-light [&_a]:text-[#868686] [&_a]:underline [&_h2]:font-libre-bodoni [&_h2]:text-36 [&_h2]:text-[#383838] [&_h2]:leading-40";
 const TEXT_S2_COLUMN_CLASS = `${TEXT_S15_CLASS} md:max-w-[409px]`;
 const TEXT_S4_CLASS = `${TEXT_S15_CLASS} md:max-w-[416px] [&_p]:text-[#868686] [&_p:last-child]:font-medium [&_p:last-child]:text-24 [&_p:last-child]:leading-29 [&_p:last-child]:text-[#383838] [&_p:last-child_a]:font-medium [&_p:last-child_a]:text-[#383838] [&_p:last-child_a]:underline`;
 
