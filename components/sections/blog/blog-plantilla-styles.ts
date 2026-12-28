@@ -7,7 +7,7 @@ export const BLOG_PLANTILLA1_CITA_CLASS =
 export const BLOG_PLANTILLA1_DIVIDER_CLASS = "h-0 w-full border-0 border-t border-[#c1c1c1]";
 
 export const BLOG_PLANTILLA1_PREGUNTA_CLASS =
-  "m-0 font-libre-bodoni text-36 font-normal leading-40 text-[#383838]";
+  "m-0 font-libre-bodoni text-36 font-normal leading-40 text-[#383838] ";
 
 export const BLOG_PLANTILLA1_CTA_TEXT_CLASS =
   "min-w-0 max-w-full font-poppins text-24 font-medium leading-29 text-[#383838] [&_p]:m-0 [&_p+p]:mt-16 [&_a]:font-medium [&_a]:text-[#383838] [&_a]:underline";
