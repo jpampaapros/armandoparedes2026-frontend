@@ -7,7 +7,9 @@ import Autoplay from "embla-carousel-autoplay";
 import { EmblaSlider } from "@/components/EmblaSlider";
 import { SmartLink } from "@/components/SmartLink";
 import { useBreakpoint } from "@/hooks/use-breakpoint";
+import { decodeHtmlEntities } from "@/lib/blog-utils";
 import type { ACFLink } from "@/lib/types";
+import { stripHtml } from "@/lib/utils";
 
 export type WPPost = {
   id: number;
@@ -59,10 +61,6 @@ function formatChipDate(dateString: string) {
   return `${day}.${month}.${year}`;
 }
 
-function stripHtml(html: string) {
-  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-}
-
 function blogChipColor(category?: string) {
   const name = category?.toLowerCase() ?? "";
   if (name.includes("recomienda") || name.includes("ap ")) return "bg-[#57bee0]";
@@ -75,7 +73,7 @@ function HomeBlogCard({ post }: { post: WPPost }) {
     ?.flat()
     .find((t) => t.taxonomy === "category")?.name;
   const author = post._embedded?.author?.[0]?.name;
-  const excerpt = stripHtml(post.excerpt.rendered);
+  const excerpt = decodeHtmlEntities(stripHtml(post.excerpt.rendered));
   const chipDate = formatChipDate(post.date);
   const chipLabel = category
     ? `${category.toUpperCase()}${chipDate ? ` | ${chipDate}` : ""}`
@@ -84,7 +82,7 @@ function HomeBlogCard({ post }: { post: WPPost }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex h-520 w-full min-w-0 flex-col bg-white p-14 md:w-880 md:flex-row md:gap-24"
+      className="group box-border flex h-520 w-full min-w-0 flex-col overflow-hidden bg-white p-14 md:flex-row md:gap-24"
     >
       <div className="relative h-220 w-full shrink-0 overflow-hidden md:h-full md:min-h-0 md:flex-1">
         {image?.source_url && (
@@ -98,10 +96,10 @@ function HomeBlogCard({ post }: { post: WPPost }) {
         )}
       </div>
 
-      <div className="flex w-full min-w-0 flex-col gap-14 pb-10 pt-14 md:w-360 md:shrink-0 md:pt-0">
-        <div className="flex flex-col gap-8">
+      <div className="mt-auto flex min-h-0 w-full min-w-0 flex-[0_1_43%] flex-col gap-14 overflow-hidden pb-10 pt-14 md:max-w-360 md:pt-0">
+        <div className="flex min-w-0 flex-col gap-8">
           <h3
-            className="m-0 font-libre-bodoni text-28 font-normal leading-40 text-[#0B0B0B] md:text-36"
+            className="m-0 min-w-0 break-words font-libre-bodoni text-28 font-normal leading-40 text-[#0B0B0B] md:text-36"
             dangerouslySetInnerHTML={{ __html: post.title.rendered }}
           />
           <span
@@ -120,12 +118,12 @@ function HomeBlogCard({ post }: { post: WPPost }) {
         )}
 
         {excerpt && (
-          <p className="m-0 line-clamp-8 font-poppins text-13 font-light leading-18 text-[#0B0B0B]">
+          <p className="m-0 min-w-0 overflow-hidden break-words line-clamp-5 font-poppins text-13 font-light leading-18 text-[#0B0B0B]">
             {excerpt}
           </p>
         )}
 
-        <span className="mt-auto inline-flex items-center gap-4 font-poppins text-13 font-light leading-18 text-[#0B0B0B]">
+        <span className=" inline-flex items-center gap-4 font-poppins text-13 font-light leading-18 text-[#0B0B0B]">
           Ver más
           <span aria-hidden>→</span>
         </span>
@@ -234,23 +232,25 @@ function HomeBlogSlider({ texto, titulo, boton, posts }: BlogSliderVariantProps)
           <hr className="m-0 h-px w-full border-0 bg-[#0B0B0B]/15" />
         </div>
 
-        <EmblaSlider
-          slides={posts}
-          slidesPerView={1}
-          slideClassName="basis-full! md:basis-880! shrink-0"
-          gap={12}
-          align="start"
-          loop={false}
-          showArrows={false}
-          draggable
-          renderSlide={(post, index) => (
-            <div
-              className={`h-full w-full ${index > 0 ? "md:box-content md:border-l md:border-[#0B0B0B]/20 md:pl-12" : ""}`}
-            >
-              <HomeBlogCard post={post} />
-            </div>
-          )}
-        />
+        <div className="md:w-[calc(50vw+50%)]">
+          <EmblaSlider
+            slides={posts}
+            slidesPerView={1}
+            slideClassName="basis-full! shrink-0 md:basis-880!"
+            gap={12}
+            align="start"
+            loop={false}
+            showArrows={false}
+            draggable
+            renderSlide={(post, index) => (
+              <div
+                className={`h-full w-full ${index > 0 ? "md:box-content md:border-l md:border-[#0B0B0B]/20 md:pl-12" : ""}`}
+              >
+                <HomeBlogCard post={post} />
+              </div>
+            )}
+          />
+        </div>
       </div>
     </section>
   );
