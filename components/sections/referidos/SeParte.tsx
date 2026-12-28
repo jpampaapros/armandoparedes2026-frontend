@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useForm, type FieldErrors, type RegisterOptions, type UseFormRegister } from "react-hook-form";
-import { Consent, HomeLineField, homeLineControlClass } from "@/components/forms/ContactoForm";
+import { Consent, HomeLineField } from "@/components/forms/ContactoForm";
 import { useCf7Submit, type Cf7FormValues } from "@/hooks/useCf7Submit";
 import { useIsClient } from "@/hooks/useIsClient";
 import { REQUIRED_MESSAGE } from "@/lib/form-validation";
@@ -41,10 +41,10 @@ const emailRules: Rules = {
   required,
   pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, message: "Ingresa un correo electrónico válido." },
 };
-/** Celular peruano: 9 dígitos que empiezan con 9. Se guarda sin espacios ni guiones. */
+/** Celular peruano: 9 dígitos que empiezan con 9. Se guarda sin espacios, guiones ni el prefijo +51. */
 const phoneRules: Rules = {
   required,
-  setValueAs: (value: unknown) => (typeof value === "string" ? value.replace(/[\s-]/g, "") : value),
+  setValueAs: (value: unknown) => (typeof value === "string" ? value.replace(/[\s-]/g, "").replace(/^\+?51(?=9\d{8}$)/, "") : value),
   pattern: { value: /^9\d{8}$/, message: "Ingresa un celular de 9 dígitos que empiece con 9." },
 };
 const dniRules: Rules = {
@@ -66,21 +66,27 @@ type LineInputProps = {
   errors: FieldErrors<ReferidosFormValues>;
 };
 
+const labelClass = "font-poppins text-12 font-light leading-17 text-[#555] md:text-13 md:leading-18";
+const controlClass =
+  "min-h-0 w-full border-0 bg-transparent p-0 font-poppins text-14 font-light leading-20 text-[#0B0B0B] outline-none placeholder:text-[#999] md:text-15";
+
 function LineInput({ name, label, type = "text", rules, register, errors, ...input }: LineInputProps) {
   const id = `referidos-${name}`;
   const error = errors[name];
   return (
-    <HomeLineField id={id} label={label} error={error}>
-      <input
-        id={id}
-        type={type}
-        aria-invalid={error ? "true" : "false"}
-        aria-describedby={`${id}-error`}
-        className={homeLineControlClass}
-        {...input}
-        {...register(name, rules)}
-      />
-    </HomeLineField>
+    <div className="min-h-56 md:min-h-60">
+      <HomeLineField id={id} label={label} error={error} labelClass={labelClass}>
+        <input
+          id={id}
+          type={type}
+          aria-invalid={error ? "true" : "false"}
+          aria-describedby={`${id}-error`}
+          className={controlClass}
+          {...input}
+          {...register(name, rules)}
+        />
+      </HomeLineField>
+    </div>
   );
 }
 
@@ -154,7 +160,7 @@ export function SeParte({ title, form_id }: SeParteProps) {
             alt=""
             width={300}
             height={300}
-            className="h-103 w-103 shrink-0 mix-blend-multiply brightness-105 md:h-300 md:w-300"
+            className="mr-7 h-103 w-103 shrink-0 mix-blend-multiply brightness-105 md:mr-0 md:h-300 md:w-300"
           />
         </div>
 
@@ -168,10 +174,10 @@ export function SeParte({ title, form_id }: SeParteProps) {
             <LineInput name="tu-nombre" label="Nombre" placeholder="Armando" autoComplete="given-name" rules={nameRules} register={register} errors={errors} />
             <LineInput name="tu-apellido" label="Apellido" placeholder="Paredes" autoComplete="family-name" rules={nameRules} register={register} errors={errors} />
           </div>
-          <LineInput name="tu-email" label="Correo electrónico" placeholder="armando@correo.com" type="email" autoComplete="email" rules={emailRules} register={register} errors={errors} />
+          <LineInput name="tu-email" label="Correo electrónico" placeholder="armando@gmail.com" type="email" autoComplete="email" rules={emailRules} register={register} errors={errors} />
           <div className={rowClass}>
             <LineInput name="tu-dni" label="DNI" placeholder="01234567" inputMode="numeric" maxLength={8} autoComplete="off" rules={dniRules} register={register} errors={errors} />
-            <LineInput name="tu-telefono" label="Celular" placeholder="999 999 999" type="tel" inputMode="numeric" maxLength={11} autoComplete="tel-national" rules={phoneRules} register={register} errors={errors} />
+            <LineInput name="tu-telefono" label="Celular" placeholder="+51 999 999 999" type="tel" maxLength={15} autoComplete="tel-national" rules={phoneRules} register={register} errors={errors} />
           </div>
 
           <p className={subtitleClass}>Ingresa los datos de tu referido:</p>
@@ -183,7 +189,7 @@ export function SeParte({ title, form_id }: SeParteProps) {
             <LineInput
               name="referido-email"
               label="Correo electrónico"
-              placeholder="armando@correo.com"
+              placeholder="armando@gmail.com"
               type="email"
               autoComplete="off"
               rules={{
@@ -198,10 +204,9 @@ export function SeParte({ title, form_id }: SeParteProps) {
             <LineInput
               name="referido-telefono"
               label="Celular"
-              placeholder="999 999 999"
+              placeholder="+51 999 999 999"
               type="tel"
-              inputMode="numeric"
-              maxLength={11}
+              maxLength={15}
               autoComplete="off"
               rules={{
                 ...phoneRules,
@@ -240,7 +245,7 @@ export function SeParte({ title, form_id }: SeParteProps) {
           <button
             type="submit"
             disabled={isPending || !isClient}
-            className="flex h-48 w-full cursor-pointer items-center justify-center rounded-4 bg-[#0B0B0B] px-21 font-poppins text-17 font-light leading-22 text-white transition-opacity hover:opacity-90 disabled:opacity-50 md:w-230"
+            className="flex h-45 w-full cursor-pointer items-center justify-center rounded-4 bg-[#0B0B0B] px-21 font-poppins text-16 font-light leading-21 text-white md:text-17 md:leading-22 transition-opacity hover:opacity-90 disabled:opacity-50 md:h-48 md:w-230"
           >
             {isPending ? "Enviando..." : "Enviar"}
           </button>

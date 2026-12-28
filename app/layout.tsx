@@ -9,7 +9,7 @@ import { homeIntroSkipScript } from "@/lib/home-intro";
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-google-poppins",
   display: "swap",
 });
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Corre antes del primer pintado: si la intro del home ya se ejecutó en esta pestaña hace menos de 5 minutos, el CSS la oculta sin parpadeo. */}
         <script dangerouslySetInnerHTML={{ __html: homeIntroSkipScript }} />
       </head>
-      <body className="font-sans pt-55">
+      <body className="font-sans pt-56 md:pt-55">
         <Header />
         {children}
         <Footer />

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { createWordPressRestClient } from "@/lib/wordpress-rest-client";
+import { FloatingButtons } from "@/components/FloatingButtons";
 import { ReferidosSectionMapper } from "@/components/sections/ReferidosSectionMapper";
 import type { ReferidosPageSection, WordPressPage } from "@/lib/types";
+import { WHATSAPP_GENERAL } from "@/lib/urls";
 import { toArray } from "@/lib/utils";
 
 type WordPressReferidosPage = WordPressPage<ReferidosPageSection, "acf">;
@@ -42,6 +44,7 @@ export default async function ReferidosPage() {
   return (
     <main className="w-full max-w-none p-0">
       <ReferidosSectionMapper sections={sections} />
+      <FloatingButtons whatsapp={WHATSAPP_GENERAL} compact />
     </main>
   );
 }

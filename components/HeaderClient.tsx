@@ -133,27 +133,27 @@ export function HeaderClient({ data }: { data: HeaderData }) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 h-80 md:h-55 bg-header-bg font-gotham text-header-text backdrop-blur-md transition-transform duration-500 ease-in-out motion-reduce:transition-none ${
+        className={`fixed inset-x-0 top-0 z-50 h-56 bg-[#0b0b0b] md:h-55 md:bg-header-bg font-gotham text-header-text backdrop-blur-md transition-transform duration-500 ease-in-out motion-reduce:transition-none ${
           isHeaderVisible ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        <div className="relative flex h-full items-center justify-between px-16 md:px-80">
+        <div className="relative flex h-full items-center justify-between px-23 md:px-80">
           <button
             type="button"
-            className="absolute right-16 top-1/2 flex h-20 w-29 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-inherit md:hidden"
+            className="absolute right-12 top-1/2 flex h-44 w-44 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-inherit md:hidden"
             onClick={openMenu}
             aria-label="Abrir menú"
           >
             <Image
               src="/images/menu-icon.svg"
               alt=""
-              className="h-auto w-full"
-              width={29}
-              height={20}
+              className="h-23 w-23"
+              width={24}
+              height={24}
             />
           </button>
 
-          <Link href="/" className="block w-180 md:w-230">
+          <Link href="/" className="block w-169 md:w-230">
             <HeaderImage image={data.logo} className="block h-auto w-full" priority />
           </Link>
 
