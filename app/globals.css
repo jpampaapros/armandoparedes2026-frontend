@@ -625,6 +625,14 @@ html[data-home-intro-seen] .intro-curtain {
   }
 }
 
+/* El diseño móvil de Contacto mide 440px de ancho (el resto del sitio, 414px). */
+@media (max-width: 767px) {
+  .contacto-escala {
+    --fx: calc(100vw / 440);
+    --calc-ratio: 100vw / 440;
+  }
+}
+
 /* Carrusel de fotos de Contacto: solo en móvil, lineal y sin fin. */
 @media (max-width: 767px) {
   .contacto-carrusel-pista {

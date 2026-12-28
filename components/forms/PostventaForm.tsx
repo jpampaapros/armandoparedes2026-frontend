@@ -53,7 +53,7 @@ export function PostventaForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-32">
       <div className="flex flex-col gap-6">
-        <h2 className="m-0 font-libre-bodoni text-26 font-normal leading-29 md:text-36 md:leading-40 text-[#0b0b0b]">{titulo}</h2>
+        <h2 className="m-0 font-libre-bodoni text-26 font-normal leading-28 md:text-36 md:leading-40 text-[#0b0b0b]">{titulo}</h2>
         {subtitulo && <p className="m-0 font-poppins text-15 font-light leading-20 text-[#555]">{subtitulo}</p>}
       </div>
 
@@ -70,7 +70,7 @@ export function PostventaForm({
         <textarea id={`${ID}-consulta`} placeholder="Escribe aquí" aria-invalid={errors.consulta ? "true" : "false"} aria-describedby={`${ID}-consulta-error`} className={`${homeLineControlClass} block h-89 resize-none`} {...register("consulta", requiredRules)} />
       </HomeLineField>
 
-      <Consent idPrefix={ID} name="terminos" required control={control} layout="line">
+      <Consent idPrefix={ID} name="terminos" required control={control} layout="contacto">
         He leído y acepto las <Link href="/politica-de-privacidad" className={lineaLegalLinkClass}>Políticas de Privacidad</Link>
       </Consent>
 

@@ -69,7 +69,7 @@ export function ContactoFormulario({
   }, [activo]);
 
   return (
-    <section data-layout="formulario" className="w-full bg-[#f9f9f9] px-16 pb-80 md:px-72 md:pb-120">
+    <section data-layout="formulario" className="contacto-escala w-full bg-[#f9f9f9] px-16 pb-80 pt-40 md:px-72 md:pb-120 md:pt-0">
       <div className="mx-auto w-full max-w-1296">
         {/* En desktop la cabecera queda fija al hacer scroll; el espacio superior deja lugar al header del sitio. */}
         <div className="flex flex-col items-center gap-16 border-0 border-b border-solid border-[#aeaeae] bg-[#f9f9f9] py-16 md:sticky md:top-0 md:z-10 md:items-start md:pt-74">
@@ -93,7 +93,7 @@ export function ContactoFormulario({
         </div>
 
         {/* Los paneles quedan montados para no perder lo escrito en el formulario al cambiar de pestaña. */}
-        <div id="panel-solicitar-informacion" className="mt-16 md:mt-36" role="tabpanel" aria-labelledby="tab-solicitar-informacion" hidden={activo !== "solicitar-informacion"}>
+        <div id="panel-solicitar-informacion" className="md:mt-36" role="tabpanel" aria-labelledby="tab-solicitar-informacion" hidden={activo !== "solicitar-informacion"}>
           <ContactoForm {...formulario} titulo={solicitar_informacion?.titulo || formulario.titulo} formulario_id={solicitar_informacion?.formulario_id || formulario.formulario_id || undefined} etiqueta={solicitar_informacion?.etiqueta} texto={solicitar_informacion?.texto} adorno={solicitar_informacion?.imagen || "/images/contacto/buzon.webp"} proyectos={proyectos} />
         </div>
         <div id="panel-salas-de-ventas" className="mt-40" role="tabpanel" aria-labelledby="tab-salas-de-ventas" hidden={activo !== "salas-de-ventas"}>
