@@ -14,19 +14,19 @@
 
 /* Mantiene los colores de Referidos al autocompletar datos del navegador. */
 [data-layout="se_parte"] input:autofill {
-  background-color: #748ca4;
-  color: #fff;
-  caret-color: #fff;
-  box-shadow: 0 0 0 1000px #748ca4 inset;
+  background-color: #f9f9f9;
+  color: #0b0b0b;
+  caret-color: #0b0b0b;
+  box-shadow: 0 0 0 1000px #f9f9f9 inset;
 }
 
 [data-layout="se_parte"] input:-webkit-autofill,
 [data-layout="se_parte"] input:-webkit-autofill:hover,
 [data-layout="se_parte"] input:-webkit-autofill:focus {
-  -webkit-text-fill-color: #fff;
-  caret-color: #fff;
-  -webkit-box-shadow: 0 0 0 1000px #748ca4 inset;
-  box-shadow: 0 0 0 1000px #748ca4 inset;
+  -webkit-text-fill-color: #0b0b0b;
+  caret-color: #0b0b0b;
+  -webkit-box-shadow: 0 0 0 1000px #f9f9f9 inset;
+  box-shadow: 0 0 0 1000px #f9f9f9 inset;
 }
 
 @media (hover: hover) {

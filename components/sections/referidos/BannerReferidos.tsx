@@ -10,13 +10,6 @@ type BannerReferidosProps = {
   legal_text?: string;
 };
 
-function formatPhrase(phrase: string) {
-  return phrase.replace(
-    /(?:<strong[^>]*>)?se recomiendan(?:<\/strong>)?/gi,
-    "<br><strong>se recomiendan</strong>",
-  );
-}
-
 function formatLegalText(html: string) {
   const termsUrl = "/terminos-y-condiciones";
   return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>|[^<]+/gi, (part) => {
@@ -31,43 +24,18 @@ function formatLegalText(html: string) {
   });
 }
 
-function BenefitCards({ cards }: { cards: ReferidosCard[] }) {
+function BenefitCard({ card }: { card: ReferidosCard }) {
   return (
-    <div className="flex flex-col gap-12 [container-type:inline-size] md:gap-16">
-      {cards.map((card, index) => (
-        <div
-          key={index}
-          className="grid min-h-[18.6cqw] grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-[2.25cqw] rounded-[3.25cqw] bg-white px-[4.2cqw] md:h-102 md:min-h-0 md:grid-cols-[calc(196*var(--fx))_calc(122*var(--fx))_calc(90*var(--fx))_minmax(0,1fr)] md:gap-0 md:rounded-22 md:px-32"
-        >
-          <span className="max-w-95 md:max-w-full font-poppins text-[5.18cqw] font-semibold leading-[1.2] text-near-black md:text-center md:text-22">
-            {card.label}
-          </span>
-          <svg
-            width="74"
-            height="15"
-            viewBox="0 0 74 15"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            className="hidden md:block md:h-15 md:w-74 md:justify-self-center"
-          >
-            <path
-              d="M73.7071 8.07039C74.0976 7.67986 74.0976 7.0467 73.7071 6.65617L67.3431 0.292213C66.9526 -0.0983109 66.3195 -0.0983109 65.9289 0.292213C65.5384 0.682738 65.5384 1.3159 65.9289 1.70643L71.5858 7.36328L65.9289 13.0201C65.5384 13.4107 65.5384 14.0438 65.9289 14.4343C66.3195 14.8249 66.9526 14.8249 67.3431 14.4343L73.7071 8.07039ZM0 7.36328V8.36328H73V7.36328V6.36328H0V7.36328Z"
-              fill="#1D1D1B"
-            />
-          </svg>
-          <span className="w-90 md:w-auto font-poppins text-[3.24cqw] uppercase leading-[1.4] tracking-[0.09em] text-near-black md:text-13 md:leading-[1.2]">
-            {card.subtitle?.trim().split(/^un\s+bono\b/i.test(card.subtitle.trim()) ? /\s+(?=hasta\b)/i : /\s+(?=de\s+hasta\b)/i).map((line, lineIndex) => (
-              <span key={lineIndex} className="block whitespace-nowrap">{line}</span>
-            ))}
-          </span>
-          {card.amount && (
-            <span className="w-120 md:w-auto text-center whitespace-nowrap font-gotham text-24 font-bold leading-none tracking-[-0.03em] text-peach md:ml-15 md:text-42 md:leading-[normal]">
-              {card.amount}
-            </span>
-          )}
-        </div>
-      ))}
+    <div className="flex items-end justify-between gap-12 border-0 border-b border-solid border-[#0b0b0b] pb-9 text-[#0b0b0b] md:w-305 md:pb-10">
+      <div className="flex flex-col gap-2 font-poppins text-14 leading-19 md:text-15 md:leading-20">
+        {card.label && <span className="font-bold">{card.label}</span>}
+        {card.subtitle && <span className="font-light opacity-70">{card.subtitle}</span>}
+      </div>
+      {card.amount && (
+        <span className="whitespace-nowrap font-poppins text-34 font-bold leading-39 opacity-80 md:text-36 md:leading-42">
+          {card.amount}
+        </span>
+      )}
     </div>
   );
 }
@@ -83,104 +51,64 @@ export function BannerReferidos({
   const titleWords = title?.trim().split(/\s+/) ?? [];
   const titleLastWord = titleWords.pop();
   const titleFirstLine = titleWords.join(" ");
+  const fondoMovil = background_image_mobile?.url ? background_image_mobile : background_image;
 
   return (
     <section
       data-layout="banner_referidos"
-      className="relative w-full overflow-hidden bg-white md:h-1139"
+      className="relative min-h-566 w-full overflow-hidden bg-[#f9f9f9] md:min-h-762"
     >
-      {/* Imagen de fondo: cubre todo el banner en mobile y en desktop */}
-      <div className="absolute inset-0">
-        {background_image_mobile?.url ? (
-          <Image
-            src={background_image_mobile.url}
-            alt={background_image_mobile.alt || background_image?.alt || "Banner referidos"}
-            fill
-            priority
-            className="object-cover object-center md:hidden"
-            sizes="100vw"
-          />
-        ) : null}
+      {fondoMovil?.url && (
+        <Image
+          src={fondoMovil.url}
+          alt={fondoMovil.alt || ""}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-bottom md:hidden"
+        />
+      )}
+      {/* La ilustración se funde con el fondo arriba y abajo, como en el diseño. */}
+      {background_image?.url && (
+        <div className="absolute inset-0 hidden [mask-image:linear-gradient(to_bottom,rgb(0_0_0/0.46),#000_9%,#000_82%,transparent)] md:block">
+          <div className="absolute inset-x-0 -top-127 h-1003">
+            <Image
+              src={background_image.url}
+              alt={background_image.alt || ""}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          </div>
+        </div>
+      )}
 
-        {background_image?.url ? (
-          <Image
-            src={background_image.url}
-            alt={background_image.alt || "Banner referidos"}
-            fill
-            priority
-            className={`object-cover object-center${background_image_mobile?.url ? " hidden md:block" : ""}`}
-            sizes="100vw"
-          />
-        ) : null}
-
-        {!background_image_mobile?.url && !background_image?.url ? (
-          <div className="absolute inset-0 bg-near-black" />
-        ) : null}
-      </div>
-
-      <div className="relative z-10 h-402 w-full md:hidden">
+      <div className="relative z-10 mx-auto flex w-full max-w-1440 flex-col items-center px-15 pb-165 pt-44 text-center md:px-80 md:pb-80 md:pt-186">
         {title && (
-          <h1 className="absolute bottom-245 md:bottom-52 left-1/2 z-10 m-0 w-full -translate-x-1/2 px-24 text-center font-gotham-black text-36 uppercase leading-[1.1] text-near-black">
+          <h1 className="m-0 font-libre-bodoni text-47 font-bold leading-53 text-[#0b0b0b] md:text-70 md:leading-76">
             {titleFirstLine && <span className="block">{titleFirstLine}</span>}
             {titleLastWord && <span className="block">{titleLastWord}</span>}
           </h1>
         )}
-      </div>
-
-      {/* Contenido mobile: sobre la imagen */}
-      <div className="relative z-10 mx-auto flex w-full max-w-1440 flex-col items-center px-16 pb-48 md:hidden">
         {phrase && (
-          <div className="relative z-20 mt-16 flex w-256 max-w-full items-center justify-center rounded-15 bg-near-black px-24 py-24">
-            <div
-              className="max-w-257 text-center font-poppins text-14 md:text-22 leading-[1.25] text-white [&_p]:m-0 [&_strong]:font-semibold [&_strong]:italic"
-              dangerouslySetInnerHTML={{ __html: formatPhrase(phrase) }}
-            />
-          </div>
+          <div
+            className="mt-11 font-poppins text-16 font-light leading-21 text-[#0b0b0b] md:mt-20 md:text-24 md:font-medium md:leading-29 md:opacity-80 [&_p]:m-0"
+            dangerouslySetInnerHTML={{ __html: phrase }}
+          />
         )}
-
         {cards && cards.length > 0 && (
-          <div className="relative z-10 -mt-55 w-full rounded-16 bg-peach px-16 pb-40 pt-95">
-            <BenefitCards cards={cards} />
-
-            {legal_text && (
-              <div
-                className="referral-legal mt-16 font-poppins text-12 leading-[1.2] text-black [&_a]:font-bold [&_a]:text-black"
-                dangerouslySetInnerHTML={{ __html: formatLegalText(legal_text) }}
-              />
-            )}
+          <div className="mt-35 flex w-283 flex-col gap-22 text-left md:mt-70 md:w-auto md:flex-row md:gap-24">
+            {cards.map((card, index) => (
+              <BenefitCard key={index} card={card} />
+            ))}
           </div>
         )}
-      </div>
-
-      {/* Contenido desktop: posicionado sobre la imagen */}
-      <div className="relative z-10 mx-auto hidden h-full w-full max-w-1440 flex-col items-center px-80 md:flex">
-        {title && (
-          <h1 className="mt-175 text-center font-gotham-black text-76 uppercase leading-[1.1] text-near-black">
-            {titleFirstLine && <span className="block">{titleFirstLine}</span>}
-            {titleLastWord && <span className="block">{titleLastWord}</span>}
-          </h1>
-        )}
-
-        {phrase && (
-          <div className="absolute top-500 z-20 flex h-159 w-375 items-center justify-center rounded-15 bg-near-black px-80 py-24">
-            <div
-              className="whitespace-pre-line text-center font-poppins text-22 font-light leading-[1.25] text-white [&_p]:m-0 [&_strong]:font-semibold [&_strong]:italic"
-              dangerouslySetInnerHTML={{ __html: formatPhrase(phrase) }}
-            />
-          </div>
-        )}
-
-        {cards && cards.length > 0 && (
-          <div className="absolute bottom-55 left-1/2 w-895 -translate-x-[51%] rounded-25 bg-peach px-92 pt-94 pb-50">
-            <BenefitCards cards={cards} />
-
-            {legal_text && (
-              <div
-                className="referral-legal mt-40 text-center font-poppins text-13 leading-[1.2] text-black [&_a]:font-bold [&_a]:text-black [&_p]:m-0"
-                dangerouslySetInnerHTML={{ __html: formatLegalText(legal_text) }}
-              />
-            )}
-          </div>
+        {legal_text && (
+          <div
+            className="referral-legal mt-10 font-poppins text-11 font-light leading-15 text-[#0b0b0b] md:mt-20 md:text-13 md:leading-18 [&_p]:m-0"
+            dangerouslySetInnerHTML={{ __html: formatLegalText(legal_text) }}
+          />
         )}
       </div>
     </section>
