@@ -62,13 +62,15 @@ export function EntregadosSingleSectionMapper({
                 color_fondo={(migrado && detalle?.color_fondo) || current.acf?.color_barra_navegacion}
               />
             );
-          case "galeria":
+          case "galeria": {
+            const fotos = toArray(section.fotos).filter(({ imagen }) => imagen && imagen.url);
             return (
               <Galeria
                 key={`${section.acf_fc_layout}-${index}`}
-                imagenes={toArray(section.imagenes)}
+                fotos={fotos.length > 0 ? fotos : toArray(section.imagenes).map((imagen) => ({ imagen }))}
               />
             );
+          }
           case "proyectos_venta":
             return (
               <ProyectosVentaEntregados

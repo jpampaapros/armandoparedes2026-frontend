@@ -16,9 +16,6 @@ export type ACFImage = {
   id?: number;
   url?: string;
   alt?: string;
-  /** Leyenda y descripción de la biblioteca de medios de WP. */
-  caption?: string;
-  description?: string;
   width?: number;
   height?: number;
   /** Recortes generados por WP: `sizes.large` es la URL, `sizes["large-width"]` su ancho. */
@@ -108,9 +105,13 @@ export type EntregadosGaleriaImagen = {
   imagen?: ACFImage;
 };
 
+/** Foto de la galería de un proyecto entregado. */
+export type EntregadoFoto = { imagen?: ACFImage | false; titulo?: string; descripcion?: string };
+
 export type EntregadosSingleSection =
   | { acf_fc_layout: "banner"; titulo?: string; descripcion?: string; imagen?: ACFImage }
-  | { acf_fc_layout: "galeria"; imagenes?: ACFList<ACFImage> }
+  /** `imagenes` es la galería anterior, sin textos: se usa mientras `fotos` esté vacío. */
+  | { acf_fc_layout: "galeria"; fotos?: ACFList<EntregadoFoto>; imagenes?: ACFList<ACFImage> }
   | {
       acf_fc_layout: "detalle";
       icono_direccion?: ACFImage;
