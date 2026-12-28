@@ -1,4 +1,4 @@
-import type { WPCategory, WPPost } from "@/lib/types";
+import type { BlogPost, WPCategory, WPPost } from "@/lib/types";
 
 export const HIDDEN_BLOG_CATEGORY_SLUGS = ["sin-categoria", "uncategorized"];
 
@@ -25,8 +25,16 @@ export function formatChipDate(dateString: string): string {
   return `${day}.${month}.${year}`;
 }
 
-export function getBlogImage(post: WPPost) {
+export function getBlogImage(post: WPPost | BlogPost) {
   return post._embedded?.["wp:featuredmedia"]?.[0];
+}
+
+export function pickBlogCategoryFromBlogPost(post: BlogPost): string | undefined {
+  const terms = post._embedded?.["wp:term"]?.flat();
+  const fromCustom = terms?.find((term) => term.taxonomy === "categoria_blog")?.name;
+  if (fromCustom) return decodeHtmlEntities(fromCustom);
+  const fromCore = terms?.find((term) => term.taxonomy === "category")?.name;
+  return fromCore ? decodeHtmlEntities(fromCore) : undefined;
 }
 
 function categoryNamesFromPost(post: WPPost): string[] {

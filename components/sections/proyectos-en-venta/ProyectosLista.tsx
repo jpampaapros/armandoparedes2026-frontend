@@ -8,6 +8,8 @@ type ProyectosListaProps = {
   titulo?: string;
   pretitulo?: string;
   proyectos: Project[];
+  /** Reemplaza las clases del `<section>` (p. ej. fondo blanco en plantilla blog). */
+  sectionClassName?: string;
 };
 
 const LISTING_FILTER_STYLES = {
@@ -18,13 +20,21 @@ const LISTING_FILTER_STYLES = {
   checkboxClassName: "h-24 w-24 border-[#c1c1c1]",
 };
 
-export function ProyectosLista({ titulo, pretitulo, proyectos }: ProyectosListaProps) {
+export function ProyectosLista({
+  titulo,
+  pretitulo,
+  proyectos,
+  sectionClassName,
+}: ProyectosListaProps) {
   const { filtered, filters } = useProjectFilters(proyectos);
 
   return (
     <section
       data-section="proyectos_en_venta"
-      className="w-full bg-[#f9f9f9] px-16 pb-80 pt-48 md:px-12 md:pb-12 md:pt-120"
+      className={
+        sectionClassName ??
+        "w-full bg-[#f9f9f9] px-16 pb-80 pt-48 md:px-12 md:pb-12 md:pt-120"
+      }
     >
       <div className="mx-auto flex w-full max-w-1440 flex-col gap-48">
         <header className="flex flex-col gap-20 px-0 md:px-12">
