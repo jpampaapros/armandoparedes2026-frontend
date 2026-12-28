@@ -175,7 +175,7 @@ export function BannerProyecto({
           ) : null}
 
           {(distritoLabel || badgeLabel) && (
-            <div className={cn("flex flex-col items-center gap-8", logo && "mt-20 md:mt-24")}>
+            <div className={cn("flex flex-col items-center gap-8", logo && "")}>
               {distritoLabel ? (
                 <p className="m-0 font-poppins text-24 font-bold leading-29 text-white">{distritoLabel}</p>
               ) : null}
