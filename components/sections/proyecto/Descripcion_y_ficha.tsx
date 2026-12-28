@@ -191,7 +191,7 @@ export function Descripcion_y_ficha({
               </h2>
             ) : null}
             {tituloDescripcion ? (
-              <hr className="m-0 w-full border-0 border-t border-solid border-current opacity-80" />
+              <hr className="m-0 w-full border-0 border-t border-solid border-white opacity-80" />
             ) : null}
             {htmlDescripcion ? (
               <div

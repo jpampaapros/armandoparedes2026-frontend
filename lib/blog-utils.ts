@@ -3,7 +3,24 @@ import type { BlogPost, WPCategory, WPPost } from "@/lib/types";
 export const HIDDEN_BLOG_CATEGORY_SLUGS = ["sin-categoria", "uncategorized"];
 
 export function decodeHtmlEntities(text: string) {
-  return text.replace(/&amp;/g, "&").replace(/&#0?38;/g, "&");
+  return text
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&#160;/g, " ")
+    .replace(/&hellip;/gi, "…")
+    .replace(/&#8230;/g, "…")
+    .replace(/&amp;/g, "&")
+    .replace(/&#0?38;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#(\d+);/g, (_, code) => {
+      const cp = Number(code);
+      return cp > 0 ? String.fromCodePoint(cp) : "";
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) =>
+      String.fromCodePoint(parseInt(hex, 16)),
+    );
 }
 
 export function formatBlogDate(dateString: string): string {

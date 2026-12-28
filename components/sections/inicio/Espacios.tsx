@@ -27,9 +27,9 @@ export function Espacios({ titulo, subtitulo, indicadores, ocultar_en_movil = fa
         </div>
 
         <div className="pt-32 pb-40 md:py-40 hidden md:block">
-          <div className="flex flex-col md:grid md:grid-cols-3 gap-24 md:gap-10">
+          <div className="flex flex-col md:flex-row gap-24 md:gap-10">
             {items.map((item, i) => (
-              <div key={i} className={`flex items-center justify-center gap-24 md:gap-0 ${i !== items.length - 1 && ''}`}>
+              <div key={i} className={`md:w-fit flex items-center justify-center gap-24 md:gap-0 ${i !== items.length - 1 && ''}`}>
                 <div className="flex items-center md:gap-10 border-b border-[#555555]">
                   {item.icono?.trim() ? (
                     <Image

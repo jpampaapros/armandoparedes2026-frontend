@@ -40,8 +40,10 @@ export interface EmblaSliderProps<T> {
   slidesPerView?: SlidesPerView;
   /** Cuántos slides avanza cada paso (flecha/drag). Default 1. Acepta el mismo mapa responsive que `slidesPerView` o `"auto"` (avanza los que entren en vista). */
   slidesToScroll?: SlidesToScroll;
-  /** Espacio entre slides (px CSS). En fade no afecta entre slides superpuestos; útil si cambias a slide. */
-  gap?: number;
+  /** Espacio entre slides (px CSS). Sin valor: 0 en mobile y 11 en `md+`. En fade no afecta entre slides superpuestos. */
+  gap?: number | Partial<Record<Breakpoint, number>>;
+  /** Esquinas redondeadas (5px) en cada slide desde `md`. Default true en efecto slide. */
+  roundSlidesOnDesktop?: boolean;
   effect?: SliderEffect;
   loop?: boolean;
   draggable?: boolean;
@@ -119,6 +121,27 @@ function resolveSlidesPerView(
   return 1;
 }
 
+function resolveGap(
+  value: number | Partial<Record<Breakpoint, number>> | undefined,
+  bp: Breakpoint,
+): number {
+  if (value == null) {
+    return bp === "sm" ? 0 : 11;
+  }
+  if (typeof value === "number") {
+    return Math.max(0, value);
+  }
+
+  const bpIndex = BREAKPOINT_ORDER.indexOf(bp);
+
+  for (let i = bpIndex; i >= 0; i--) {
+    const v = value[BREAKPOINT_ORDER[i]];
+    if (v != null && v >= 0) return Math.max(0, v);
+  }
+
+  return bp === "sm" ? 0 : 11;
+}
+
 function resolveSlidesToScroll(
   value: SlidesToScroll | undefined,
   bp: Breakpoint,
@@ -168,7 +191,8 @@ export function EmblaSlider<T>({
   onApiReady,
   slidesPerView = 1,
   slidesToScroll = 1,
-  gap = 0,
+  gap,
+  roundSlidesOnDesktop,
   effect = "slide",
   loop = true,
   draggable = true,
@@ -227,7 +251,12 @@ export function EmblaSlider<T>({
     autoScrollEnabled,
   ]);
 
-  const gapPx = Math.max(0, gap);
+  const gapPx = useMemo(
+    () => resolveGap(gap, bp),
+    [gap, bp],
+  );
+  const clipSlidesOnDesktop =
+    (roundSlidesOnDesktop ?? effect === "slide") && effect !== "fade";
   const shouldShowArrows = resolveVisibility(
     showArrows,
     bp,
@@ -487,7 +516,12 @@ export function EmblaSlider<T>({
           {slides.map((slide, index) => (
             <div
               key={index}
-              className={cn("min-w-0 shrink-0 grow-0", slideClassName)}
+              className={cn(
+                "min-w-0 shrink-0 grow-0",
+                clipSlidesOnDesktop &&
+                  "md:overflow-hidden md:rounded-5",
+                slideClassName,
+              )}
               style={{
                 flex: `0 0 ${basisPercent}%`,
                 ...(gapPx > 0

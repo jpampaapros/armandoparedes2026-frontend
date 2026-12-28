@@ -90,12 +90,12 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
             <EmblaSlider
               slides={filtered}
               slidesPerView={1}
-              slideClassName="md:basis-817! md:pr-20"
-              gap={0}
+              slideClassName="shrink-0 basis-817!"
+              gap={11}
               showArrows={false}
               onApiReady={setEmblaApi}
               renderSlide={(project) => (
-                <div className="h-full">
+                <div className="h-665 w-full overflow-hidden rounded-5 [&_[data-project-card]]:h-full [&_[data-project-card]]:w-full">
                   <ProjectCard key={project.id} project={project} mobileDescriptionSemibold saleCarousel />
                 </div>
               )}
