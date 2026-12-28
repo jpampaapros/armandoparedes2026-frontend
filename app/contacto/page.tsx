@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { FloatingButtons } from "@/components/FloatingButtons";
+import { BannerContacto } from "@/components/sections/contacto/BannerContacto";
 import { ContactoSectionMapper } from "@/components/sections/ContactoSectionMapper";
 import { createWordPressRestClient } from "@/lib/wordpress-rest-client";
 import type { ContactoPageFields, ContactoPageSection, Delivered, Project } from "@/lib/types";
+import { WHATSAPP_GENERAL } from "@/lib/urls";
 import { stripHtml, toArray } from "@/lib/utils";
 
 /** Las páginas de gracias también son posts de `proyectos`; no son proyectos elegibles. */
@@ -44,8 +47,9 @@ export default async function ContactoPage() {
   const contenido: ContactoPageSection[] = sections.length ? sections : [{ acf_fc_layout: "formulario" }];
   return (
     <main className="w-full max-w-none p-0">
-      <h1 className="sr-only">{stripHtml(page?.title.rendered) || "Contacto"}</h1>
+      <BannerContacto />
       <ContactoSectionMapper sections={contenido} formulario={formulario} proyectos={projects} entregados={delivered} />
+      <FloatingButtons whatsapp={WHATSAPP_GENERAL} compact />
     </main>
   );
 }

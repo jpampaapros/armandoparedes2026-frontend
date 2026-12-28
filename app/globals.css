@@ -12,8 +12,9 @@
   box-sizing: border-box;
 }
 
-/* Mantiene los colores de Referidos al autocompletar datos del navegador. */
-[data-layout="se_parte"] input:autofill {
+/* Mantiene los colores de Referidos y Contacto al autocompletar datos del navegador. */
+[data-layout="se_parte"] input:autofill,
+[data-layout="formulario"] input:autofill {
   background-color: #f9f9f9;
   color: #0b0b0b;
   caret-color: #0b0b0b;
@@ -21,8 +22,11 @@
 }
 
 [data-layout="se_parte"] input:-webkit-autofill,
+[data-layout="formulario"] input:-webkit-autofill,
 [data-layout="se_parte"] input:-webkit-autofill:hover,
-[data-layout="se_parte"] input:-webkit-autofill:focus {
+[data-layout="formulario"] input:-webkit-autofill:hover,
+[data-layout="se_parte"] input:-webkit-autofill:focus,
+[data-layout="formulario"] input:-webkit-autofill:focus {
   -webkit-text-fill-color: #0b0b0b;
   caret-color: #0b0b0b;
   -webkit-box-shadow: 0 0 0 1000px #f9f9f9 inset;
@@ -618,5 +622,33 @@ html[data-home-intro-seen] .intro-curtain {
   .scrollbar-suave {
     scrollbar-width: thin;
     scrollbar-color: rgb(255 255 255 / 0.45) transparent;
+  }
+}
+
+/* Carrusel de fotos de Contacto: solo en móvil, lineal y sin fin. */
+@media (max-width: 767px) {
+  .contacto-carrusel-pista {
+    animation: contacto-carrusel 9s linear infinite;
+  }
+}
+
+@keyframes contacto-carrusel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Sin animación, las fotos se recorren con el dedo. */
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .contacto-carrusel {
+    overflow-x: auto;
+  }
+
+  .contacto-carrusel-pista {
+    animation: none;
+  }
+
+  .contacto-carrusel-copia {
+    display: none;
   }
 }
