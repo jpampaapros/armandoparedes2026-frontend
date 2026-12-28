@@ -71,6 +71,8 @@ type Props = ContactoPageFields & {
   lead?: LeadContext;
   /** `contacto` y `home` comparten campos; `project` pide presupuesto en vez de proyecto y medio. */
   variant?: "contacto" | "home" | "project";
+  /** Texto pequeño sobre el título. */
+  etiqueta?: string;
   texto?: string;
   adorno?: string | ACFImage | false | null;
   presupuestos?: string[];
@@ -85,6 +87,7 @@ export function ContactoForm({
   proyectos = [],
   lead,
   variant = "contacto",
+  etiqueta,
   texto,
   adorno,
   presupuestos,
@@ -310,6 +313,7 @@ export function ContactoForm({
   );
 
   const heading = titulo?.trim() || "Quiero más información";
+  const eyebrow = etiqueta?.trim() || "CONTACTO";
   const body = texto?.trim() || "Cuéntanos qué buscas y te escribimos.";
   const [titleLine1, titleLine2] = splitHomeTitle(heading);
   return (
@@ -318,7 +322,7 @@ export function ContactoForm({
         {adornoUrl ? (
           <DeviceAdorno src={adornoUrl} className="size-132 object-contain" />
         ) : null}
-        <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">CONTACTO</p>
+        <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">{eyebrow}</p>
         <h2 className="m-0 text-center font-libre-bodoni text-46 font-bold leading-[1.04] text-[#0B0B0B]">
           <span className="block">{titleLine1}</span>
           {titleLine2 ? <span className="block">{titleLine2}</span> : null}
@@ -331,7 +335,7 @@ export function ContactoForm({
 
       <aside className="hidden w-full flex-col gap-50 lg:flex lg:w-401 lg:shrink-0">
         <div className="flex flex-col gap-10">
-          <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">CONTACTO</p>
+          <p className="m-0 font-poppins text-13 font-light leading-18 text-[#555555]">{eyebrow}</p>
           <h2 className="m-0 font-libre-bodoni text-50 font-bold leading-58 text-[#0B0B0B]">
             {heading}
           </h2>

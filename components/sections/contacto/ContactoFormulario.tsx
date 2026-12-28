@@ -30,6 +30,7 @@ type ContactoFormularioProps = Omit<ContactoFormularioSection, "acf_fc_layout"> 
 };
 
 export function ContactoFormulario({
+  pregunta,
   solicitar_informacion,
   salas_de_ventas,
   postventa,
@@ -42,6 +43,11 @@ export function ContactoFormulario({
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activo, setActivo] = useState<TabId>(() => (isTabId(tabParam) ? tabParam : "solicitar-informacion"));
+  const nombres: Record<TabId, string | undefined> = {
+    "solicitar-informacion": solicitar_informacion?.nombre_pestana,
+    "salas-de-ventas": salas_de_ventas?.nombre_pestana,
+    postventa: postventa?.nombre_pestana,
+  };
   // Postventa atiende a propietarios: también de edificios ya entregados.
   const proyectosPostventa = [...new Set([...proyectos, ...entregados].map((p) => p.title.rendered))];
 
@@ -67,7 +73,7 @@ export function ContactoFormulario({
       <div className="mx-auto w-full max-w-1296">
         {/* En desktop la cabecera queda fija al hacer scroll; el espacio superior deja lugar al header del sitio. */}
         <div className="flex flex-col items-center gap-16 border-0 border-b border-solid border-[#aeaeae] bg-[#f9f9f9] py-16 md:sticky md:top-0 md:z-10 md:items-start md:pt-74">
-          <p className="m-0 font-poppins text-17 font-light leading-22 text-[#0b0b0b]">¿Qué necesitas hoy?</p>
+          <p className="m-0 font-poppins text-17 font-light leading-22 text-[#0b0b0b]">{pregunta?.trim() || "¿Qué necesitas hoy?"}</p>
           <div role="tablist" aria-label="Opciones de contacto" className="flex w-full flex-col gap-6 md:flex-row">
             {TABS.map((tab) => (
               <BotonOpcion
@@ -80,7 +86,7 @@ export function ContactoFormulario({
                 color={tab.color}
                 onClick={() => setActivo(tab.id)}
               >
-                {tab.label}
+                {nombres[tab.id]?.trim() || tab.label}
               </BotonOpcion>
             ))}
           </div>
@@ -88,7 +94,7 @@ export function ContactoFormulario({
 
         {/* Los paneles quedan montados para no perder lo escrito en el formulario al cambiar de pestaña. */}
         <div id="panel-solicitar-informacion" className="mt-16 md:mt-36" role="tabpanel" aria-labelledby="tab-solicitar-informacion" hidden={activo !== "solicitar-informacion"}>
-          <ContactoForm {...formulario} titulo={solicitar_informacion?.titulo || formulario.titulo} formulario_id={solicitar_informacion?.formulario_id || formulario.formulario_id || undefined} adorno="/images/contacto/buzon.webp" proyectos={proyectos} />
+          <ContactoForm {...formulario} titulo={solicitar_informacion?.titulo || formulario.titulo} formulario_id={solicitar_informacion?.formulario_id || formulario.formulario_id || undefined} etiqueta={solicitar_informacion?.etiqueta} texto={solicitar_informacion?.texto} adorno={solicitar_informacion?.imagen || "/images/contacto/buzon.webp"} proyectos={proyectos} />
         </div>
         <div id="panel-salas-de-ventas" className="mt-40" role="tabpanel" aria-labelledby="tab-salas-de-ventas" hidden={activo !== "salas-de-ventas"}>
           <SalasDeVentas titulo={salas_de_ventas?.titulo || undefined} cards={toArray(salas_de_ventas?.cards)} />
@@ -97,8 +103,9 @@ export function ContactoFormulario({
           <Postventa
             titulo_secundario={postventa?.titulo_secundario}
             subtitulo_secundario={postventa?.subtitulo_secundario}
+            imagen={postventa?.imagen}
             formulario_id={postventa?.formulario_id || undefined}
-            preguntas={{ titulo: preguntas_frecuentes?.titulo || undefined, grupos: toArray(preguntas_frecuentes?.grupos) }}
+            preguntas={{ etiqueta: preguntas_frecuentes?.etiqueta, titulo: preguntas_frecuentes?.titulo || undefined, grupos: toArray(preguntas_frecuentes?.grupos) }}
             proyectos={proyectosPostventa}
           />
         </div>

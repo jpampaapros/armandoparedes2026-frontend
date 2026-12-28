@@ -426,16 +426,27 @@ export type ContactoFaqGrupo = {
   preguntas?: ACFList<ContactoPregunta>;
 };
 
+/** Layout "banner" del flexible `secciones` de contacto. */
+export type ContactoBannerSection = {
+  acf_fc_layout: "banner";
+  fotos?: ACFList<ACFImage>;
+  /** Cada salto de línea es una línea del título. */
+  titulo?: string;
+  texto?: string;
+};
+
 /** Layout "formulario" del flexible `secciones`: cada grupo es una pestaña de la página. */
 export type ContactoFormularioSection = {
   acf_fc_layout: "formulario";
-  solicitar_informacion?: { titulo?: string; formulario_id?: string | number };
-  salas_de_ventas?: { titulo?: string; cards?: ACFList<ContactoSalaCard> };
-  postventa?: { titulo?: string; titulo_secundario?: string; subtitulo_secundario?: string; formulario_id?: string | number };
-  preguntas_frecuentes?: { titulo?: string; grupos?: ACFList<ContactoFaqGrupo> };
+  /** Texto que acompaña a las pestañas. */
+  pregunta?: string;
+  solicitar_informacion?: { nombre_pestana?: string; etiqueta?: string; titulo?: string; texto?: string; imagen?: ACFImage | false; formulario_id?: string | number };
+  salas_de_ventas?: { nombre_pestana?: string; titulo?: string; cards?: ACFList<ContactoSalaCard> };
+  postventa?: { nombre_pestana?: string; titulo?: string; titulo_secundario?: string; subtitulo_secundario?: string; imagen?: ACFImage | false; formulario_id?: string | number };
+  preguntas_frecuentes?: { etiqueta?: string; titulo?: string; grupos?: ACFList<ContactoFaqGrupo> };
 };
 
-export type ContactoPageSection = ContactoFormularioSection;
+export type ContactoPageSection = ContactoBannerSection | ContactoFormularioSection;
 
 export type ContactoPageFields = {
   secciones?: ACFList<ContactoPageSection>;
