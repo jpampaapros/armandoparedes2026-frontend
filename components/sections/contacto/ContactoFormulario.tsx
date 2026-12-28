@@ -3,15 +3,16 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ContactoForm } from "@/components/forms/ContactoForm";
+import { BotonOpcion } from "@/components/sections/contacto/BotonOpcion";
 import { Postventa } from "@/components/sections/contacto/Postventa";
 import { SalasDeVentas } from "@/components/sections/contacto/SalasDeVentas";
 import type { ContactoFormularioSection, ContactoPageFields, Delivered, Project } from "@/lib/types";
 import { toArray } from "@/lib/utils";
 
 const TABS = [
-  { id: "solicitar-informacion", label: "Solicitar información" },
-  { id: "salas-de-ventas", label: "Salas de ventas" },
-  { id: "postventa", label: "Postventa" },
+  { id: "solicitar-informacion", label: "Solicitar información", color: "#eb75af" },
+  { id: "salas-de-ventas", label: "Salas de ventas", color: "#e5d357" },
+  { id: "postventa", label: "Postventa", color: "#90c7da" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -21,7 +22,7 @@ function isTabId(value: string | null): value is TabId {
   return TABS.some((tab) => tab.id === value);
 }
 
-type ContactoFormularioProps = Omit<ContactoFormularioSection, "acf_fc_layout"> & {
+type ContactoFormularioProps = Omit<ContactoFormularioSection, "acf_fc_layout" | "banner"> & {
   /** Campos del formulario de leads (ids de CF7, opciones de los selects) que no viven en el layout. */
   formulario: Omit<ContactoPageFields, "secciones">;
   proyectos: Project[];
@@ -29,6 +30,7 @@ type ContactoFormularioProps = Omit<ContactoFormularioSection, "acf_fc_layout"> 
 };
 
 export function ContactoFormulario({
+  pregunta,
   solicitar_informacion,
   salas_de_ventas,
   postventa,
@@ -41,6 +43,11 @@ export function ContactoFormulario({
   const searchParams = useSearchParams();
   const tabParam = searchParams.get("tab");
   const [activo, setActivo] = useState<TabId>(() => (isTabId(tabParam) ? tabParam : "solicitar-informacion"));
+  const nombres: Record<TabId, string | undefined> = {
+    "solicitar-informacion": solicitar_informacion?.nombre_pestana,
+    "salas-de-ventas": salas_de_ventas?.nombre_pestana,
+    postventa: postventa?.nombre_pestana,
+  };
   // Postventa atiende a propietarios: también de edificios ya entregados.
   const proyectosPostventa = [...new Set([...proyectos, ...entregados].map((p) => p.title.rendered))];
 
@@ -62,40 +69,46 @@ export function ContactoFormulario({
   }, [activo]);
 
   return (
-    <section data-layout="formulario" className="w-full bg-white px-16 md:px-24 py-52 md:py-90">
-      <div role="tablist" aria-label="Opciones de contacto" className="mx-auto grid max-w-895 grid-cols-1 gap-10 sm:flex sm:justify-center">
-        {TABS.map((tab) => (
-          <button
-            key={tab.id}
-            id={`tab-${tab.id}`}
-            type="button"
-            role="tab"
-            aria-selected={activo === tab.id}
-            aria-controls={`panel-${tab.id}`}
-            onClick={() => setActivo(tab.id)}
-            className={`flex h-50 cursor-pointer items-center justify-center border border-peach px-12 text-center font-gotham text-15 font-bold sm:w-250 md:text-18 ${activo === tab.id ? "bg-peach text-white" : "bg-white text-peach"}`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+    <section data-layout="formulario" className="contacto-escala w-full bg-[#f9f9f9] px-16 pb-80 pt-40 md:px-72 md:pb-120 md:pt-0">
+      <div className="mx-auto w-full max-w-1296">
+        {/* En desktop la cabecera queda fija al hacer scroll; el espacio superior deja lugar al header del sitio. */}
+        <div className="flex flex-col items-center gap-16 border-0 border-b border-solid border-[#aeaeae] bg-[#f9f9f9] py-16 md:sticky md:top-0 md:z-10 md:items-start md:pt-74">
+          <p className="m-0 font-poppins text-17 font-light leading-22 text-[#0b0b0b]">{pregunta?.trim() || "¿Qué necesitas hoy?"}</p>
+          <div role="tablist" aria-label="Opciones de contacto" className="flex w-full flex-col gap-6 md:flex-row">
+            {TABS.map((tab) => (
+              <BotonOpcion
+                key={tab.id}
+                id={`tab-${tab.id}`}
+                role="tab"
+                aria-selected={activo === tab.id}
+                aria-controls={`panel-${tab.id}`}
+                activo={activo === tab.id}
+                color={tab.color}
+                onClick={() => setActivo(tab.id)}
+              >
+                {nombres[tab.id]?.trim() || tab.label}
+              </BotonOpcion>
+            ))}
+          </div>
+        </div>
 
-      {/* Los paneles quedan montados para no perder lo escrito en el formulario al cambiar de pestaña. */}
-      <div id="panel-solicitar-informacion" className="mt-24 md:mt-40" role="tabpanel" aria-labelledby="tab-solicitar-informacion" hidden={activo !== "solicitar-informacion"}>
-        <ContactoForm {...formulario} titulo={solicitar_informacion?.titulo || formulario.titulo} formulario_id={solicitar_informacion?.formulario_id || formulario.formulario_id || undefined} proyectos={proyectos} />
-      </div>
-      <div id="panel-salas-de-ventas" role="tabpanel" aria-labelledby="tab-salas-de-ventas" hidden={activo !== "salas-de-ventas"}>
-        <SalasDeVentas titulo={salas_de_ventas?.titulo || undefined} cards={toArray(salas_de_ventas?.cards)} />
-      </div>
-      <div id="panel-postventa" role="tabpanel" aria-labelledby="tab-postventa" hidden={activo !== "postventa"}>
-        <Postventa
-          titulo={postventa?.titulo || undefined}
-          titulo_secundario={postventa?.titulo_secundario}
-          subtitulo_secundario={postventa?.subtitulo_secundario}
-          formulario_id={postventa?.formulario_id || undefined}
-          preguntas={{ titulo: preguntas_frecuentes?.titulo || undefined, grupos: toArray(preguntas_frecuentes?.grupos) }}
-          proyectos={proyectosPostventa}
-        />
+        {/* Los paneles quedan montados para no perder lo escrito en el formulario al cambiar de pestaña. */}
+        <div id="panel-solicitar-informacion" className="md:mt-36" role="tabpanel" aria-labelledby="tab-solicitar-informacion" hidden={activo !== "solicitar-informacion"}>
+          <ContactoForm {...formulario} titulo={solicitar_informacion?.titulo || formulario.titulo} formulario_id={solicitar_informacion?.formulario_id || formulario.formulario_id || undefined} etiqueta={solicitar_informacion?.etiqueta} texto={solicitar_informacion?.texto} adorno={solicitar_informacion?.imagen || "/images/contacto/buzon.webp"} proyectos={proyectos} />
+        </div>
+        <div id="panel-salas-de-ventas" className="mt-40" role="tabpanel" aria-labelledby="tab-salas-de-ventas" hidden={activo !== "salas-de-ventas"}>
+          <SalasDeVentas titulo={salas_de_ventas?.titulo || undefined} cards={toArray(salas_de_ventas?.cards)} />
+        </div>
+        <div id="panel-postventa" className="mt-40" role="tabpanel" aria-labelledby="tab-postventa" hidden={activo !== "postventa"}>
+          <Postventa
+            titulo_secundario={postventa?.titulo_secundario}
+            subtitulo_secundario={postventa?.subtitulo_secundario}
+            imagen={postventa?.imagen}
+            formulario_id={postventa?.formulario_id || undefined}
+            preguntas={{ etiqueta: preguntas_frecuentes?.etiqueta, titulo: preguntas_frecuentes?.titulo || undefined, grupos: toArray(preguntas_frecuentes?.grupos) }}
+            proyectos={proyectosPostventa}
+          />
+        </div>
       </div>
     </section>
   );

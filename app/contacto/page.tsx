@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { FloatingButtons } from "@/components/FloatingButtons";
 import { ContactoSectionMapper } from "@/components/sections/ContactoSectionMapper";
 import { createWordPressRestClient } from "@/lib/wordpress-rest-client";
 import type { ContactoPageFields, ContactoPageSection, Delivered, Project } from "@/lib/types";
+import { WHATSAPP_GENERAL } from "@/lib/urls";
 import { stripHtml, toArray } from "@/lib/utils";
 
 /** Las páginas de gracias también son posts de `proyectos`; no son proyectos elegibles. */
@@ -39,13 +41,13 @@ export default async function ContactoPage() {
   // para no perder `secciones`. ACF devuelve `[]` (no un objeto) cuando no hay campos.
   const acf = Array.isArray(page?.acf) ? {} : page?.acf;
   const { secciones, ...formulario }: ContactoPageFields = { ...acf, ...page?.acf_full, secciones: page?.acf_full?.secciones ?? acf?.secciones };
-  // Sin secciones cargadas en ACF se muestra el bloque de formulario con sus textos por defecto.
+  // Lo que aún no esté cargado en ACF se muestra con sus textos y fotos por defecto.
   const sections = toArray(secciones);
   const contenido: ContactoPageSection[] = sections.length ? sections : [{ acf_fc_layout: "formulario" }];
   return (
     <main className="w-full max-w-none p-0">
-      <h1 className="sr-only">{stripHtml(page?.title.rendered) || "Contacto"}</h1>
       <ContactoSectionMapper sections={contenido} formulario={formulario} proyectos={projects} entregados={delivered} />
+      <FloatingButtons whatsapp={WHATSAPP_GENERAL} compact />
     </main>
   );
 }

@@ -16,9 +16,6 @@ export type ACFImage = {
   id?: number;
   url?: string;
   alt?: string;
-  /** Leyenda y descripción de la biblioteca de medios de WP. */
-  caption?: string;
-  description?: string;
   width?: number;
   height?: number;
   /** Recortes generados por WP: `sizes.large` es la URL, `sizes["large-width"]` su ancho. */
@@ -108,9 +105,13 @@ export type EntregadosGaleriaImagen = {
   imagen?: ACFImage;
 };
 
+/** Foto de la galería de un proyecto entregado. */
+export type EntregadoFoto = { imagen?: ACFImage | false; titulo?: string; descripcion?: string };
+
 export type EntregadosSingleSection =
   | { acf_fc_layout: "banner"; titulo?: string; descripcion?: string; imagen?: ACFImage }
-  | { acf_fc_layout: "galeria"; imagenes?: ACFList<ACFImage> }
+  /** `imagenes` es la galería anterior, sin textos: se usa mientras `fotos` esté vacío. */
+  | { acf_fc_layout: "galeria"; fotos?: ACFList<EntregadoFoto>; imagenes?: ACFList<ACFImage> }
   | {
       acf_fc_layout: "detalle";
       icono_direccion?: ACFImage;
@@ -426,13 +427,24 @@ export type ContactoFaqGrupo = {
   preguntas?: ACFList<ContactoPregunta>;
 };
 
-/** Layout "formulario" del flexible `secciones`: cada grupo es una pestaña de la página. */
+/** Grupo "banner" de contacto: fotos y titular de la cabecera. */
+export type ContactoBanner = {
+  fotos?: ACFList<ACFImage>;
+  /** Cada salto de línea es una línea del título. */
+  titulo?: string;
+  texto?: string;
+};
+
+/** Layout "formulario" del flexible `secciones`: el banner y un grupo por cada pestaña de la página. */
 export type ContactoFormularioSection = {
   acf_fc_layout: "formulario";
-  solicitar_informacion?: { titulo?: string; formulario_id?: string | number };
-  salas_de_ventas?: { titulo?: string; cards?: ACFList<ContactoSalaCard> };
-  postventa?: { titulo?: string; titulo_secundario?: string; subtitulo_secundario?: string; formulario_id?: string | number };
-  preguntas_frecuentes?: { titulo?: string; grupos?: ACFList<ContactoFaqGrupo> };
+  banner?: ContactoBanner;
+  /** Texto que acompaña a las pestañas. */
+  pregunta?: string;
+  solicitar_informacion?: { nombre_pestana?: string; etiqueta?: string; titulo?: string; texto?: string; imagen?: ACFImage | false; formulario_id?: string | number };
+  salas_de_ventas?: { nombre_pestana?: string; titulo?: string; cards?: ACFList<ContactoSalaCard> };
+  postventa?: { nombre_pestana?: string; titulo?: string; titulo_secundario?: string; subtitulo_secundario?: string; imagen?: ACFImage | false; formulario_id?: string | number };
+  preguntas_frecuentes?: { etiqueta?: string; titulo?: string; grupos?: ACFList<ContactoFaqGrupo> };
 };
 
 export type ContactoPageSection = ContactoFormularioSection;

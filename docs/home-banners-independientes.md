@@ -1,6 +1,6 @@
 # Sliders independientes del Home
 
-Importar `acf-home-banners-independientes.json` desde WordPress → ACF → Herramientas → Importar. El archivo contiene únicamente el grupo Inicio y conserva sus claves existentes.
+Los campos ya están en WordPress, en el grupo ACF "Page: Inicio". Para obtener una copia: ACF → Herramientas → Exportar.
 
 En Páginas → Inicio → Secciones, abrir el primer bloque Banner:
 
