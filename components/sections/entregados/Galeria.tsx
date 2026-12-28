@@ -48,6 +48,8 @@ export function Galeria({ fotos }: GaleriaProps) {
             ? "basis-359! pl-11 last:basis-370! last:pr-11 md:basis-[83.2%]! md:pl-12 md:last:basis-[calc(83.2%+12*var(--fx))]! md:last:pr-12"
             : "px-11 md:px-12"
         }
+        gap={0}
+        roundSlidesOnDesktop={false}
         loop={false}
         draggable={hasMultiple}
         plugins={plugins}
