@@ -426,18 +426,18 @@ export type ContactoFaqGrupo = {
   preguntas?: ACFList<ContactoPregunta>;
 };
 
-/** Layout "banner" del flexible `secciones` de contacto. */
-export type ContactoBannerSection = {
-  acf_fc_layout: "banner";
+/** Grupo "banner" de contacto: fotos y titular de la cabecera. */
+export type ContactoBanner = {
   fotos?: ACFList<ACFImage>;
   /** Cada salto de línea es una línea del título. */
   titulo?: string;
   texto?: string;
 };
 
-/** Layout "formulario" del flexible `secciones`: cada grupo es una pestaña de la página. */
+/** Layout "formulario" del flexible `secciones`: el banner y un grupo por cada pestaña de la página. */
 export type ContactoFormularioSection = {
   acf_fc_layout: "formulario";
+  banner?: ContactoBanner;
   /** Texto que acompaña a las pestañas. */
   pregunta?: string;
   solicitar_informacion?: { nombre_pestana?: string; etiqueta?: string; titulo?: string; texto?: string; imagen?: ACFImage | false; formulario_id?: string | number };
@@ -446,7 +446,7 @@ export type ContactoFormularioSection = {
   preguntas_frecuentes?: { etiqueta?: string; titulo?: string; grupos?: ACFList<ContactoFaqGrupo> };
 };
 
-export type ContactoPageSection = ContactoBannerSection | ContactoFormularioSection;
+export type ContactoPageSection = ContactoFormularioSection;
 
 export type ContactoPageFields = {
   secciones?: ACFList<ContactoPageSection>;

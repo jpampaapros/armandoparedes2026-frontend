@@ -43,11 +43,7 @@ export default async function ContactoPage() {
   const { secciones, ...formulario }: ContactoPageFields = { ...acf, ...page?.acf_full, secciones: page?.acf_full?.secciones ?? acf?.secciones };
   // Lo que aún no esté cargado en ACF se muestra con sus textos y fotos por defecto.
   const sections = toArray(secciones);
-  const contenido: ContactoPageSection[] = [
-    ...(sections.some((s) => s.acf_fc_layout === "banner") ? [] : [{ acf_fc_layout: "banner" } as const]),
-    ...sections,
-    ...(sections.some((s) => s.acf_fc_layout === "formulario") ? [] : [{ acf_fc_layout: "formulario" } as const]),
-  ];
+  const contenido: ContactoPageSection[] = sections.length ? sections : [{ acf_fc_layout: "formulario" }];
   return (
     <main className="w-full max-w-none p-0">
       <ContactoSectionMapper sections={contenido} formulario={formulario} proyectos={projects} entregados={delivered} />

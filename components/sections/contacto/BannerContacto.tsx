@@ -1,5 +1,5 @@
 import { ImagenAcf } from "@/components/ImagenAcf";
-import type { ACFImage, ContactoBannerSection } from "@/lib/types";
+import type { ACFImage, ContactoBanner } from "@/lib/types";
 import { toArray } from "@/lib/utils";
 
 /** Tamaño de cada foto del collage según su posición; todas cuelgan del borde superior. */
@@ -26,7 +26,7 @@ function Fotos({ fotos, className }: { fotos: ACFImage[]; className: string }) {
   );
 }
 
-export function BannerContacto({ fotos, titulo, texto }: Omit<ContactoBannerSection, "acf_fc_layout">) {
+export function BannerContacto({ fotos, titulo, texto }: ContactoBanner) {
   const cargadas = toArray(fotos).slice(0, TAMANOS.length);
   const collage = cargadas.length > 0 ? cargadas : FOTOS_POR_DEFECTO;
   const lineas = (titulo?.trim() || TITULO_POR_DEFECTO).split(/\r?\n/).filter((linea) => linea.trim());
