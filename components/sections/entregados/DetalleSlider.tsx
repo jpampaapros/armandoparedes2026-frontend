@@ -36,6 +36,7 @@ export function DetalleSlider({ imagenes }: { imagenes: ACFImage[] }) {
       slides={imagenes}
       className="absolute inset-0 isolate"
       slideClassName="mix-blend-plus-lighter"
+      gap={0}
       effect="fade"
       duration={FADE_DURATION}
       loop={hasMultiple}
