@@ -18,7 +18,7 @@ export function ContactoSectionMapper({ sections, formulario, proyectos, entrega
           case "formulario":
             // Suspense: ContactoFormulario usa useSearchParams (`?tab=`) para deep-links.
             return (
-              <Suspense key={key} fallback={<section className="w-full bg-white px-16 py-52 md:px-24 md:py-90" />}>
+              <Suspense key={key} fallback={<section className="min-h-847 w-full bg-[#f9f9f9]" />}>
                 <ContactoFormulario
                   solicitar_informacion={section.solicitar_informacion}
                   salas_de_ventas={section.salas_de_ventas}
