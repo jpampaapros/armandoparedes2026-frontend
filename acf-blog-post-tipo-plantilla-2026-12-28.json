@@ -1,0 +1,55 @@
+[
+  {
+    "key": "group_blog_post_tipo_plantilla",
+    "title": "Post type: Blog",
+    "fields": [
+      {
+        "key": "field_blog_tipo_de_plantilla",
+        "label": "Tipo de plantilla",
+        "name": "tipo_de_plantilla",
+        "aria-label": "",
+        "type": "radio",
+        "instructions": "Define cómo se renderiza la entrada en el sitio headless.",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "choices": {
+          "sin_plantilla": "Sin plantilla",
+          "plantilla_1": "Plantilla 1",
+          "plantilla_2": "Plantilla 2"
+        },
+        "default_value": "sin_plantilla",
+        "return_format": "value",
+        "allow_null": 0,
+        "other_choice": 0,
+        "save_other_choice": 0,
+        "layout": "vertical"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "post"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "side",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Plantilla de la entrada de blog para el frontend Next.js.",
+    "show_in_rest": 1,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": ""
+  }
+]
