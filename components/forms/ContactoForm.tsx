@@ -123,7 +123,7 @@ export function ContactoForm({
   const adornoUrl = resolveAcfMediaUrl(adorno);
   const isContacto = variant === "contacto";
   const filaClass = isContacto ? lineaContactoClass : undefined;
-  const consentLayout = isContacto ? "line" : "marketing";
+  const consentLayout = isContacto ? "contacto" : "marketing";
   const legalLinkClass = isContacto ? lineaLegalLinkClass : "form-legal-link";
   const iconoSelect = isContacto ? "/images/contacto/select.svg" : undefined;
   const opcionesPresupuesto =
@@ -317,7 +317,7 @@ export function ContactoForm({
   const body = texto?.trim() || "Cuéntanos qué buscas y te escribimos.";
   const [titleLine1, titleLine2] = splitHomeTitle(heading);
   return (
-    <div className="mx-auto flex w-full max-w-1296 flex-col gap-48 lg:flex-row lg:items-start">
+    <div className={`mx-auto flex w-full max-w-1296 flex-col lg:flex-row lg:items-start ${isContacto ? "md:gap-48" : "gap-48"}`}>
       <header className="flex w-full flex-col items-center gap-16 lg:hidden">
         {adornoUrl ? (
           <DeviceAdorno src={adornoUrl} className="size-132 object-contain" />
@@ -459,8 +459,8 @@ type ConsentProps<T extends FieldValues> = {
   idPrefix?: string;
   /** Mensaje cuando falta marcarlo; por defecto el de las Políticas de Privacidad. */
   requiredMessage?: string;
-  /** `line` acompaña a los campos con línea inferior de Referidos. */
-  layout?: "default" | "marketing" | "line";
+  /** `line` acompaña a los campos con línea inferior de Referidos; `contacto` es igual, con las medidas móviles de esa página. */
+  layout?: "default" | "marketing" | "line" | "contacto";
 };
 
 export function Consent<T extends FieldValues>({
@@ -473,20 +473,21 @@ export function Consent<T extends FieldValues>({
   layout = "default",
 }: ConsentProps<T>) {
   const marketing = layout === "marketing";
-  const line = layout === "line";
+  const contacto = layout === "contacto";
+  const line = contacto || layout === "line";
   return <Controller name={name} control={control} rules={required ? { required: requiredMessage } : undefined} render={({ field, fieldState }) => (
     <div className="flex flex-col gap-6">
     <div
       className={
         line
-          ? "flex items-center gap-9 font-poppins text-14 font-light leading-20 text-[#383838] md:gap-12 md:text-15 md:leading-20"
+          ? `flex items-center font-poppins font-light text-[#383838] md:gap-12 md:text-15 md:leading-20 ${contacto ? "gap-10 text-15 leading-21" : "gap-9 text-14 leading-20"}`
           : marketing
           ? "flex items-center gap-10 font-poppins text-15 font-light leading-21 text-[#383838] lg:items-start lg:gap-8 lg:font-inter lg:text-13 lg:leading-20 lg:text-near-black"
           : "flex items-start gap-8 font-inter text-13 leading-20 text-near-black md:text-14"
       }
     >
       <div
-        className={`relative shrink-0 ${line ? "h-19 w-31 md:h-20 md:w-33" : marketing ? "h-20 w-33 lg:mt-1 lg:h-18 lg:w-30" : "mt-1 h-18 w-30"}`}
+        className={`relative shrink-0 ${line ? `md:h-20 md:w-33 ${contacto ? "h-20 w-33" : "h-19 w-31"}` : marketing ? "h-20 w-33 lg:mt-1 lg:h-18 lg:w-30" : "mt-1 h-18 w-30"}`}
       >
         <input id={`${idPrefix}-${name}`} aria-labelledby={`${idPrefix}-${name}-texto`} ref={field.ref} name={field.name} type="checkbox" aria-invalid={fieldState.error ? "true" : "false"} aria-describedby={`${idPrefix}-${name}-error`} checked={Boolean(field.value)} onBlur={field.onBlur} onChange={(event) => field.onChange(event.target.checked)} className="peer absolute inset-0 z-10 h-full w-full cursor-pointer opacity-0" />
         <label htmlFor={`${idPrefix}-${name}`} className={`flex h-full w-full cursor-pointer items-center overflow-hidden rounded-full px-3 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-slate ${field.value ? `justify-end ${line ? "bg-[#383838]" : "bg-slate"}` : `justify-start ${line ? "bg-[#aeaeae]" : "bg-light-gray"}`}`}>

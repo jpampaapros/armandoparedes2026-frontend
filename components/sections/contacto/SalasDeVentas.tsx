@@ -12,7 +12,7 @@ type SalasDeVentasProps = {
 export function SalasDeVentas({ titulo = "Visítanos en nuestras salas de ventas", cards }: SalasDeVentasProps) {
   return (
     <div>
-      <h2 className="m-0 font-libre-bodoni text-26 font-normal leading-29 md:text-36 md:leading-40 text-[#0b0b0b]">{titulo}</h2>
+      <h2 className="m-0 font-libre-bodoni text-26 font-normal leading-28 md:text-36 md:leading-40 text-[#0b0b0b]">{titulo}</h2>
       {cards.length > 0 && (
         <div className="mt-24 grid grid-cols-1 gap-40 md:mt-20 md:grid-cols-2 md:gap-x-12">
           {cards.map((card, index) => <SalaCard key={`${card.titulo}-${index}`} {...card} />)}
@@ -35,7 +35,7 @@ function SalaCard({ titulo, telefono, direccion, horario, google_maps, waze, ima
 
   return (
     <article className="flex min-w-0 flex-col gap-20">
-      <div className="relative h-317 w-full md:h-530">
+      <div className="relative h-337 w-full md:h-530">
         {imagen && <ImagenAcf imagen={imagen} alt={imagen.alt || titulo || ""} sizes="(min-width: 768px) 45vw, 100vw" />}
       </div>
       <div className="flex flex-col gap-8 border-0 border-t border-solid border-[#868686] pt-8 text-[#383838]">
