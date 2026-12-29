@@ -646,9 +646,11 @@ export function Banner({ titleSlides, imageSlides, ocultar_en_movil = false }: B
     <section
       ref={sectionRef}
       data-intro-banner
-      className={`bb2 relative flex w-full flex-col items-center overflow-x-hidden overflow-anchor-none bg-white md:h-auto ${ocultar_en_movil ? "hidden md:block" : ""} ${
+      className={`bb2 relative flex w-full flex-col items-center overflow-x-clip overflow-anchor-none bg-white md:h-auto ${ocultar_en_movil ? "hidden md:block" : ""} ${
+        // overflow-x-clip y no hidden: hidden vuelve la sección desplazable en vertical
+        // (los bullets sobresalen por abajo) y en móvil se traga el primer deslizamiento.
         // Con texto: texto + media. Sin texto: media fijo 75svh en mobile (no crece al scrollear).
-        showText ? "min-h-[100svh]" : "h-[75svh] overflow-hidden md:h-[100svh]"
+        showText ? "min-h-[100svh]" : "h-[75svh] md:h-[100svh] md:overflow-hidden"
       }`}
     >
       {showText && (
