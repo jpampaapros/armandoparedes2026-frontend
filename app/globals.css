@@ -79,9 +79,8 @@
   --header-height: calc(60 * var(--fx));
   --header-padding-x: calc(16 * var(--fx));
   /* El banner del home lo anima la intro (intro-banner-pad), por eso su
-     padding-top vive aquí y no como utilidad suelta. En mobile iguala el alto
-     de los dots (40 + 6 + 32) para que el título quede centrado en el bloque. */
-  --banner-padding-top: calc(78 * var(--fx));
+     padding-top vive aquí y no como utilidad suelta. */
+  --banner-padding-top: calc(57 * var(--fx));
   --intro-duration: 3600ms;
 }
 
