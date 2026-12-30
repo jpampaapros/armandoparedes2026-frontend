@@ -537,7 +537,7 @@ html[data-home-intro-seen] .intro-curtain {
 
 .footer-headline {
   /* ~12cqi: “MÁS PLANES,” en mayúsculas cabe en el slot junto a las columnas. */
-  font-size: clamp(2rem, 12cqi, calc(135 * var(--fx)));
+  font-size: clamp(2rem, 12cqi, calc(140 * var(--fx)));
 }
 
 @media (max-width: 767px) {

@@ -35,7 +35,7 @@ export function ProyectosEntregados({
 
   return (
     <section
-      className={`w-full bg-[#f9f9f9] px-15 py-52 md:px-72 md:pb-50 md:pt-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}
+      className={`w-full bg-[#f9f9f9] px-15 py-52 md:px-72 md:pb-50 md:pt-100 ${ocultar_en_movil ? "hidden md:block" : ""}`}
     >
       <div className="mx-auto flex max-w-1440 flex-col gap-32 md:gap-48">
         <div className="flex w-full flex-col gap-32">

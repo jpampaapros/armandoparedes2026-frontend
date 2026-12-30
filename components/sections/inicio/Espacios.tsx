@@ -13,7 +13,7 @@ export function Espacios({ titulo, subtitulo, indicadores, ocultar_en_movil = fa
   const items = indicadores?.filter(Boolean) ?? [];
 
   return (
-    <section className={`w-full bg-white px-15 pt-52 md:px-80 md:pt-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}>
+    <section className={`w-full bg-white px-15 pt-52 md:px-80 md:pt-100 ${ocultar_en_movil ? "hidden md:block" : ""}`}>
       <div className="mx-auto w-full max-w-1440">
         <div className="mb-0 max-w-1296 md:mb-60">
           {subtitulo && (

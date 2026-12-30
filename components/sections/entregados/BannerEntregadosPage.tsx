@@ -82,7 +82,7 @@ export function BannerEntregadosPage({
       {/* La capa y el texto dejan pasar el arrastre hacia el slider. */}
       <div className="pointer-events-none absolute inset-0 bg-[#000]/35" />
 
-      <div className="pointer-events-none relative mx-auto flex h-full max-w-1440 flex-col items-end justify-end gap-20 px-24 py-48 text-white md:px-56 md:*:pointer-events-auto [&_a]:pointer-events-auto">
+      <div className="pointer-events-none relative mx-auto flex h-full max-w-1440 flex-col items-end justify-end gap-20 px-24 py-48 text-white md:px-46 md:*:pointer-events-auto [&_a]:pointer-events-auto">
         {titulo && (
           <h1
             className="m-0 w-full font-libre-bodoni text-50 font-bold leading-56 text-white md:w-524 md:text-70 md:leading-76 [&_p]:m-0 [&_p]:font-bold"

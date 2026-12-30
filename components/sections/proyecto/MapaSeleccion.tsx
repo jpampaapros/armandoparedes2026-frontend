@@ -71,7 +71,7 @@ export function UbicacionItem({ punto, className, underlineColor, children }: Ub
       aria-pressed={activo}
       onClick={() => seleccionar(punto)}
       className={cn(
-        "w-full cursor-pointer appearance-none border-0 bg-transparent p-0 text-left font-[inherit] transition-opacity hover:opacity-70",
+        "group w-full cursor-pointer appearance-none border-0 bg-transparent p-0 text-left font-[inherit] transition-opacity hover:opacity-70",
         activo && "underline underline-offset-4",
         className,
       )}

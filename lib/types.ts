@@ -323,7 +323,7 @@ export type WPPost = {
       alt_text?: string;
       media_details?: { width?: number; height?: number };
     }[];
-    "wp:term"?: { taxonomy: string; name: string }[][];
+    "wp:term"?: { taxonomy: string; name: string; slug?: string }[][];
   };
 };
 

@@ -102,3 +102,75 @@ export function filterBlogCategories(categories: WPCategory[]): WPCategory[] {
     (c) => c.parent === 0 && !HIDDEN_BLOG_CATEGORY_SLUGS.includes(c.slug),
   );
 }
+
+/** Posiciones en la grilla de destacados del blog (taxonomía «Orden destacados» en WP). */
+export type FeaturedPostSlots = {
+  /** Valor 1 — fila 1, columna principal (izquierda). */
+  row1Left?: WPPost;
+  /** Valor 2 — fila 1, columna lateral (derecha). */
+  row1Right?: WPPost;
+  /** Valor 3 — fila 2, columna principal. */
+  row2Left?: WPPost;
+  /** Valor 4 — fila 2, columna lateral. */
+  row2Right?: WPPost;
+};
+
+function isOrdenDestacadosTaxonomy(taxonomy: string) {
+  const key = taxonomy.toLowerCase().replace(/_/g, "-");
+  return key.includes("orden") && key.includes("destacad");
+}
+
+/** Número 1–4 del término asignado al post, o `undefined` si no tiene. */
+export function getOrdenDestacado(post: WPPost): number | undefined {
+  const terms = post._embedded?.["wp:term"]?.flat() ?? [];
+  const term = terms.find((t) => isOrdenDestacadosTaxonomy(t.taxonomy));
+  if (!term) return undefined;
+  const raw = term.slug?.trim() || term.name?.trim() || "";
+  const n = Number.parseInt(raw, 10);
+  return n >= 1 && n <= 4 ? n : undefined;
+}
+
+const FEATURED_SLOT_KEYS: (keyof FeaturedPostSlots)[] = [
+  "row1Left",
+  "row1Right",
+  "row2Left",
+  "row2Right",
+];
+
+const ORDEN_TO_SLOT: Record<number, keyof FeaturedPostSlots> = {
+  1: "row1Left",
+  2: "row1Right",
+  3: "row2Left",
+  4: "row2Right",
+};
+
+/** Asigna sticky posts a sus celdas según taxonomía; huecos con el resto (orden por fecha del fetch). */
+export function buildFeaturedSlots(posts: WPPost[]): FeaturedPostSlots {
+  const slots: FeaturedPostSlots = {};
+  const unassigned: WPPost[] = [];
+
+  for (const post of posts) {
+    const orden = getOrdenDestacado(post);
+    const key = orden ? ORDEN_TO_SLOT[orden] : undefined;
+    if (key && !slots[key]) slots[key] = post;
+    else unassigned.push(post);
+  }
+
+  for (const key of FEATURED_SLOT_KEYS) {
+    if (!slots[key] && unassigned.length > 0) {
+      slots[key] = unassigned.shift();
+    }
+  }
+
+  return slots;
+}
+
+/**
+ * Orden interno del layout: [fila1 izq, fila2 izq, fila1 der, fila2 der]
+ * (compatible con la grilla actual de `BlogFeaturedSection`).
+ */
+export function featuredPostsLayoutOrder(slots: FeaturedPostSlots): WPPost[] {
+  return [slots.row1Left, slots.row2Left, slots.row1Right, slots.row2Right].filter(
+    (post): post is WPPost => Boolean(post),
+  );
+}
