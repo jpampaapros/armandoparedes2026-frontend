@@ -1,0 +1,69 @@
+/* Caja fija 40×40 de cada ícono en la ficha técnica. */
+.iconSlot {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/*
+ * Icono teñido por máscara: background = color ACF; la imagen solo define la forma.
+ * Usado con blob: (CMS) o url local del sprite.
+ */
+.iconMaskUpload {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--ficha-icon-color);
+  -webkit-mask-image: var(--ficha-icon-mask-url);
+  mask-image: var(--ficha-icon-mask-url);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+}
+
+/* SVG oculto: solo define el filtro feFlood con el hex de ACF. */
+.iconFilterSvg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* PNG del CMS; el tinte exacto lo aplica filter: url(#…) en el componente. */
+.iconImgRecolor {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Sprite por defecto (/icons/ficha-iconos.webp) cuando no hay icono en ACF. */
+.iconMaskSpriteWrap {
+  position: absolute;
+  inset: 0;
+}
+
+/* Recorte por fila (porcentajes Figma) sobre la lámina del sprite. */
+.iconMaskSprite {
+  position: absolute;
+  background-color: var(--ficha-icon-color);
+  -webkit-mask-image: var(--ficha-icon-mask-url);
+  mask-image: var(--ficha-icon-mask-url);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  -webkit-mask-mode: alpha;
+  mask-mode: alpha;
+}
