@@ -96,6 +96,7 @@ export function ProjectSectionMapper({
               color_titulo: fichaSection.color_titulo,
               color_iconos: fichaSection.color_iconos,
               color_botones: fichaSection.color_botones,
+              color_texto_botones: fichaSection.color_texto_botones,
               direccion: fichaSection.direccion,
               pisos: fichaSection.pisos,
               area: fichaSection.area,

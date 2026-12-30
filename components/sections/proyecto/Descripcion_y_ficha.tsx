@@ -1,7 +1,9 @@
-import Image from "next/image";
 import { SmartLink } from "@/components/SmartLink";
 import type { ACFImage, ACFLink } from "@/lib/types";
-import { stripHtml } from "@/lib/utils";
+import { normalizeAcfColor, stripHtml } from "@/lib/utils";
+import styles from "./Descripcion_y_ficha.module.css";
+import { FichaIconoSubido } from "./FichaIconoSubido";
+import { iconMaskStyle } from "./ficha-icon-mask";
 
 const ICON_SPRITE = "/icons/ficha-iconos.webp";
 
@@ -14,19 +16,41 @@ const SPRITE_RECORTES = {
 
 type SpriteKey = keyof typeof SPRITE_RECORTES;
 
-function FichaSpriteIcon({ name, color }: { name: SpriteKey; color: string }) {
-  const recorte = SPRITE_RECORTES[name];
-  const mask = `url(${ICON_SPRITE}) 0 0 / 100% 100% no-repeat`;
+/** Icono teñido vía CSS mask (mismo origen: sprite local o blob del CMS en el cliente). */
+function FichaMaskedIcon({
+  maskUrl,
+  recorte,
+  color,
+}: {
+  maskUrl: string;
+  recorte?: (typeof SPRITE_RECORTES)[SpriteKey];
+  color: string;
+}) {
+  const variables = iconMaskStyle(color, maskUrl);
+
+  if (recorte) {
+    return (
+      <span aria-hidden className={styles.iconSlot}>
+        <span className={styles.iconMaskSpriteWrap}>
+          <span className={styles.iconMaskSprite} style={{ ...variables, ...recorte }} />
+        </span>
+      </span>
+    );
+  }
+
   return (
-    <span aria-hidden className="relative block size-40 shrink-0 overflow-hidden" style={{ color }}>
-      <span
-        className="absolute bg-current"
-        style={{ ...recorte, mask, WebkitMask: mask }}
-      />
+    <span aria-hidden className={styles.iconSlot}>
+      <span className={styles.iconMaskUpload} style={variables} />
     </span>
   );
 }
 
+/** Íconos por defecto del diseño (lámina ficha-iconos.webp). */
+function FichaSpriteIcon({ name, color }: { name: SpriteKey; color: string }) {
+  return <FichaMaskedIcon maskUrl={ICON_SPRITE} recorte={SPRITE_RECORTES[name]} color={color} />;
+}
+
+/** CMS: PNG personalizado (cliente). Sin URL: sprite por campo. */
 function FichaIconCell({
   icono,
   fallback,
@@ -37,11 +61,7 @@ function FichaIconCell({
   iconColor: string;
 }) {
   if (icono?.url) {
-    return (
-      <span className="relative block size-40 shrink-0">
-        <Image src={icono.url} alt="" fill className="object-contain" unoptimized />
-      </span>
-    );
+    return <FichaIconoSubido url={icono.url} color={iconColor} />;
   }
   return <FichaSpriteIcon name={fallback} color={iconColor} />;
 }
@@ -65,7 +85,7 @@ function FichaRow({
   if (!value) return null;
   return (
     <li
-      className="flex items-center gap-25 py-0"
+      className="flex items-center gap-25 py-5 md:py-0"
       style={{
         borderColor,
         borderStyle: "solid",
@@ -94,6 +114,7 @@ export type DescripcionYFichaFicha = {
   color_titulo?: string;
   color_iconos?: string;
   color_botones?: string;
+  color_texto_botones?: string;
   direccion?: string;
   pisos?: string;
   area?: string;
@@ -142,8 +163,11 @@ export function Descripcion_y_ficha({
   const htmlDescripcion = descripcion?.descripcion?.trim();
   const tituloFicha = ficha?.titulo?.trim() || "Ficha Técnica";
   const fondo = ficha?.color_fondo?.trim() || "#bf9073";
-  const textColor = ficha?.color_titulo?.trim() || "#ffffff";
-  const iconColor = ficha?.color_iconos?.trim() || textColor;
+  const textColor = normalizeAcfColor(ficha?.color_titulo) || "#ffffff";
+  // Si `color_iconos` viene vacío, los íconos heredan el color del título.
+  const iconColor = normalizeAcfColor(ficha?.color_iconos) ?? textColor;
+  const buttonBackground = normalizeAcfColor(ficha?.color_botones);
+  const buttonTextColor = normalizeAcfColor(ficha?.color_texto_botones) ?? "#0b0b0b";
   const borderRows = "#99735c";
 
   const filas = [
@@ -228,15 +252,26 @@ export function Descripcion_y_ficha({
             {ficha?.brochure?.url ? (
               <SmartLink
                 link={ficha.brochure}
-                className="flex w-full items-center justify-center gap-6 rounded-4 bg-[#f9f9f9] px-21 py-13 font-poppins text-17 font-light leading-22 text-[#0b0b0b] transition-opacity hover:opacity-90"
-                style={
-                  ficha.color_botones
-                    ? { backgroundColor: ficha.color_botones, color: "#0b0b0b" }
-                    : { color: "#0b0b0b" }
-                }
+                className="flex w-full items-center justify-center gap-6 rounded-4 bg-[#f9f9f9] px-21 py-13 font-poppins text-17 font-light leading-22 transition-opacity hover:opacity-90"
+                style={{
+                  color: buttonTextColor,
+                  ...(buttonBackground ? { backgroundColor: buttonBackground } : {}),
+                }}
               >
                 {ficha.brochure.title?.trim() || "Descargar brochure"}
-                <Image src="/icons/download.svg" alt="" width={20} height={20} className="size-20 shrink-0" />
+                <svg
+                  aria-hidden
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="size-20 shrink-0"
+                >
+                  <path
+                    d="M9.99999 13.333L5.83333 9.16634L6.99999 7.95801L9.16666 10.1247V3.33301H10.8333V10.1247L13 7.95801L14.1667 9.16634L9.99999 13.333ZM4.99999 16.6663C4.54166 16.6663 4.1493 16.5031 3.82291 16.1768C3.49652 15.8504 3.33333 15.458 3.33333 14.9997V12.4997H4.99999V14.9997H15V12.4997H16.6667V14.9997C16.6667 15.458 16.5035 15.8504 16.1771 16.1768C15.8507 16.5031 15.4583 16.6663 15 16.6663H4.99999Z"
+                    fill="currentColor"
+                  />
+                </svg>
               </SmartLink>
             ) : null}
           </div>

@@ -40,6 +40,20 @@ export function acfTrimmedString(value: unknown): string | undefined {
   return trimmed || undefined;
 }
 
+/**
+ * Normaliza colores del color picker ACF (ficha: `color_iconos`, `color_titulo`, etc.).
+ * WordPress a veces envía hex sin `#` o `false` cuando está vacío.
+ */
+export function normalizeAcfColor(value: unknown): string | undefined {
+  if (value == null || value === false) return undefined;
+  const trimmed = String(value).trim();
+  if (!trimmed) return undefined;
+  if (/^#[\da-f]{3,8}$/i.test(trimmed)) return trimmed;
+  if (/^[\da-f]{6}$/i.test(trimmed)) return `#${trimmed}`;
+  if (/^rgba?\(/i.test(trimmed)) return trimmed;
+  return trimmed;
+}
+
 /** Nombre del término `distrito` asignado al proyecto en WordPress. */
 export function projectDistritoName(project?: Project | null): string | undefined {
   const name = project?._embedded?.["wp:term"]
