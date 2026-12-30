@@ -206,7 +206,7 @@ function HomeBlogSlider({ texto, titulo, boton, posts }: BlogSliderVariantProps)
   const mainTitulo = titulo?.trim();
 
   return (
-    <section className="w-full bg-[#eee] px-15 py-52 md:px-72 md:py-100">
+    <section className="w-full bg-[#eee] px-15 py-52 md:px-72 md:py-90">
       <div className="mx-auto flex max-w-1440 flex-col gap-24">
         <div className="flex w-full flex-col gap-24">
           <div className="flex flex-col items-start gap-24 md:flex-row md:items-end md:justify-between">

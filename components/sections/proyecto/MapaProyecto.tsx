@@ -37,7 +37,7 @@ function PlaceCard({
   const minutos = ubicacion.minutos?.trim();
 
   return (
-    <UbicacionItem punto={punto} className="block w-full">
+    <UbicacionItem punto={punto} className="block w-full" underlineColor={borderColor}>
       <div
         className="flex w-full items-center gap-8 rounded-4 px-6 py-4"
         style={{

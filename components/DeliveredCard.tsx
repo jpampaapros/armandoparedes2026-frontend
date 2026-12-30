@@ -56,7 +56,7 @@ export function DeliveredCard({
             alt={image.alt_text || project.title.rendered}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-            sizes="(max-width: 768px) 382px, 500px"
+            sizes="(max-width: 768px) 382px, 42vw"
             priority={priority}
           />
         )}

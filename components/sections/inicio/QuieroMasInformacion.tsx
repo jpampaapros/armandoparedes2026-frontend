@@ -21,7 +21,7 @@ export function QuieroMasInformacion({
   return (
     <section
       data-layout="quiero_mas_informacion"
-      className={`w-full bg-[#eee] px-16 py-80 lg:px-72 lg:py-100 ${ocultar_en_movil ? "hidden md:block" : ""}`}
+      className={`w-full bg-[#eee] px-16 py-80 lg:px-72 lg:py-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}
     >
       <ContactoForm
         variant="home"

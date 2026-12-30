@@ -85,7 +85,7 @@ function FichaRow({
   if (!value) return null;
   return (
     <li
-      className="flex items-center gap-25 py-5 md:py-0"
+      className="flex items-center gap-25 py-5 md:py-3"
       style={{
         borderColor,
         borderStyle: "solid",

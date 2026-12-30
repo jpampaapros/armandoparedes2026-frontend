@@ -1,0 +1,32 @@
+/*
+  Fade en la propia imagen (máscara alpha).
+  Blanco opaco = se ve la ilustración; blanco transparente = se ve el fondo de la section.
+  No usar #000: en -webkit-mask eso se interpola como gris oscuro.
+*/
+.fondoImagen,
+.fondoImagen img {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0%) 0%,
+    rgb(255 255 255 / 100%) 22%,
+    rgb(255 255 255 / 100%) 78%,
+    rgb(255 255 255 / 0%) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0%) 0%,
+    rgb(255 255 255 / 100%) 22%,
+    rgb(255 255 255 / 100%) 78%,
+    rgb(255 255 255 / 0%) 100%
+  );
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-mode: alpha;
+}
+
+.fondoImagen {
+  position: absolute;
+  inset: 0;
+}

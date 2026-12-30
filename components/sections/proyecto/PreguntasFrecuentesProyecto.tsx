@@ -9,7 +9,7 @@ export function PreguntasFrecuentesProyecto({
   color_titulo,
   ocultar_en_movil,
   color_borde,
-  margin = "mt-52 md:mt-90",
+  margin = "mt-52 md:mt-0",
   layout = "project",
 }: {
   titulo?: string;
@@ -34,7 +34,7 @@ export function PreguntasFrecuentesProyecto({
   return (
     <section
       aria-labelledby={sectionId}
-      className={`w-full px-16 py-80 md:px-80 md:py-100 ${ocultar_en_movil ? "hidden md:block" : ""} ${margin}`}
+      className={`w-full px-16 py-80 md:px-80 md:py-90 ${ocultar_en_movil ? "hidden md:block" : ""} ${margin}`}
     >
       <div className="mx-auto w-full max-w-1440">
         <div className="flex flex-col gap-12">

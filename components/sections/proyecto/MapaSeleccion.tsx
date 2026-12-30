@@ -54,10 +54,12 @@ export function mostrarMapa(el: HTMLElement | null) {
 type UbicacionItemProps = {
   punto: LatLng | null;
   className?: string;
+  /** Mismo tono que el borde de la tarjeta (`color_box_alrededores`). */
+  underlineColor?: string;
   children: ReactNode;
 };
 
-export function UbicacionItem({ punto, className, children }: UbicacionItemProps) {
+export function UbicacionItem({ punto, className, underlineColor, children }: UbicacionItemProps) {
   const { seleccion, seleccionar } = useMapaSeleccion();
 
   if (!punto) return <div className={className}>{children}</div>;
@@ -73,6 +75,11 @@ export function UbicacionItem({ punto, className, children }: UbicacionItemProps
         activo && "underline underline-offset-4",
         className,
       )}
+      style={
+        activo && underlineColor
+          ? { textDecorationColor: underlineColor }
+          : undefined
+      }
     >
       {children}
     </button>

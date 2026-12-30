@@ -89,7 +89,7 @@
     --width-screen: 1440;
     --header-height: calc(60 * var(--fx));
     --header-padding-x: calc(80 * var(--fx));
-    --banner-padding-top: calc(185 * var(--fx));
+    --banner-padding-top: calc(183 * var(--fx));
   }
 }
 
