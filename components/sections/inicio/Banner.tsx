@@ -346,10 +346,10 @@ function BannerVideo({
       {showVideoCopy ? (
         <div className="pointer-events-none absolute inset-0 z-10">
           <div
-            className="absolute inset-y-0 left-0 w-[min(514px,72%)] bg-gradient-to-r from-black/70 via-black/35 to-transparent"
+            className="absolute inset-x-0 bottom-0 top-1/3 bg-gradient-to-t from-black/70 via-black/35 to-transparent md:right-auto md:top-0 md:w-[min(514px,72%)] md:bg-gradient-to-r"
             aria-hidden
           />
-          <div className="pointer-events-auto absolute bottom-72 left-16 flex max-w-[min(900px,85%)] flex-col items-start gap-12 md:bottom-80 md:left-80 md:gap-16">
+          <div className="pointer-events-auto absolute inset-x-16 bottom-72 flex flex-col items-center gap-12 text-center md:right-auto md:bottom-80 md:left-80 md:max-w-[min(900px,85%)] md:items-start md:gap-16 md:text-left">
             {videoTitle ? (
               <h2 className="m-0 font-libre-bodoni text-38 font-bold leading-[1.09] text-white md:text-70 md:leading-76">
                 <span className="block">{titleLine1}</span>
@@ -646,9 +646,11 @@ export function Banner({ titleSlides, imageSlides, ocultar_en_movil = false }: B
     <section
       ref={sectionRef}
       data-intro-banner
-      className={`bb2 relative flex w-full flex-col items-center overflow-x-hidden overflow-anchor-none bg-white md:h-auto ${ocultar_en_movil ? "hidden md:block" : ""} ${
+      className={`bb2 relative flex w-full flex-col items-center overflow-x-clip overflow-anchor-none bg-white md:h-auto ${ocultar_en_movil ? "hidden md:block" : ""} ${
+        // overflow-x-clip y no hidden: hidden vuelve la sección desplazable en vertical
+        // (los bullets sobresalen por abajo) y en móvil se traga el primer deslizamiento.
         // Con texto: texto + media. Sin texto: media fijo 75svh en mobile (no crece al scrollear).
-        showText ? "min-h-[100svh]" : "h-[75svh] overflow-hidden md:h-[100svh]"
+        showText ? "min-h-[100svh]" : "h-[75svh] md:h-[100svh] md:overflow-hidden"
       }`}
     >
       {showText && (

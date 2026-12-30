@@ -66,6 +66,8 @@ export function ProyectosVentaEntregados({
               <EmblaSlider
                 slides={filtered}
                 slideClassName="basis-352! pl-15 last:basis-367! last:pr-15 md:basis-571! md:pl-0 md:pr-11 md:last:basis-560! md:last:pr-0"
+                gap={0}
+                roundSlidesOnDesktop={false}
                 loop={false}
                 showArrows={false}
                 onApiReady={setEmblaApi}
