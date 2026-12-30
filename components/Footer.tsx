@@ -221,7 +221,7 @@ export async function Footer() {
             </div>
           ) : null}
 
-          <div className="grid w-full shrink-0 grid-cols-2 items-start gap-x-23 gap-y-30 md:w-max md:gap-x-72 md:gap-y-40">
+          <div className="grid w-full shrink-0 grid-cols-2 items-start gap-x-23 gap-y-30 md:w-max md:gap-x-72 md:gap-y-40 md:mb-50">
             {linkColumns.map((column, index) => (
               <FooterColumn key={index} title={column.title}>
                 <ul className="m-0 flex list-none flex-col gap-9 p-0 md:gap-12">

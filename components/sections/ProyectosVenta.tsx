@@ -25,7 +25,7 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
   return (
     <section
       data-layout={dataLayout}
-      className={`w-full bg-white px-15 py-52 md:px-80 md:py-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}
+      className={`w-full bg-white px-15 py-52 md:px-80 md:py-100 ${ocultar_en_movil ? "hidden md:block" : ""}`}
     >
       <div className="mx-auto w-full max-w-1440">
         {preTitulo && (
@@ -93,10 +93,17 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
               slideClassName="shrink-0 basis-817!"
               gap={11}
               showArrows={false}
+              roundSlidesOnDesktop={false}
               onApiReady={setEmblaApi}
               renderSlide={(project) => (
-                <div className="h-665 w-full overflow-hidden rounded-5 [&_[data-project-card]]:h-full [&_[data-project-card]]:w-full">
-                  <ProjectCard key={project.id} project={project} mobileDescriptionSemibold saleCarousel />
+                <div className="h-665 w-full overflow-hidden rounded-t-5 [&_[data-project-card]]:h-full [&_[data-project-card]]:w-full">
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    mobileDescriptionSemibold
+                    saleCarousel
+                    desktopTopRadiusOnly
+                  />
                 </div>
               )}
             />

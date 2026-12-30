@@ -206,7 +206,7 @@ function HomeBlogSlider({ texto, titulo, boton, posts }: BlogSliderVariantProps)
   const mainTitulo = titulo?.trim();
 
   return (
-    <section className="w-full bg-[#eee] px-15 py-52 md:px-72 md:py-100">
+    <section className="w-full px-15 py-52 md:px-72 md:py-100">
       <div className="mx-auto flex max-w-1440 flex-col gap-24">
         <div className="flex w-full flex-col gap-24">
           <div className="flex flex-col items-start gap-24 md:flex-row md:items-end md:justify-between">
@@ -217,9 +217,10 @@ function HomeBlogSlider({ texto, titulo, boton, posts }: BlogSliderVariantProps)
                 </p>
               )}
               {mainTitulo && (
-                <h2 className="m-0 font-libre-bodoni text-38 font-bold leading-[1.1] text-black md:text-70 md:leading-76">
-                  {mainTitulo}
-                </h2>
+                <h2
+                  className="m-0 font-libre-bodoni text-38 font-bold leading-[1.1] text-black md:text-70 md:leading-76"
+                  dangerouslySetInnerHTML={{ __html: mainTitulo }}
+                />
               )}
             </div>
             {boton && (
@@ -295,9 +296,8 @@ function ClassicBlogSlider({ titulo, boton, posts, variant = "dark" }: BlogSlide
                 className={`font-gotham text-36 font-bold leading-[1.1] md:text-60 ${
                   isLight ? "text-near-black" : "text-white"
                 }`}
-              >
-                {titulo}
-              </h2>
+                dangerouslySetInnerHTML={{ __html: titulo.trim() }}
+              />
             )}
             {activeBlogLink && (
               <SmartLink

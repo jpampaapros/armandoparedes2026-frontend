@@ -89,7 +89,7 @@
     --width-screen: 1440;
     --header-height: calc(60 * var(--fx));
     --header-padding-x: calc(80 * var(--fx));
-    --banner-padding-top: calc(185 * var(--fx));
+    --banner-padding-top: calc(183 * var(--fx));
   }
 }
 
@@ -537,7 +537,7 @@ html[data-home-intro-seen] .intro-curtain {
 
 .footer-headline {
   /* ~12cqi: “MÁS PLANES,” en mayúsculas cabe en el slot junto a las columnas. */
-  font-size: clamp(2rem, 12cqi, calc(135 * var(--fx)));
+  font-size: clamp(2rem, 12cqi, calc(140 * var(--fx)));
 }
 
 @media (max-width: 767px) {

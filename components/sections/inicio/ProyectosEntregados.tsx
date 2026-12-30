@@ -63,8 +63,8 @@ export function ProyectosEntregados({
         <div className="flex w-full flex-col gap-24">
           <EmblaSlider
             slides={sorted}
-            slidesPerView={1}
-            slideClassName="basis-382! md:basis-500! shrink-0"
+            slidesPerView={{ base: 1, md: 2.5 }}
+            slideClassName="shrink-0 max-md:basis-382!"
             gap={12}
             align="start"
             loop={false}

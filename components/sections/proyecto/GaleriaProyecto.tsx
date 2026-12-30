@@ -121,7 +121,7 @@ export function GaleriaProyecto(props: GaleriaProyectoProps) {
                   )}
                   {stripHtml(slide.descripcion).trim() && (
                     <div
-                      className="font-poppins text-15 font-light leading-20 text-[#868686] md:text-17 md:leading-22 [&_p]:m-0 [&_p+p]:mt-8"
+                      className="font-poppins text-15 font-light leading-20 [&_*]:text-[#868686] md:text-17 md:leading-22 [&_p]:m-0 [&_p+p]:mt-8"
                       dangerouslySetInnerHTML={{ __html: slide.descripcion! }}
                     />
                   )}

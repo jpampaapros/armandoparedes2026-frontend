@@ -12,7 +12,7 @@ type QuienEsArmandoProps = {
 
 export function QuienEsArmando({ titulo, imagen_fondo, descripcion, boton, ocultar_en_movil = false }: QuienEsArmandoProps) {
   return (
-    <section className={`relative min-h-369 w-full items-center justify-center overflow-hidden md:min-h-613 ${ocultar_en_movil ? "hidden md:flex" : "flex"}`}>
+    <section className={`relative min-h-369 w-full items-center justify-center overflow-hidden md:min-h-680 ${ocultar_en_movil ? "hidden md:flex" : "flex"}`}>
       {imagen_fondo?.url && (
         <Image
           src={imagen_fondo.url}
@@ -38,7 +38,7 @@ export function QuienEsArmando({ titulo, imagen_fondo, descripcion, boton, ocult
         {boton && (
           <SmartLink
             link={boton}
-            className="flex md:inline-flex font-poppins h-50 min-w-250 items-center justify-center bg-[#383838]/50 px-24 text-17 font-light text-white transition-opacity hover:opacity-90 md:h-50"
+            className="flex md:inline-flex font-poppins h-50 min-w-209 items-center justify-center bg-[#383838]/50 px-24 text-17 font-light text-white transition-opacity hover:opacity-90"
           />
         )}
       </div>

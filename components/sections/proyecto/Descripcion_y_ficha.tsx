@@ -85,7 +85,7 @@ function FichaRow({
   if (!value) return null;
   return (
     <li
-      className="flex items-center gap-25 py-5 md:py-0"
+      className="flex items-center gap-25 py-5 md:py-3"
       style={{
         borderColor,
         borderStyle: "solid",
@@ -168,7 +168,7 @@ export function Descripcion_y_ficha({
   const iconColor = normalizeAcfColor(ficha?.color_iconos) ?? textColor;
   const buttonBackground = normalizeAcfColor(ficha?.color_botones);
   const buttonTextColor = normalizeAcfColor(ficha?.color_texto_botones) ?? "#0b0b0b";
-  const borderRows = "#99735c";
+  const borderRows = "rgb(0 0 0 / 35%)";
 
   const filas = [
     {
@@ -200,7 +200,7 @@ export function Descripcion_y_ficha({
       style={{ backgroundColor: fondo }}
     >
       <div
-        className="mx-auto flex w-full max-w-1440 flex-col items-start justify-between gap-36 px-24 pb-32 pt-48 md:flex-row md:gap-24 md:px-72 md:py-100"
+        className="mx-auto flex w-full max-w-1440 flex-col items-start justify-between gap-36 px-24 pb-32 pt-48 md:flex-row md:gap-24 md:px-60 md:py-100"
         style={{ color: textColor }}
       >
         {descripcionOk ? (

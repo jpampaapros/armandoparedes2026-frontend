@@ -9,7 +9,7 @@ export function PreguntasFrecuentesProyecto({
   color_titulo,
   ocultar_en_movil,
   color_borde,
-  margin = "mt-52 md:mt-90",
+  margin = "mt-52 md:mt-0",
   layout = "project",
 }: {
   titulo?: string;

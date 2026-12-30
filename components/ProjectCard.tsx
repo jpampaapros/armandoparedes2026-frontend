@@ -75,6 +75,7 @@ export function ProjectCard({
   saleCarousel = false,
   saleListing = false,
   projectPageMobile = false,
+  desktopTopRadiusOnly = false,
 }: {
   project: Project;
   compact?: boolean;
@@ -83,6 +84,8 @@ export function ProjectCard({
   saleListing?: boolean;
   /** Tarjeta móvil de «Otros proyectos» en ficha (Figma `20147:23638`). */
   projectPageMobile?: boolean;
+  /** Carrusel «proyectos en venta» en desktop: radio solo arriba (Figma). */
+  desktopTopRadiusOnly?: boolean;
 }) {
   const masProyectosMobile = saleCarousel && projectPageMobile;
   const sliderCard = compact || saleCarousel;
@@ -113,7 +116,7 @@ export function ProjectCard({
         saleListing
           ? "h-370 max-md:rounded-5 md:h-800"
           : saleCarousel
-            ? "h-370 max-md:rounded-5 md:h-665 md:w-full md:rounded-5"
+            ? `h-370 max-md:rounded-5 md:h-665 md:w-full ${desktopTopRadiusOnly ? "md:rounded-t-5" : "md:rounded-5"}`
             : compact
               ? "h-430 md:max-w-630 md:h-680"
               : "h-465 md:max-w-630 md:h-825 md:max-lap:h-640"
@@ -189,7 +192,7 @@ export function ProjectCard({
           ) : null}
           <div className="flex w-full flex-col gap-16">
             <div className="flex items-end gap-20 text-white">
-              <h3 className="m-0 min-w-0 flex-1 font-libre-bodoni text-36 font-normal leading-40">
+              <h3 className="m-0 min-w-0 flex-1 font-libre-bodoni text-40 font-normal leading-40">
                 {project.title.rendered}
               </h3>
               <span className="shrink-0 font-poppins text-15 font-light leading-20 text-white">
@@ -224,10 +227,10 @@ export function ProjectCard({
         <div className={`flex flex-col ${masProyectosMobile ? "max-md:gap-16" : ""}`}>
           {descripcionSimple && saleCarousel && (
             <div
-              className={`w-fit max-w-full rounded-4 md:mb-20 md:px-14 md:py-6 ${
+              className={`w-fit max-w-full rounded-4 md:mb-20 md:px-12 md:py-4 ${
                 masProyectosMobile
                   ? "mb-0 border border-[#ffffff42] bg-[#70707061] px-12 py-4 backdrop-blur-[7px] md:mb-20 md:border-white/70 md:bg-black/30 md:px-14 md:py-6"
-                  : "mb-12 border border-white/70 bg-black/30 px-12 py-5"
+                  : "mb-12 border border-white/70 bg-[#707070]/38 px-12 py-5"
               }`}
               data-card-badge
             >
@@ -245,9 +248,9 @@ export function ProjectCard({
           <div className={`flex flex-col ${masProyectosMobile ? "max-md:gap-12" : ""}`}>
           <div className={`flex items-center justify-between ${masProyectosMobile ? "max-md:block" : ""}`}>
             <h3
-              className={`mb-20 text-26 leading-33 text-white ${
+              className={`mb-16 text-26 leading-0 text-white md:text-nowrap ${
                 saleCarousel ? "normal-case font-libre-bodoni font-regular max-md:mb-16" : saleListing ? "font-libre-bodoni font-normal normal-case max-md:mb-0" : "uppercase"
-              } ${masProyectosMobile ? "max-md:mb-0 max-md:text-36 max-md:leading-40" : ""} ${sliderCard && !saleListing ? "md:text-25" : saleListing ? "max-md:text-14" : "md:text-25 font-bold font-gotham"}`}
+              } ${masProyectosMobile ? "max-md:mb-0 max-md:text-36 max-md:leading-0" : ""} ${sliderCard && !saleListing ? "md:text-25" : saleListing ? "max-md:text-14" : "md:text-25 font-bold font-gotham"}`}
             >
               {project.title.rendered}
             </h3>

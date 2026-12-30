@@ -13,7 +13,7 @@ export function Espacios({ titulo, subtitulo, indicadores, ocultar_en_movil = fa
   const items = indicadores?.filter(Boolean) ?? [];
 
   return (
-    <section className={`w-full bg-white px-15 pt-52 md:px-80 md:pt-90 ${ocultar_en_movil ? "hidden md:block" : ""}`}>
+    <section className={`w-full bg-white px-15 pt-52 md:px-80 md:pt-100 ${ocultar_en_movil ? "hidden md:block" : ""}`}>
       <div className="mx-auto w-full max-w-1440">
         <div className="mb-0 max-w-1296 md:mb-60">
           {subtitulo && (
@@ -26,10 +26,10 @@ export function Espacios({ titulo, subtitulo, indicadores, ocultar_en_movil = fa
           )}
         </div>
 
-        <div className="pt-32 pb-40 md:py-40 hidden md:block">
-          <div className="flex flex-col md:flex-row gap-24 md:gap-10">
+        <div className="pt-32 pb-40 md:py-0 hidden md:block">
+          <div className="flex flex-col md:flex-row gap-24">
             {items.map((item, i) => (
-              <div key={i} className={`md:w-fit flex items-center justify-center gap-24 md:gap-0 ${i !== items.length - 1 && ''}`}>
+              <div key={i} className={`md:w-fit flex items-center justify-center ${i !== items.length - 1 && ''}`}>
                 <div className="flex items-center md:gap-10 border-b border-[#555555]">
                   {item.icono?.trim() ? (
                     <Image
@@ -45,7 +45,7 @@ export function Espacios({ titulo, subtitulo, indicadores, ocultar_en_movil = fa
                   )}
                   <CountUpNumber
                     value={item.numero}
-                    className="font-libre-bodoni text-56 font-bold leading-52 tabular-nums text-black md:text-56 md:leading-120"
+                    className="font-libre-bodoni text-56 font-bold leading-52 tabular-nums text-black md:text-56 md:leading-120 ml-4 mr-24"
                   />
                   <div className="">
                     <div className="font-poppins text-16 font-light leading-30 text-black md:text-17">
