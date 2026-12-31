@@ -33,7 +33,7 @@ export function ProyectosLista({
       data-section="proyectos_en_venta"
       className={
         sectionClassName ??
-        "w-full bg-[#f9f9f9] px-16 pb-80 pt-48 md:px-12 md:pb-12 md:pt-120"
+        "w-full bg-[#f9f9f9] px-16 py-65 md:px-12 md:pb-12 md:pt-120"
       }
     >
       <div className="mx-auto flex w-full max-w-1440 flex-col gap-48">

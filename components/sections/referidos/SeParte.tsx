@@ -142,7 +142,7 @@ export function SeParte({ title, form_id }: SeParteProps) {
 
   return (
     <section data-layout="se_parte" className="w-full bg-[#f9f9f9]">
-      <div className="mx-auto flex w-full max-w-1440 flex-col gap-34 px-15 pb-75 pt-113 md:flex-row md:gap-48 md:px-80 md:py-120">
+      <div className="mx-auto flex w-full max-w-1440 flex-col gap-34 px-15 py-65 md:flex-row md:gap-48 md:px-80 md:py-120">
         <div className="flex items-start justify-between gap-19 md:w-401 md:shrink-0 md:flex-col md:justify-start md:gap-50">
           <div className="flex flex-col gap-19 md:gap-20">
             <span className="font-poppins text-12 font-light uppercase leading-17 text-[#555] md:text-13 md:leading-18">

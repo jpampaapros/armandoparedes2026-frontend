@@ -80,7 +80,7 @@ export function ProyectosEntregados({
   return (
     <section
       data-section="proyectos_entregados"
-      className="w-full bg-[#f9f9f9] px-16 pb-16 pt-80 md:bg-white md:px-72 md:py-100"
+      className="w-full bg-[#f9f9f9] px-16 py-65 md:bg-white md:px-72 md:py-100"
     >
       <div className="mx-auto flex max-w-1440 flex-col gap-32 md:gap-50">
         {(titulo || descripcion) && (
