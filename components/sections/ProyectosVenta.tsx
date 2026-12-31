@@ -25,7 +25,7 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
   return (
     <section
       data-layout={dataLayout}
-      className={`w-full bg-white px-15 py-52 md:px-80 md:py-100 ${ocultar_en_movil ? "hidden md:block" : ""}`}
+      className={`w-full bg-white px-15 py-65 md:px-80 md:py-100 ${ocultar_en_movil ? "hidden md:block" : ""}`}
     >
       <div className="mx-auto w-full max-w-1440">
         {preTitulo && (
