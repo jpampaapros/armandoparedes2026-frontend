@@ -544,6 +544,23 @@ html[data-home-intro-seen] .intro-curtain {
   .footer-headline {
     font-size: calc(60 * var(--fx));
   }
+
+  /* ProjectFilters: Tipo y m² en una fila, 50% cada uno (evita grid/`w-full` que rompe por viewport). */
+  .project-filter-pair {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    min-width: 0;
+    gap: inherit;
+  }
+
+  .project-filter-pair > * {
+    box-sizing: border-box;
+    flex: 1 1 0%;
+    width: 50% !important;
+    max-width: 50% !important;
+    min-width: 0 !important;
+  }
 }
 
 .typewriter-character {

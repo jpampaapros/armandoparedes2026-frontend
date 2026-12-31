@@ -94,7 +94,7 @@ export function Navegacion({ current, entregados }: NavegacionProps) {
     <nav
       data-section="navegacion"
       aria-label="Navegación entre proyectos entregados"
-      className="flex flex-col gap-9 bg-[#e0e0e0] px-15 pb-23 pt-36 font-poppins md:gap-10 md:px-80 md:pb-24 md:pt-24"
+      className="flex flex-col gap-9 bg-[#e0e0e0] px-15 pb-23 pt-13 font-poppins md:gap-10 md:px-80 md:pb-24 md:pt-24"
     >
       {/* Móvil: año arriba y título centrado entre las flechas. Desktop: textos a la izquierda y
           las dos flechas juntas a la derecha. */}

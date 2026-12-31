@@ -184,7 +184,7 @@ export function PlanosProyecto({
       data-layout="planos"
       className={`w-full bg-[#f9f9f9] ${ocultar_en_movil ? "hidden md:block" : ""}`}
     >
-      <div className="mx-auto flex max-w-1440 flex-col gap-24 px-16 py-80 md:px-72 md:pb-100 md:pt-100">
+      <div className="mx-auto flex max-w-1440 flex-col gap-24 px-16 py-65 md:px-72 md:py-100">
         <div className="flex flex-col gap-12 border-b border-[#868686] pb-24 md:flex-row md:items-end md:justify-between md:gap-32">
           <h2
             className="m-0 font-libre-bodoni text-70 font-bold leading-76 text-[#0b0b0b] md:text-50 md:leading-58"

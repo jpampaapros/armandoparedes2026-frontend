@@ -42,7 +42,7 @@ export function FormularioContacto({
   return (
     <section
       data-layout="formulario_contacto"
-      className={`w-full bg-[#eee] px-16 py-80 lg:px-72 lg:py-100 ${ocultar_en_movil ? "hidden md:block" : ""}`}
+      className={`w-full bg-[#eee] px-16 py-65 lg:px-72 lg:py-100 ${ocultar_en_movil ? "hidden md:block" : ""}`}
     >
       <ContactoForm
         variant="project"

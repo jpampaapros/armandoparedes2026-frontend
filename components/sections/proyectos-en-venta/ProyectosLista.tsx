@@ -33,7 +33,7 @@ export function ProyectosLista({
       data-section="proyectos_en_venta"
       className={
         sectionClassName ??
-        "w-full bg-[#f9f9f9] px-16 pb-80 pt-48 md:px-12 md:pb-12 md:pt-120"
+        "w-full bg-[#f9f9f9] px-16 py-65 md:px-12 md:pb-12 md:pt-120"
       }
     >
       <div className="mx-auto flex w-full max-w-1440 flex-col gap-48">
@@ -50,11 +50,7 @@ export function ProyectosLista({
               </h2>
             ) : null}
           </div>
-          <ProjectFilters
-            filters={filters}
-            className="flex flex-wrap content-center items-center gap-12 max-md:[&>*:first-child]:w-full max-md:[&>*:not(:first-child)]:w-[calc(50%-6px)] md:flex md:flex-row md:flex-nowrap md:gap-12"
-            styles={LISTING_FILTER_STYLES}
-          />
+          <ProjectFilters filters={filters} className="gap-12 md:gap-12" styles={LISTING_FILTER_STYLES} />
         </header>
 
         {filtered.length === 0 ? (

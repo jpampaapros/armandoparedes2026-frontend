@@ -38,7 +38,7 @@ export function Galeria({ fotos }: GaleriaProps) {
   return (
     <section
       data-section="galeria"
-      className="flex w-full flex-col gap-30 bg-[#f9f9f9] pb-38 pt-4 md:gap-48 md:bg-white md:pb-50 md:pt-12"
+      className="flex w-full flex-col gap-30 bg-[#f9f9f9] pb-38 pt-35 md:gap-48 md:bg-white md:pb-50 md:pt-12"
     >
       {/* El margen va dentro de cada slide para que las fotos no se corten al deslizar. */}
       <EmblaSlider

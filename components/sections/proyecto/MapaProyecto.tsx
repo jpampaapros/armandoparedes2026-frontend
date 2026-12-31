@@ -146,7 +146,7 @@ export function MapaProyecto({
     >
       <MapaSeleccionProvider>
         <aside
-          className="flex w-full shrink-0 flex-col gap-32 px-24 py-32 md:w-512 md:justify-center md:gap-24 md:px-72 md:py-48"
+          className="flex w-full shrink-0 flex-col gap-32 px-24 pt-32 pb-65 md:w-512 md:justify-center md:gap-24 md:px-72 md:py-48"
           style={{ backgroundColor: panelBg }}
         >
           <h2 className="m-0 font-libre-bodoni text-50 font-bold leading-58 text-white">

@@ -200,7 +200,7 @@ export function Descripcion_y_ficha({
       style={{ backgroundColor: fondo }}
     >
       <div
-        className="mx-auto flex w-full max-w-1440 flex-col items-start justify-between gap-36 px-24 pb-32 pt-48 md:flex-row md:gap-24 md:px-60 md:py-100"
+        className="mx-auto flex w-full max-w-1440 flex-col items-start justify-between gap-36 px-24 py-65 md:flex-row md:gap-24 md:px-60 md:py-100"
         style={{ color: textColor }}
       >
         {descripcionOk ? (

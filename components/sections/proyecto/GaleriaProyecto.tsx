@@ -83,7 +83,7 @@ export function GaleriaProyecto(props: GaleriaProyectoProps) {
       className={`w-full flex-col bg-white ${ocultar_en_movil ? "hidden md:flex" : "flex"}`}
       style={color_fondo ? { backgroundColor: color_fondo } : undefined}
     >
-      <div className="flex w-full flex-col gap-32 px-12 pb-100 pt-12 md:gap-48 md:pb-50">
+      <div className="flex w-full flex-col gap-32 px-12 py-65 md:pt-12 md:gap-48 md:pb-50">
         <EmblaSlider
           slides={slides}
           className="w-full"

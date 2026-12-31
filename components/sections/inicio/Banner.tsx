@@ -351,7 +351,7 @@ function BannerVideo({
           />
           <div className="pointer-events-auto absolute inset-x-16 bottom-72 flex flex-col items-center gap-12 text-center md:right-auto md:bottom-80 md:left-80 md:max-w-[min(900px,85%)] md:items-start md:gap-16 md:text-left">
             {videoTitle ? (
-              <h2 className="m-0 font-libre-bodoni text-38 font-bold leading-[1.09] text-white md:text-70 md:leading-76">
+              <h2 className="m-0 font-libre-bodoni font-bold leading-[1.09] text-white text-70 md:leading-76">
                 <span className="block">{titleLine1}</span>
                 {titleLine2 ? <span className="block">{titleLine2}</span> : null}
               </h2>
@@ -676,7 +676,7 @@ export function Banner({ titleSlides, imageSlides, ocultar_en_movil = false }: B
             ref={dotsRef}
             data-intro-fade
             data-intro-dots
-            className={`mt-40 mb-32 flex shrink-0 justify-center gap-3 transition-opacity duration-500 md:mt-153 md:mb-0 ${
+            className={`mt-40 mb-32 flex shrink-0 justify-center gap-12 transition-opacity duration-500 md:mt-153 md:mb-0 ${
               textFading ? "opacity-0" : ""
             } ${validSlides.length <= 1 ? "invisible pointer-events-none" : ""}`}
             aria-hidden={validSlides.length <= 1 || undefined}
@@ -698,7 +698,7 @@ export function Banner({ titleSlides, imageSlides, ocultar_en_movil = false }: B
                 {index === activeIndex && (
                   <span
                     ref={progressRef}
-                    className="absolute inset-0 origin-left rounded-full bg-dots-active motion-reduce:transition-none"
+                    className="absolute inset-0 origin-left rounded-full bg-[#000000] motion-reduce:transition-none md:bg-dots-active"
                     style={{ transform: textPresentation === "static" ? "scaleX(1)" : "scaleX(0)", transition: "transform 85ms linear" }}
                   />
                 )}
@@ -729,7 +729,7 @@ export function Banner({ titleSlides, imageSlides, ocultar_en_movil = false }: B
               bulletClassName="h-6 cursor-pointer rounded-full border-0 p-0 transition-[width] duration-300"
               bulletActiveClassName="w-91 md:bg-dots-inactive bg-dots-inactive2"
               bulletInactiveClassName="w-27 md:bg-dots-inactive bg-dots-inactive2"
-              bulletProgress={{ duration: IMAGE_SLIDE_DELAY, className: "md:bg-dots-active bg-dots-active2" }}
+              bulletProgress={{ duration: IMAGE_SLIDE_DELAY, className: "bg-[#000000] md:bg-dots-active" }}
               onApiReady={(api) => {
                 const startWhenReady = () => {
                   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && imageRef.current) {

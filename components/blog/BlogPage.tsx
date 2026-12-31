@@ -63,7 +63,7 @@ export function BlogPage({
 
       <section className="bg-white">
         <div
-          className={`mx-auto max-w-1440 px-16 pb-32 md:px-72 md:pb-50 ${showFeatured ? "pt-24 md:pt-30" : "pt-32 md:pt-50"}`}
+          className={`mx-auto max-w-1440 px-16 pb-65 md:px-72 md:pb-50 ${showFeatured ? "pt-65 md:pt-30" : "pt-65 md:pt-50"}`}
         >
           <BlogCategoryChips categories={categories} />
 

@@ -69,7 +69,7 @@ export function ContactoFormulario({
   }, [activo]);
 
   return (
-    <section data-layout="formulario" className="contacto-escala w-full bg-[#f9f9f9] px-16 pb-80 pt-40 md:px-72 md:pb-120 md:pt-0">
+    <section data-layout="formulario" className="contacto-escala w-full bg-[#f9f9f9] px-16 py-65 md:px-72 md:pb-120 md:pt-0">
       <div className="mx-auto w-full max-w-1296">
         {/* En desktop la cabecera queda fija al hacer scroll; el espacio superior deja lugar al header del sitio. */}
         <div className="flex flex-col items-center gap-16 border-0 border-b border-solid border-[#aeaeae] bg-[#f9f9f9] py-16 md:sticky md:top-0 md:z-10 md:items-start md:pt-74">

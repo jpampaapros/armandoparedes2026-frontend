@@ -227,10 +227,10 @@ export function ProjectCard({
         <div className={`flex flex-col ${masProyectosMobile ? "max-md:gap-16" : ""}`}>
           {descripcionSimple && saleCarousel && (
             <div
-              className={`w-fit max-w-full rounded-4 md:mb-20 md:px-12 md:py-4 ${
+              className={`w-fit max-w-full rounded-4 mb-40 md:mb-20 md:px-12 md:py-4 ${
                 masProyectosMobile
-                  ? "mb-0 border border-[#ffffff42] bg-[#70707061] px-12 py-4 backdrop-blur-[7px] md:mb-20 md:border-white/70 md:bg-black/30 md:px-14 md:py-6"
-                  : "mb-12 border border-white/70 bg-[#707070]/38 px-12 py-5"
+                  ? "mb-0 border border-[#ffffff42] bg-[#70707061] px-12 py-2 md:py-4 backdrop-blur-[7px] md:mb-20 md:border-white/70 md:bg-black/30 md:px-14 md:py-6"
+                  : "mb-12 border border-white/70 bg-[#707070]/38 px-12 py-2 md:py-4"
               }`}
               data-card-badge
             >
@@ -238,7 +238,7 @@ export function ProjectCard({
                 className={`font-poppins uppercase text-white ${
                   masProyectosMobile
                     ? "text-10 font-light leading-17 tracking-[0.05em] md:text-15 md:font-medium md:leading-none md:tracking-normal"
-                    : "text-11 font-medium leading-none md:text-15"
+                    : "text-10 font-medium leading-none md:text-15"
                 }`}
               >
                 {descripcionSimple}
@@ -248,7 +248,7 @@ export function ProjectCard({
           <div className={`flex flex-col ${masProyectosMobile ? "max-md:gap-12" : ""}`}>
           <div className={`flex items-center justify-between ${masProyectosMobile ? "max-md:block" : ""}`}>
             <h3
-              className={`mb-16 text-26 leading-0 text-white md:text-nowrap ${
+              className={`mb-16 text-36 leading-0 text-white md:text-nowrap ${
                 saleCarousel ? "normal-case font-libre-bodoni font-regular max-md:mb-16" : saleListing ? "font-libre-bodoni font-normal normal-case max-md:mb-0" : "uppercase"
               } ${masProyectosMobile ? "max-md:mb-0 max-md:text-36 max-md:leading-0" : ""} ${sliderCard && !saleListing ? "md:text-25" : saleListing ? "max-md:text-14" : "md:text-25 font-bold font-gotham"}`}
             >
@@ -262,7 +262,7 @@ export function ProjectCard({
                 target: "",
               }}
               className={`${saleCarousel ? "hidden md:inline-flex" : "inline-flex"} relative z-30 h-50 w-full 
-              items-center justify-end px-10 font-poppins text-white transition-colors duration-500 ease-out motion-reduce:transition-none md:w-250 ${sliderCard ? "md:text-13 font-light" : "md:text-16 font-semibold"}`}
+              items-center justify-end px-10 font-poppins text-white transition-colors duration-500 ease-out motion-reduce:transition-none md:w-250 ${sliderCard ? "md:text-13 font-light" : "md:text-16 font-sd"}`}
             >
               Ver proyecto &rarr;
             </SmartLink>
@@ -280,7 +280,7 @@ export function ProjectCard({
                   className={`font-poppins font-medium text-white [text-box:trim-both_cap_alphabetic] ${
                     masProyectosMobile
                       ? "text-15 leading-20"
-                      : "text-17 leading-none"
+                      : "text-15 leading-none"
                   }`}
                 >
                   {distrito.name}
@@ -295,7 +295,7 @@ export function ProjectCard({
                 className={`relative z-30 inline-flex shrink-0 items-center justify-end text-white transition-colors duration-500 ease-out motion-reduce:transition-none ${
                   masProyectosMobile
                     ? "h-auto px-0 font-poppins text-13 font-light leading-18"
-                    : "h-50 px-10 font-poppins text-16 font-semibold"
+                    : "h-50 px-10 font-poppins text-16 font-light"
                 }`}
               >
                 Ver proyecto &rarr;
