@@ -81,7 +81,7 @@ export function HeroProyectos({
           <h1
             className={`font-libre-bodoni ${
               listingTitle
-                ? "text-70 font-bold leading-76 text-[#0b0b0b] md:text-120 md:leading-[1.05]"
+                ? "text-67 font-bold leading-76 text-[#0b0b0b] md:text-120 md:leading-[1.05]"
                 : "text-36 font-light leading-[1.2] text-white md:text-80 md:leading-[1.05]"
             }`}
           >
