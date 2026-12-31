@@ -44,7 +44,7 @@ export function ProyectosVentaEntregados({
           )}
           <ProjectFilters
             filters={filters}
-            className="grid grid-cols-2 gap-11 max-md:[&>:first-child]:col-span-2 md:flex md:flex-row md:gap-12"
+            className="gap-11 md:gap-12"
             styles={{
               className: "w-full md:w-220",
               buttonClassName:

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { FilterMultiSelect, type FilterMultiSelectStyles } from "@/components/FilterMultiSelect";
 import { getProjectFilterTags, formatAreaFilter, AREA_FILTER_LABELS } from "@/components/ProjectCard";
 import type { Project } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 function uniqueSorted(values: (string | undefined)[]) {
   return Array.from(new Set(values.filter((v): v is string => !!v))).sort();
@@ -52,39 +53,50 @@ const DEFAULT_STYLES: FilterMultiSelectStyles = {
 
 type ProjectFiltersProps = {
   filters: ProjectFiltersState;
-  /** Contenedor de los tres filtros. */
+  /** Gap entre filtros (p. ej. `gap-12 md:gap-24`). El layout móvil Distrito + [Tipo|m²] va en el componente. */
   className?: string;
-  /** Estilos de cada filtro (botón, panel, opciones, check). Por defecto, los de /proyectos-en-venta. */
   styles?: FilterMultiSelectStyles;
 };
 
 export function ProjectFilters({ filters, className, styles = DEFAULT_STYLES }: ProjectFiltersProps) {
+  const fieldClass = cn(styles.className ?? "w-full", "min-w-0");
+
   return (
-    <div className={className}>
+    <div
+      className={cn(
+        "flex w-full min-w-0 flex-col md:flex-row md:flex-nowrap md:items-center",
+        className,
+      )}
+    >
       <FilterMultiSelect
         {...styles}
+        className={cn(fieldClass, "w-full")}
         sentenceCase
         placeholder="Distrito"
         values={filters.distritos}
         onChange={filters.setDistritos}
         options={filters.distritoOptions}
       />
-      <FilterMultiSelect
-        {...styles}
-        sentenceCase
-        placeholder="Tipo"
-        values={filters.tipos}
-        onChange={filters.setTipos}
-        options={filters.tipoOptions}
-      />
-      <FilterMultiSelect
-        {...styles}
-        lowercase
-        placeholder="m²"
-        values={filters.areas}
-        onChange={filters.setAreas}
-        options={AREA_FILTER_LABELS}
-      />
+      <div data-project-filter-pair className="project-filter-pair w-full min-w-0 md:contents">
+        <FilterMultiSelect
+          {...styles}
+          className={fieldClass}
+          sentenceCase
+          placeholder="Tipo"
+          values={filters.tipos}
+          onChange={filters.setTipos}
+          options={filters.tipoOptions}
+        />
+        <FilterMultiSelect
+          {...styles}
+          className={fieldClass}
+          lowercase
+          placeholder="m²"
+          values={filters.areas}
+          onChange={filters.setAreas}
+          options={AREA_FILTER_LABELS}
+        />
+      </div>
     </div>
   );
 }

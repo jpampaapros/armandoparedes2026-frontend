@@ -74,7 +74,7 @@ export function MasProyectos({
   return (
     <section
       data-layout="mas_proyectos"
-      className={`w-full bg-white px-16 pb-100 pt-80 md:px-72 md:pb-100 md:pt-50 ${ocultar_en_movil ? "hidden md:block" : ""}`}
+      className={`w-full bg-white px-16 py-65 md:px-72 md:pb-100 md:pt-50 ${ocultar_en_movil ? "hidden md:block" : ""}`}
     >
       <div className="mx-auto flex w-full max-w-1440 flex-col gap-24">
         <div className="flex flex-col gap-20">
@@ -107,11 +107,8 @@ export function MasProyectos({
 
           <ProjectFilters
             filters={filters}
-            className="grid w-full grid-cols-2 gap-12 md:flex md:flex-row md:gap-12"
-            styles={{
-              ...MAS_PROYECTOS_FILTER_STYLES,
-              className: `${MAS_PROYECTOS_FILTER_STYLES.className} max-md:[&:nth-child(1)]:col-span-2 max-md:[&:nth-child(2)]:w-full max-md:[&:nth-child(3)]:w-full`,
-            }}
+            className="gap-12 md:gap-12"
+            styles={MAS_PROYECTOS_FILTER_STYLES}
           />
         </div>
 

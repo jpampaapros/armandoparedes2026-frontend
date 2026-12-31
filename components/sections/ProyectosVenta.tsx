@@ -50,7 +50,7 @@ export function ProyectosVenta({ preTitulo, titulo, color_titulo, proyectos, dat
           )}
           <ProjectFilters
             filters={filters}
-            className="grid grid-cols-2 gap-16 max-md:[&>:first-child]:col-span-2 md:flex md:flex-row md:gap-24"
+            className="gap-16 md:gap-24"
             styles={{
               sentenceCase: true,
               className: "w-full md:w-180",

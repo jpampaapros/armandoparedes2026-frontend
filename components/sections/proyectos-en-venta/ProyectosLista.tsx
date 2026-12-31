@@ -50,11 +50,7 @@ export function ProyectosLista({
               </h2>
             ) : null}
           </div>
-          <ProjectFilters
-            filters={filters}
-            className="flex flex-wrap content-center items-center gap-12 max-md:[&>*:first-child]:w-full max-md:[&>*:not(:first-child)]:w-[calc(50%-6px)] md:flex md:flex-row md:flex-nowrap md:gap-12"
-            styles={LISTING_FILTER_STYLES}
-          />
+          <ProjectFilters filters={filters} className="gap-12 md:gap-12" styles={LISTING_FILTER_STYLES} />
         </header>
 
         {filtered.length === 0 ? (
